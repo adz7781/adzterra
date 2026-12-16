@@ -6,29 +6,13 @@
     <title>ADZ: TERRA — Gerçek 3D Dünya. Özgür Sen.</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #FBF7F4;
             color: #1C1917;
             overflow-x: hidden;
-        }
-        .font-brand {
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 0.04em;
-        }
-        .adz-metallic-text {
-            background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 42%, #38BDF8 78%, #A855F7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 3px 10px rgba(56, 189, 248, 0.35));
-        }
-        .terra-cyber-text {
-            background: linear-gradient(90deg, #FDE047 0%, #F59E0B 35%, #38BDF8 75%, #22D3EE 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.3));
         }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: rgba(28, 25, 23, 0.04); }
@@ -81,35 +65,73 @@
                     YENİ NESİL 3D SOSYAL YAŞAM, MAHALLE İNŞASI &amp; O2O ÇEVRE DÜNYASI
                 </div>
 
-                <!-- Özel Amblemli ADZ: TERRA Logosu -->
-                <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#090D16] via-[#111827] to-[#1E1B4B] border border-cyan-400/35 shadow-2xl flex items-center gap-4">
-                    <div class="relative w-20 h-20 rounded-2xl bg-[#050811] border border-cyan-400/40 p-1 shadow-[0_0_25px_rgba(56,189,248,0.35)] shrink-0 flex items-center justify-center">
-                        <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none">
-                            <defs>
-                                <linearGradient id="cyberGlobe" x1="0" y1="0" x2="80" y2="80">
-                                    <stop offset="0%" stop-color="#38BDF8"/>
-                                    <stop offset="50%" stop-color="#818CF8"/>
-                                    <stop offset="100%" stop-color="#C084FC"/>
-                                </linearGradient>
-                                <linearGradient id="goldHalo" x1="0" y1="20" x2="80" y2="60">
-                                    <stop offset="0%" stop-color="#FDE047"/>
-                                    <stop offset="50%" stop-color="#F59E0B"/>
-                                    <stop offset="100%" stop-color="#38BDF8"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="40" cy="40" r="24" stroke="url(#cyberGlobe)" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.85"/>
-                            <ellipse cx="40" cy="40" rx="12" ry="24" stroke="url(#cyberGlobe)" stroke-width="1.2" opacity="0.6"/>
-                            <ellipse cx="40" cy="40" rx="24" ry="10" stroke="url(#cyberGlobe)" stroke-width="1.2" opacity="0.6"/>
-                            <path d="M12 43C18 26 35 26 42 40C49 54 64 52 68 37C71 25 56 23 44 38C32 53 16 54 12 43Z" stroke="url(#goldHalo)" stroke-width="3.2" stroke-linecap="round"/>
-                            <circle cx="20" cy="20" r="1.8" fill="#FDE047"/>
-                            <circle cx="62" cy="22" r="2" fill="#38BDF8"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="font-brand text-3xl sm:text-5xl font-black tracking-wider leading-none adz-metallic-text">ADZ</div>
-                        <div class="font-brand text-lg sm:text-2xl font-extrabold tracking-[0.22em] leading-none mt-1 terra-cyber-text">TERRA</div>
-                        <p class="text-[11px] sm:text-xs font-bold text-cyan-200/85 mt-2">360° Gerçek 3D Dünya • 81 İl &amp; Tüm Dünya • Bizim Mahalle 🐾</p>
-                    </div>
+                <!-- BİREBİR GÖRSELDEKİ ÖZEL GEOMETRİK TİPOGRAFİLİ ADZ: TERRA LOGOSU -->
+                <div class="p-4 sm:p-5 rounded-3xl bg-[#080F1E] border border-cyan-400/35 shadow-[0_18px_45px_rgba(8,15,30,0.45)] relative overflow-hidden">
+                    <!-- İnce teknolojik arka plan ızgarası (görseldeki gibi) -->
+                    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px); background-size: 28px 28px;"></div>
+                    <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-orange-500/20 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-cyan-500/20 blur-2xl pointer-events-none"></div>
+
+                    <svg class="w-full max-w-[390px] mx-auto block relative z-10" viewBox="0 0 420 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Sol Buz Mavisi Kristal Degrade -->
+                            <linearGradient id="logoBlueGrad" x1="125" y1="10" x2="215" y2="115" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#A5F3FC"/>
+                                <stop offset="45%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#2563EB"/>
+                            </linearGradient>
+                            <!-- Sağ Ateş Turuncusu-Altın Degrade -->
+                            <linearGradient id="logoOrangeGrad" x1="205" y1="15" x2="295" y2="115" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FDE047"/>
+                                <stop offset="45%" stop-color="#FB923C"/>
+                                <stop offset="100%" stop-color="#EA580C"/>
+                            </linearGradient>
+                            <!-- ADZ Özel Vektör Harfler İçin Metalik Beyaz-Gümüş-Buz Degrade -->
+                            <linearGradient id="adzWordGrad" x1="210" y1="122" x2="210" y2="174" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="68%" stop-color="#F1F5F9"/>
+                                <stop offset="100%" stop-color="#BAE6FD"/>
+                            </linearGradient>
+                            <!-- Glow Efekti -->
+                            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- 1. ÜST GEOMETRİK 3D ALTIGEN A-D-Z MONOGRAM AMBLEMİ -->
+                        <g filter="url(#neonGlow)">
+                            <!-- Dış Altıgen Sol (Buz Mavisi) & Sağ (Turuncu) -->
+                            <path d="M210 10 L162 38 V92 L210 118" stroke="url(#logoBlueGrad)" stroke-width="6.5" stroke-linejoin="round"/>
+                            <path d="M210 10 L258 38 V92 L210 118" stroke="url(#logoOrangeGrad)" stroke-width="6.5" stroke-linejoin="round"/>
+                            <!-- İç Geometrik A-D-Z Kesişimi -->
+                            <path d="M210 20 L177 82 H214 M186 64 H212" stroke="url(#logoBlueGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M204 42 H243 L204 94 H244" stroke="url(#logoOrangeGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Alt V Kesişim Vurgusu -->
+                            <path d="M188 78 L210 106 L232 78" stroke="url(#logoBlueGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+
+                        <!-- 2. LOGODAKİ ÖZEL GEOMETRİK KESİMLİ "ADZ" YAZISI (Birebir Özel Vektör Çizim) -->
+                        <g filter="url(#neonGlow)">
+                            <!-- ÖZEL A HARFİ (Üstü düz kesimli, sol ayağı açılı, ortası yatay şeritli) -->
+                            <path d="M118 128 H135 L155 170 H141 L137 161 H116 L112 170 H98 L118 128 Z M120.5 151 H132.5 L126.5 138 L120.5 151 Z" fill="url(#adzWordGrad)"/>
+                            
+                            <!-- ÖZEL D HARFİ (Kalın köşeli futuristik kesim) -->
+                            <path d="M166 128 H200 C213 128 221 136 221 149 C221 162 213 170 200 170 H166 V128 Z M180 139 V159 H198 C204 159 207 155 207 149 C207 143 204 139 198 139 H180 Z" fill="url(#adzWordGrad)"/>
+                            
+                            <!-- ÖZEL Z HARFİ (Geniş yatay barlı ve keskin diyagonal kesimli) -->
+                            <path d="M233 128 H286 V138 L252 159 H287 V170 H232 V160 L266 139 H233 V128 Z" fill="url(#adzWordGrad)"/>
+                        </g>
+
+                        <!-- 3. LOGODAKİ GENİŞ ARALIKLI "T E R R A" YAZISI -->
+                        <text x="210" y="196" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="21" letter-spacing="13">TERRA</text>
+
+                        <!-- 4. EN ALTTAKİ SLOGAN SATIRI -->
+                        <text x="210" y="216" text-anchor="middle" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.4">3D WORLD &amp; LOCAL COMMUNITY</text>
+                    </svg>
                 </div>
 
                 <p class="text-xs sm:text-sm text-[#1C1917]/85 font-semibold leading-relaxed bg-white/90 p-3.5 rounded-2xl border border-[#1C1917]/10 shadow-sm">
@@ -249,14 +271,23 @@
     <!-- ==================== 2. ANA UYGULAMA KABUĞU ==================== -->
     <header class="sticky top-0 z-30 bg-[#FBF7F4]/95 backdrop-blur-md border-b border-[#1C1917]/10 px-3 sm:px-6 py-2.5">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <button onclick="showSplash()" title="Giriş Vitrinine Dön" class="flex items-center gap-2 cursor-pointer group">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#090D16] via-[#111827] to-[#1E1B4B] border border-cyan-400/50 flex items-center justify-center shadow-md">
-                    <span class="text-sm font-black text-cyan-300">3D</span>
-                </div>
-                <div class="text-left">
-                    <div class="font-brand text-sm font-black tracking-wider leading-none text-[#1C1917] group-hover:text-[#E05A36] transition">ADZ: <span class="text-sky-600">TERRA</span></div>
-                    <div class="text-[10px] text-[#1C1917]/60 font-semibold">← Giriş Vitrini</div>
-                </div>
+            <!-- ÜST ÇUBUK: BİREBİR LOGODAKİ GEOMETRİK TİPOGRAFİ & AMBLEM -->
+            <button onclick="showSplash()" title="Giriş Vitrinine Dön" class="flex items-center gap-2 cursor-pointer group bg-[#080F1E] px-3 py-1.5 rounded-2xl border border-cyan-400/40 shadow-md hover:scale-[1.02] transition">
+                <svg class="h-8 w-auto" viewBox="0 0 215 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sol Amblem -->
+                    <path d="M32 6 L10 19 V43 L32 56" stroke="#38BDF8" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M32 6 L54 19 V43 L32 56" stroke="#F97316" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M32 12 L17 40 H35 M21 31 H34" stroke="#67E8F9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M29 22 H47 L29 45 H48" stroke="#FDE047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Logodaki Özel Geometrik ADZ Harfleri -->
+                    <path d="M78 12 H89 L102 38 H93 L90.5 32.5 H77 L74.5 38 H65.5 L78 12 Z M79.5 26.5 H88 L83.75 18 L79.5 26.5 Z" fill="#FFFFFF"/>
+                    <path d="M108 12 H129 C137 12 142 17 142 25 C142 33 137 38 129 38 H108 V12 Z M117 18.5 V31.5 H128 C131.5 31.5 133.5 29 133.5 25 C133.5 21 131.5 18.5 128 18.5 H117 Z" fill="#FFFFFF"/>
+                    <path d="M149 12 H182 V18.5 L161 31.5 H183 V38 H148 V31.5 L169 18.5 H149 V12 Z" fill="#FFFFFF"/>
+
+                    <!-- Altındaki Geniş Aralıklı TERRA Yazısı -->
+                    <text x="124" y="54" text-anchor="middle" fill="#38BDF8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11.5" letter-spacing="7.5">TERRA</text>
+                </svg>
             </button>
 
             <!-- Üst Navigasyon (7 Aktif Sekme) -->
@@ -1209,7 +1240,7 @@
             }
         }
 
-        // ==================== 360° THREE.JS SAHNESİ (MOBİL TOUCH + YÜZEN İSİM ETİKETLERİ) ====================
+        // ==================== 360° THREE.JS SAHNESİ ====================
         let threeScene, threeCamera, threeRenderer, my3DGroup, aysun3DGroup, kaan3DGroup, vehicle3DMesh, ambientLight, sunLight;
         let my3DTarget = { x: 0, z: 2 };
         let npc3DGroups = [];
@@ -1321,14 +1352,9 @@
             dogGroup.position.set(-2.1, 0, -1.2);
             threeScene.add(dogGroup);
 
-            // Fare + Mobil Dokunmatik (Touch) 360° Kamera Döndürme
             let isDragging = false, prevX = 0, camAngle = 0, dragMoved = false;
 
-            function startRotate(clientX) {
-                isDragging = true;
-                prevX = clientX;
-                dragMoved = false;
-            }
+            function startRotate(clientX) { isDragging = true; prevX = clientX; dragMoved = false; }
             function moveRotate(clientX) {
                 if (!isDragging) return;
                 const delta = clientX - prevX;
@@ -1344,13 +1370,8 @@
             canvas.addEventListener('mousedown', (e) => startRotate(e.clientX));
             window.addEventListener('mouseup', endRotate);
             window.addEventListener('mousemove', (e) => moveRotate(e.clientX));
-
-            canvas.addEventListener('touchstart', (e) => {
-                if (e.touches.length > 0) startRotate(e.touches[0].clientX);
-            }, { passive: true });
-            canvas.addEventListener('touchmove', (e) => {
-                if (e.touches.length > 0) moveRotate(e.touches[0].clientX);
-            }, { passive: true });
+            canvas.addEventListener('touchstart', (e) => { if (e.touches.length > 0) startRotate(e.touches[0].clientX); }, { passive: true });
+            canvas.addEventListener('touchmove', (e) => { if (e.touches.length > 0) moveRotate(e.touches[0].clientX); }, { passive: true });
             canvas.addEventListener('touchend', endRotate);
 
             canvas.addEventListener('click', (e) => {
@@ -1390,9 +1411,7 @@
                     my3DGroup.userData.leftLeg.rotation.x = 0;
                     my3DGroup.userData.rightLeg.rotation.x = 0;
                 }
-                npc3DGroups.forEach((npc, idx) => {
-                    npc.position.y = Math.abs(Math.sin(clock * 0.7 + idx)) * 0.05;
-                });
+                npc3DGroups.forEach((npc, idx) => { npc.position.y = Math.abs(Math.sin(clock * 0.7 + idx)) * 0.05; });
 
                 if (lblMe) lblMe.textContent = `🧍‍♂️ ${state.myName} (Sen)`;
                 project3DToScreen(my3DGroup, lblMe, wrapper, 2.8);
@@ -1412,10 +1431,7 @@
             const badge = document.getElementById('stage-time-badge');
             if (badge) badge.textContent = isNight ? '🌙 Gece Neon' : '☀️ Gündüz';
         }
-
-        function toggleDayNight3D() {
-            set3DSceneNightMode(!state.isNight3D);
-        }
+        function toggleDayNight3D() { set3DSceneNightMode(!state.isNight3D); }
 
         function equip3DVehicleMesh(type) {
             if (!threeScene || !my3DGroup || !type) return;
@@ -1561,18 +1577,12 @@
         }
 
         function walkToSelectedUser() {
-            if (state.selectedUserId === 'kaan') {
-                my3DTarget = { x: 2.6, z: -0.8 };
-            } else {
-                my3DTarget = { x: -2.4, z: -1.0 };
-            }
+            if (state.selectedUserId === 'kaan') my3DTarget = { x: 2.6, z: -0.8 };
+            else my3DTarget = { x: -2.4, z: -1.0 };
             showToast('3D karakterin seçili üyenin yanına yürüyor!', '🚶');
         }
 
-        function addUserToCircle() {
-            addPoints(30);
-            showToast('Arkadaş çevrene eklendi! (+30 ADZ)', '🤝');
-        }
+        function addUserToCircle() { addPoints(30); showToast('Arkadaş çevrene eklendi! (+30 ADZ)', '🤝'); }
 
         function feedStreetPets() {
             document.getElementById('live-3d-speech-bubble').textContent = `🐾 ${state.myName}: Aysun Tırnakcı ile sokak dostlarımıza mama verdik! ❤️`;
@@ -1581,10 +1591,7 @@
             showToast('Aysun Tırnakcı & Pati Noktasında can dostlarımıza mama verdin! (+50 ADZ)', '🐾');
         }
 
-        function requestRobotService() {
-            addPoints(20);
-            showToast('Servis Robotu masana sıcak içecek ikram etti! (+20 ADZ)', '🤖');
-        }
+        function requestRobotService() { addPoints(20); showToast('Servis Robotu masana sıcak içecek ikram etti! (+20 ADZ)', '🤖'); }
 
         let mahalleChallenges = [
             { id: 'mc1', home: 'Kurtuluş Sefa Meydanı Mahallesi', away: 'Feriköy Alsancak Mahallesi', sport: '⚽ 6v6 Halı Saha Maçı (Mahalle Derbisi)', status: 'Kabul Bekliyor • Saat 21:00', votes: 34 },
@@ -1596,16 +1603,8 @@
             const home = document.getElementById('home-mahalle-input').value.trim() || 'Kurtuluş Sefa Meydanı Mahallesi';
             const away = document.getElementById('away-mahalle-input').value.trim() || 'Feriköy Alsancak Mahallesi';
             const sport = document.getElementById('mahalle-sport-select').value;
-
             document.getElementById('my-mahalle-badge').textContent = home;
-            mahalleChallenges.unshift({
-                id: 'mc_' + Date.now(),
-                home,
-                away,
-                sport,
-                status: '🔥 YENİ MEYDAN OKUMA YAYINLANDI!',
-                votes: 1
-            });
+            mahalleChallenges.unshift({ id: 'mc_' + Date.now(), home, away, sport, status: '🔥 YENİ MEYDAN OKUMA YAYINLANDI!', votes: 1 });
             completeDailyRoute('r2');
             addPoints(60);
             renderMahalleChallenges();
@@ -1646,9 +1645,7 @@
         }
 
         // ==================== CANLI 1v1 OKÇULUK & DART POLİGONU ====================
-        let duelScore = 0;
-        let stuckProjectiles = [];
-        let flyingProjectile = null;
+        let duelScore = 0, stuckProjectiles = [], flyingProjectile = null;
 
         function initArcheryCanvases() {
             const miniCanvas = document.getElementById('archery-dart-canvas');
@@ -1667,10 +1664,7 @@
                 if (!canvas) return;
                 const w = canvas.clientWidth || 400;
                 const h = canvas.clientHeight || 200;
-                if (canvas.width !== w || canvas.height !== h) {
-                    canvas.width = w;
-                    canvas.height = h;
-                }
+                if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
                 const ctx = canvas.getContext('2d');
                 ctx.clearRect(0, 0, w, h);
 
@@ -1685,34 +1679,24 @@
                 ctx.moveTo(cx, cy); ctx.lineTo(cx + maxR * 0.6, cy + maxR * 1.35);
                 ctx.stroke();
 
-                const rings = [
+                [
                     { r: maxR, color: '#f8fafc' },
                     { r: maxR * 0.8, color: '#1e293b' },
                     { r: maxR * 0.6, color: '#0284c7' },
                     { r: maxR * 0.4, color: '#dc2626' },
                     { r: maxR * 0.2, color: '#facc15' }
-                ];
-                rings.forEach(ring => {
+                ].forEach(ring => {
                     ctx.fillStyle = ring.color;
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, ring.r, 0, Math.PI * 2);
-                    ctx.fill();
+                    ctx.beginPath(); ctx.arc(cx, cy, ring.r, 0, Math.PI * 2); ctx.fill();
                 });
 
                 stuckProjectiles.forEach(p => {
-                    const px = cx + p.dx;
-                    const py = cy + p.dy;
+                    const px = cx + p.dx, py = cy + p.dy;
                     ctx.strokeStyle = p.type === 'dart' ? '#f43f5e' : '#fbbf24';
                     ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.moveTo(px, py);
-                    ctx.lineTo(px + 18, py - 18);
-                    ctx.stroke();
-
+                    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + 18, py - 18); ctx.stroke();
                     ctx.fillStyle = p.type === 'dart' ? '#fb7185' : '#38bdf8';
-                    ctx.beginPath();
-                    ctx.arc(px + 18, py - 18, 4, 0, Math.PI * 2);
-                    ctx.fill();
+                    ctx.beginPath(); ctx.arc(px + 18, py - 18, 4, 0, Math.PI * 2); ctx.fill();
                 });
 
                 if (flyingProjectile) {
@@ -1723,14 +1707,10 @@
 
                     ctx.strokeStyle = '#fde047';
                     ctx.lineWidth = 4;
-                    ctx.beginPath();
-                    ctx.moveTo(curX, curY);
-                    ctx.lineTo(curX, curY + 26);
-                    ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(curX, curY); ctx.lineTo(curX, curY + 26); ctx.stroke();
 
                     if (t >= 1) {
-                        const dx = flyingProjectile.targetX - cx;
-                        const dy = flyingProjectile.targetY - cy;
+                        const dx = flyingProjectile.targetX - cx, dy = flyingProjectile.targetY - cy;
                         const dist = Math.hypot(dx, dy);
                         let pts = 5;
                         if (dist <= maxR * 0.25) pts = 12;
@@ -1757,12 +1737,8 @@
             let frame = 0;
             function loopArchery() {
                 frame++;
-                if (!document.getElementById('view-mahalle').classList.contains('hidden')) {
-                    drawTargetScene(miniCanvas, frame);
-                }
-                if (!document.getElementById('view-games').classList.contains('hidden') && !document.getElementById('game-panel-archery').classList.contains('hidden')) {
-                    drawTargetScene(salonCanvas, frame);
-                }
+                if (!document.getElementById('view-mahalle').classList.contains('hidden')) drawTargetScene(miniCanvas, frame);
+                if (!document.getElementById('view-games').classList.contains('hidden') && !document.getElementById('game-panel-archery').classList.contains('hidden')) drawTargetScene(salonCanvas, frame);
                 requestAnimationFrame(loopArchery);
             }
             loopArchery();
@@ -1778,11 +1754,10 @@
             const ty = customY !== null ? customY : (h * 0.45 + (Math.random() - 0.5) * 35);
             flyingProjectile = { type, targetX: tx, targetY: ty, progress: 0 };
         }
-
         function playQuick1v1Duel(type) { launchVisualProjectile(type); }
         function fireSalonArrow(type) { launchVisualProjectile(type); }
 
-        // ==================== SOKAK İNŞA STÜDYOSU & ANA 3D PANO ENTEGRASYONU ====================
+        // ==================== SOKAK İNŞA STÜDYOSU & ANA 3D PANO ====================
         let street3DProps = ['☕ 3D Mahalle Kahvesi', '💇‍♀️ 3D Aysun Kuaför & Pati Evi'];
         let uploadedStreetDataUrl = '';
 
@@ -1823,11 +1798,7 @@
             document.getElementById('street-visitor-counter').textContent = `👥 Canlı Ziyaretçi: ${18 + street3DProps.length * 7} Kişi`;
         }
 
-        function resetStreetScene() {
-            street3DProps = [];
-            renderStreet3DProps();
-            showToast('3D sokak sahnesi temizlendi.', '🔄');
-        }
+        function resetStreetScene() { street3DProps = []; renderStreet3DProps(); showToast('3D sokak sahnesi temizlendi.', '🔄'); }
 
         function promoteStreetToFeed(promoText) {
             const sName = document.getElementById('custom-street-name').value.trim() || 'Bizim Mahalle Sokağı';
@@ -1870,10 +1841,7 @@
             showToast(`"${title}" loca müzik kutusunda çalmaya başladı! (+15 ADZ)`, '🎵');
         }
 
-        function inviteFriendsToLounge() {
-            addPoints(45);
-            showToast('Arkadaş çevrene Özel Loca & Müzik Kutusu daveti gönderildi! (+45 ADZ)', '💌');
-        }
+        function inviteFriendsToLounge() { addPoints(45); showToast('Arkadaş çevrene Özel Loca & Müzik Kutusu daveti gönderildi! (+45 ADZ)', '💌'); }
 
         let dailyRoutes = [
             { id: 'r1', title: '🌍 Haritadan Yeni Bir Ülkeye Uç', desc: 'Dünya haritasından bir şehir seç ve vize damgası al.', reward: 50, done: true },
@@ -1928,11 +1896,8 @@
                 document.getElementById('tier-3-badge').textContent = `${Math.min(3, state.inviteCount)}/3 ${state.inviteCount >= 3 ? '✅' : ''}`;
             }
             const shareText = encodeURIComponent("Yeni nesil 3D sosyal yaşam dünyası ADZ: TERRA'da kendi mahallemi kurdum! Resmi Telegram Kanalımız: https://t.me/adzterra1 • Canlı Site: https://adz7781.github.io/adzterra/");
-            if (platform === 'whatsapp') {
-                window.open(`https://wa.me/?text=${shareText}`, '_blank');
-            } else if (platform === 'telegram') {
-                window.open('https://t.me/adzterra1', '_blank');
-            }
+            if (platform === 'whatsapp') window.open(`https://wa.me/?text=${shareText}`, '_blank');
+            else if (platform === 'telegram') window.open('https://t.me/adzterra1', '_blank');
             showToast(`${platform.toUpperCase()} kanal & VIP ödül puanın (+300 ADZ) hesabına eklendi!`, '🎁');
         }
 
@@ -1990,16 +1955,12 @@
             });
         }
 
-        // 1. TAM 6-TOPLU, 6 CEPLİ VE NİŞAN ÇİZGİLİ BİLARDO MASASI
-        let billiardsCue = { x: 140, y: 170, vx: 0, vy: 0 };
-        let billiardsBalls = [];
-        let billiardsMouse = { x: 300, y: 170 };
-        let pottedCount = 0;
+        // 1. 6-TOPLU BİLARDO
+        let billiardsCue = { x: 140, y: 170, vx: 0, vy: 0 }, billiardsBalls = [], billiardsMouse = { x: 300, y: 170 }, pottedCount = 0;
 
         function resetBilliardsBalls() {
             const canvas = document.getElementById('billiards-canvas');
-            const w = canvas?.clientWidth || 600;
-            const h = canvas?.clientHeight || 340;
+            const w = canvas?.clientWidth || 600, h = canvas?.clientHeight || 340;
             billiardsCue = { x: w * 0.25, y: h * 0.5, vx: 0, vy: 0 };
             const sx = w * 0.68, sy = h * 0.5;
             billiardsBalls = [
@@ -2037,19 +1998,12 @@
             });
 
             function resolveCollision(b1, b2) {
-                const dx = b2.x - b1.x;
-                const dy = b2.y - b1.y;
-                const dist = Math.hypot(dx, dy);
-                const minDist = 22;
+                const dx = b2.x - b1.x, dy = b2.y - b1.y, dist = Math.hypot(dx, dy), minDist = 22;
                 if (dist > 0 && dist < minDist) {
-                    const nx = dx / dist, ny = dy / dist;
-                    const overlap = (minDist - dist) * 0.5;
+                    const nx = dx / dist, ny = dy / dist, overlap = (minDist - dist) * 0.5;
                     b1.x -= nx * overlap; b1.y -= ny * overlap;
                     b2.x += nx * overlap; b2.y += ny * overlap;
-
-                    const kx = b1.vx - b2.vx;
-                    const ky = b1.vy - b2.vy;
-                    const p = 2 * (nx * kx + ny * ky) / 2;
+                    const kx = b1.vx - b2.vx, ky = b1.vy - b2.vy, p = 2 * (nx * kx + ny * ky) / 2;
                     b1.vx -= p * nx; b1.vy -= p * ny;
                     b2.vx += p * nx; b2.vy += p * ny;
                 }
@@ -2057,36 +2011,27 @@
 
             function loop() {
                 if (!document.getElementById('game-panel-billiards').classList.contains('hidden')) {
-                    const w = canvas.clientWidth || 600;
-                    const h = canvas.clientHeight || 340;
+                    const w = canvas.clientWidth || 600, h = canvas.clientHeight || 340;
                     if (canvas.width !== w || canvas.height !== h) {
                         canvas.width = w; canvas.height = h;
                         if (billiardsBalls.length === 0) resetBilliardsBalls();
                     }
 
-                    ctx.fillStyle = '#065f46';
-                    ctx.fillRect(0, 0, w, h);
-
-                    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.moveTo(w * 0.25, 16); ctx.lineTo(w * 0.25, h - 16);
-                    ctx.stroke();
+                    ctx.fillStyle = '#065f46'; ctx.fillRect(0, 0, w, h);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(w * 0.25, 16); ctx.lineTo(w * 0.25, h - 16); ctx.stroke();
 
                     const pockets = [
                         { x: 14, y: 14 }, { x: w * 0.5, y: 10 }, { x: w - 14, y: 14 },
                         { x: 14, y: h - 14 }, { x: w * 0.5, y: h - 10 }, { x: w - 14, y: h - 14 }
                     ];
                     pockets.forEach(pk => {
-                        ctx.fillStyle = '#090d16';
-                        ctx.beginPath(); ctx.arc(pk.x, pk.y, 18, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#090d16'; ctx.beginPath(); ctx.arc(pk.x, pk.y, 18, 0, Math.PI * 2); ctx.fill();
                         ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2; ctx.stroke();
                     });
 
-                    billiardsCue.x += billiardsCue.vx;
-                    billiardsCue.y += billiardsCue.vy;
-                    billiardsCue.vx *= 0.975;
-                    billiardsCue.vy *= 0.975;
+                    billiardsCue.x += billiardsCue.vx; billiardsCue.y += billiardsCue.vy;
+                    billiardsCue.vx *= 0.975; billiardsCue.vy *= 0.975;
                     if (Math.hypot(billiardsCue.vx, billiardsCue.vy) < 0.08) { billiardsCue.vx = 0; billiardsCue.vy = 0; }
                     if (billiardsCue.x < 22) { billiardsCue.x = 22; billiardsCue.vx *= -0.9; }
                     if (billiardsCue.x > w - 22) { billiardsCue.x = w - 22; billiardsCue.vx *= -0.9; }
@@ -2095,8 +2040,7 @@
 
                     billiardsBalls.forEach(b => {
                         if (!b.active) return;
-                        b.x += b.vx; b.y += b.vy;
-                        b.vx *= 0.975; b.vy *= 0.975;
+                        b.x += b.vx; b.y += b.vy; b.vx *= 0.975; b.vy *= 0.975;
                         if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = 0; b.vy = 0; }
                         if (b.x < 22) { b.x = 22; b.vx *= -0.9; }
                         if (b.x > w - 22) { b.x = w - 22; b.vx *= -0.9; }
@@ -2107,15 +2051,10 @@
 
                         for (const pk of pockets) {
                             if (Math.hypot(b.x - pk.x, b.y - pk.y) < 22) {
-                                b.active = false;
-                                pottedCount++;
-                                addPoints(50);
+                                b.active = false; pottedCount++; addPoints(50);
                                 document.getElementById('billiards-score').textContent = `Cebe Giren: ${pottedCount} / 6 Top (+50 ADZ)`;
                                 showToast(`🎱 ${b.num} numaralı top cebe girdi! (+50 ADZ)`, '🎱');
-                                if (pottedCount === 6) {
-                                    showToast('🏆 TEBRİKLER! Masadaki tüm 6 topu temizledin (+200 ADZ Bonus)!', '🏆');
-                                    addPoints(200);
-                                }
+                                if (pottedCount === 6) { showToast('🏆 TEBRİKLER! Masadaki tüm 6 topu temizledin (+200 ADZ Bonus)!', '🏆'); addPoints(200); }
                                 break;
                             }
                         }
@@ -2123,46 +2062,27 @@
 
                     for (let i = 0; i < billiardsBalls.length; i++) {
                         for (let j = i + 1; j < billiardsBalls.length; j++) {
-                            if (billiardsBalls[i].active && billiardsBalls[j].active) {
-                                resolveCollision(billiardsBalls[i], billiardsBalls[j]);
-                            }
+                            if (billiardsBalls[i].active && billiardsBalls[j].active) resolveCollision(billiardsBalls[i], billiardsBalls[j]);
                         }
                     }
 
                     if (billiardsCue.vx === 0 && billiardsCue.vy === 0) {
                         const ang = Math.atan2(billiardsMouse.y - billiardsCue.y, billiardsMouse.x - billiardsCue.x);
-                        ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
-                        ctx.setLineDash([6, 6]);
-                        ctx.lineWidth = 2;
-                        ctx.beginPath();
-                        ctx.moveTo(billiardsCue.x, billiardsCue.y);
-                        ctx.lineTo(billiardsCue.x + Math.cos(ang) * 180, billiardsCue.y + Math.sin(ang) * 180);
-                        ctx.stroke();
+                        ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 2;
+                        ctx.beginPath(); ctx.moveTo(billiardsCue.x, billiardsCue.y); ctx.lineTo(billiardsCue.x + Math.cos(ang) * 180, billiardsCue.y + Math.sin(ang) * 180); ctx.stroke();
                         ctx.setLineDash([]);
-
-                        ctx.strokeStyle = '#d97706';
-                        ctx.lineWidth = 5;
-                        ctx.beginPath();
-                        ctx.moveTo(billiardsCue.x - Math.cos(ang) * 18, billiardsCue.y - Math.sin(ang) * 18);
-                        ctx.lineTo(billiardsCue.x - Math.cos(ang) * 120, billiardsCue.y - Math.sin(ang) * 120);
-                        ctx.stroke();
+                        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5;
+                        ctx.beginPath(); ctx.moveTo(billiardsCue.x - Math.cos(ang) * 18, billiardsCue.y - Math.sin(ang) * 18); ctx.lineTo(billiardsCue.x - Math.cos(ang) * 120, billiardsCue.y - Math.sin(ang) * 120); ctx.stroke();
                     }
 
                     billiardsBalls.forEach(b => {
                         if (!b.active) return;
-                        ctx.fillStyle = b.color;
-                        ctx.beginPath(); ctx.arc(b.x, b.y, 11, 0, Math.PI * 2); ctx.fill();
-                        ctx.fillStyle = '#fff';
-                        ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, Math.PI * 2); ctx.fill();
-                        ctx.fillStyle = '#000';
-                        ctx.font = 'bold 8px sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillText(b.num, b.x, b.y);
+                        ctx.fillStyle = b.color; ctx.beginPath(); ctx.arc(b.x, b.y, 11, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#000'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(b.num, b.x, b.y);
                     });
 
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath(); ctx.arc(billiardsCue.x, billiardsCue.y, 11, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(billiardsCue.x, billiardsCue.y, 11, 0, Math.PI * 2); ctx.fill();
                 }
                 requestAnimationFrame(loop);
             }
@@ -2171,8 +2091,7 @@
 
         // 3. AKILLI SATRANÇ
         let chessState = [], selectedChessCell = null;
-        const whitePieces = ['♙','♖','♘','♗','♕','♔'];
-        const blackPieces = ['♟','♜','♞','♝','♛','♚'];
+        const whitePieces = ['♙','♖','♘','♗','♕','♔'], blackPieces = ['♟','♜','♞','♝','♛','♚'];
 
         function initChessBoard() {
             chessState = [
@@ -2183,13 +2102,11 @@
                 ['♙','♙','♙','♙','♙','♙','♙','♙'],
                 ['♖','♘','♗','♕','♔','♗','♘','♖']
             ];
-            selectedChessCell = null;
-            renderChessBoard();
+            selectedChessCell = null; renderChessBoard();
         }
 
         function renderChessBoard() {
-            const board = document.getElementById('chess-board');
-            if (!board) return;
+            const board = document.getElementById('chess-board'); if (!board) return;
             let html = '';
             for (let r = 0; r < 8; r++) {
                 for (let c = 0; c < 8; c++) {
@@ -2204,21 +2121,12 @@
         function clickChessCell(r, c) {
             const piece = chessState[r][c];
             if (!selectedChessCell) {
-                if (whitePieces.includes(piece)) {
-                    selectedChessCell = { r, c };
-                    renderChessBoard();
-                }
+                if (whitePieces.includes(piece)) { selectedChessCell = { r, c }; renderChessBoard(); }
             } else {
-                if (whitePieces.includes(piece)) {
-                    selectedChessCell = { r, c };
-                    renderChessBoard();
-                    return;
-                }
+                if (whitePieces.includes(piece)) { selectedChessCell = { r, c }; renderChessBoard(); return; }
                 chessState[r][c] = chessState[selectedChessCell.r][selectedChessCell.c];
                 chessState[selectedChessCell.r][selectedChessCell.c] = '';
-                selectedChessCell = null;
-                renderChessBoard();
-                addPoints(20);
+                selectedChessCell = null; renderChessBoard(); addPoints(20);
                 document.getElementById('chess-turn-status').textContent = '🤖 Bilge Robot hamle yapıyor...';
                 setTimeout(() => {
                     const botMoves = [];
@@ -2243,20 +2151,15 @@
             }
         }
 
-        // 4. GELENEKSEL TÜRK DAMASI (VEZİRLİ & TAŞ YEMELİ)
+        // 4. TÜRK DAMASI
         let checkersState = [], selectedChecker = null;
         function initCheckersBoard() {
             checkersState = Array.from({ length: 8 }, () => Array(8).fill(''));
-            for (let c = 0; c < 8; c++) {
-                checkersState[1][c] = '⚫'; checkersState[2][c] = '⚫';
-                checkersState[5][c] = '🔴'; checkersState[6][c] = '🔴';
-            }
-            selectedChecker = null;
-            renderCheckersBoard();
+            for (let c = 0; c < 8; c++) { checkersState[1][c] = '⚫'; checkersState[2][c] = '⚫'; checkersState[5][c] = '🔴'; checkersState[6][c] = '🔴'; }
+            selectedChecker = null; renderCheckersBoard();
         }
         function renderCheckersBoard() {
-            const board = document.getElementById('checkers-board');
-            if (!board) return;
+            const board = document.getElementById('checkers-board'); if (!board) return;
             let html = '';
             for (let r = 0; r < 8; r++) {
                 for (let c = 0; c < 8; c++) {
@@ -2268,28 +2171,19 @@
             board.innerHTML = html;
         }
         function clickCheckerCell(r, c) {
-            const myPieces = ['🔴', '👑'];
-            const botPieces = ['⚫', '🖤'];
+            const myPieces = ['🔴', '👑'], botPieces = ['⚫', '🖤'];
             if (!selectedChecker) {
                 if (myPieces.includes(checkersState[r][c])) { selectedChecker = { r, c }; renderCheckersBoard(); }
             } else {
                 if (!checkersState[r][c]) {
                     let movingPiece = checkersState[selectedChecker.r][selectedChecker.c];
                     if (r === 0) movingPiece = '👑';
-                    checkersState[r][c] = movingPiece;
-                    checkersState[selectedChecker.r][selectedChecker.c] = '';
-
-                    const midR = Math.floor((r + selectedChecker.r) / 2);
-                    const midC = Math.floor((c + selectedChecker.c) / 2);
+                    checkersState[r][c] = movingPiece; checkersState[selectedChecker.r][selectedChecker.c] = '';
+                    const midR = Math.floor((r + selectedChecker.r) / 2), midC = Math.floor((c + selectedChecker.c) / 2);
                     if (botPieces.includes(checkersState[midR][midC]) && (Math.abs(r - selectedChecker.r) === 2 || Math.abs(c - selectedChecker.c) === 2)) {
-                        checkersState[midR][midC] = '';
-                        addPoints(35);
-                        showToast('🔴 Rakip taşı yedin! (+35 ADZ)', '🔥');
-                    } else {
-                        addPoints(15);
-                    }
-                    selectedChecker = null;
-                    renderCheckersBoard();
+                        checkersState[midR][midC] = ''; addPoints(35); showToast('🔴 Rakip taşı yedin! (+35 ADZ)', '🔥');
+                    } else { addPoints(15); }
+                    selectedChecker = null; renderCheckersBoard();
 
                     setTimeout(() => {
                         for (let br = 6; br >= 0; br--) {
@@ -2297,25 +2191,17 @@
                                 if (botPieces.includes(checkersState[br][bc])) {
                                     if (br + 2 < 8 && myPieces.includes(checkersState[br + 1][bc]) && checkersState[br + 2][bc] === '') {
                                         checkersState[br + 2][bc] = (br + 2 === 7) ? '🖤' : checkersState[br][bc];
-                                        checkersState[br + 1][bc] = '';
-                                        checkersState[br][bc] = '';
-                                        renderCheckersBoard();
-                                        return;
+                                        checkersState[br + 1][bc] = ''; checkersState[br][bc] = ''; renderCheckersBoard(); return;
                                     }
                                     if (checkersState[br + 1][bc] === '') {
                                         checkersState[br + 1][bc] = (br + 1 === 7) ? '🖤' : checkersState[br][bc];
-                                        checkersState[br][bc] = '';
-                                        renderCheckersBoard();
-                                        return;
+                                        checkersState[br][bc] = ''; renderCheckersBoard(); return;
                                     }
                                 }
                             }
                         }
                     }, 400);
-                } else {
-                    selectedChecker = null;
-                    renderCheckersBoard();
-                }
+                } else { selectedChecker = null; renderCheckersBoard(); }
             }
         }
 
@@ -2325,8 +2211,7 @@
             const colors = [{ icon: '🔴', css: 'text-rose-600' }, { icon: '🔵', css: 'text-blue-600' }, { icon: '🟡', css: 'text-amber-600' }, { icon: '⚫', css: 'text-stone-900' }];
             okeyHand = [];
             for (let i = 0; i < 14; i++) { const c = colors[i % 4]; okeyHand.push({ num: (i % 13) + 1, icon: c.icon, css: c.css }); }
-            okeyHand.sort(() => Math.random() - 0.5); selectedOkeyIdx = null; deckCount = 42;
-            renderOkeyRack();
+            okeyHand.sort(() => Math.random() - 0.5); selectedOkeyIdx = null; deckCount = 42; renderOkeyRack();
         }
         function renderOkeyRack() {
             const rack = document.getElementById('okey-rack-tiles'); if (!rack) return;
@@ -2347,9 +2232,7 @@
             const colors = [{ icon: '🔴', css: 'text-rose-600' }, { icon: '🔵', css: 'text-blue-600' }, { icon: '🟡', css: 'text-amber-600' }, { icon: '⚫', css: 'text-stone-900' }];
             const c = colors[Math.floor(Math.random() * 4)];
             okeyHand.push({ num: Math.floor(Math.random() * 13) + 1, icon: c.icon, css: c.css });
-            deckCount = Math.max(1, deckCount - 1);
-            document.getElementById('okey-deck-count').textContent = deckCount;
-            renderOkeyRack();
+            deckCount = Math.max(1, deckCount - 1); document.getElementById('okey-deck-count').textContent = deckCount; renderOkeyRack();
         }
         function discardOkeyTile(idx) {
             if (okeyHand.length <= 14) return;
@@ -2363,41 +2246,26 @@
         let penaltyGoals = 0;
         function shootCharacterPenalty(dir) {
             const keeper = ['left', 'center', 'right'][Math.floor(Math.random() * 3)];
-            const kEl = document.getElementById('penalty-keeper-icon');
-            const bEl = document.getElementById('penalty-ball-icon');
+            const kEl = document.getElementById('penalty-keeper-icon'), bEl = document.getElementById('penalty-ball-icon');
             if (kEl) kEl.style.transform = keeper === 'left' ? 'translateX(-65px)' : keeper === 'right' ? 'translateX(65px)' : 'translateX(0)';
             if (bEl) bEl.style.transform = dir === 'left' ? 'translate(-65px, -115px) scale(0.75)' : dir === 'right' ? 'translate(65px, -115px) scale(0.75)' : 'translate(0, -115px) scale(0.75)';
-
-            if (dir !== keeper) {
-                penaltyGoals++; addPoints(80);
-                document.getElementById('penalty-score').textContent = `Skor: ${penaltyGoals} Gol`;
-                showToast('⚽ GOOOL! Harika penaltı (+80 ADZ)!', '⚽');
-            } else {
-                showToast('🧤 Kaleci kurtardı, tekrar dene!', '🧤');
-            }
-            setTimeout(() => {
-                if (kEl) kEl.style.transform = 'translateX(0)';
-                if (bEl) bEl.style.transform = 'translate(0, 0) scale(1)';
-            }, 900);
+            if (dir !== keeper) { penaltyGoals++; addPoints(80); document.getElementById('penalty-score').textContent = `Skor: ${penaltyGoals} Gol`; showToast('⚽ GOOOL! Harika penaltı (+80 ADZ)!', '⚽'); }
+            else { showToast('🧤 Kaleci kurtardı, tekrar dene!', '🧤'); }
+            setTimeout(() => { if (kEl) kEl.style.transform = 'translateX(0)'; if (bEl) bEl.style.transform = 'translate(0, 0) scale(1)'; }, 900);
         }
 
-        // 7. TAM EŞLEŞTİRMELİ HAFIZA DÜELLOSU
+        // 7. HAFIZA DÜELLOSU
         let memoryCards = [], flippedIndices = [], matchedPairs = 0, memoryLock = false;
         function initMemoryGame() {
-            const grid = document.getElementById('memory-grid');
-            if (!grid) return;
+            const grid = document.getElementById('memory-grid'); if (!grid) return;
             const icons = ['🐾', '🐾', '⚽', '⚽', '🗼', '🗼', '🏎️', '🏎️', '💇‍♀️', '💇‍♀️', '☕', '☕'];
             memoryCards = icons.sort(() => Math.random() - 0.5).map(ic => ({ icon: ic, matched: false, flipped: false }));
-            flippedIndices = [];
-            matchedPairs = 0;
-            memoryLock = false;
-            const badge = document.getElementById('memory-status-badge');
-            if (badge) badge.textContent = 'Eşleşen: 0 / 6 Çift';
+            flippedIndices = []; matchedPairs = 0; memoryLock = false;
+            const badge = document.getElementById('memory-status-badge'); if (badge) badge.textContent = 'Eşleşen: 0 / 6 Çift';
             renderMemoryGrid();
         }
         function renderMemoryGrid() {
-            const grid = document.getElementById('memory-grid');
-            if (!grid) return;
+            const grid = document.getElementById('memory-grid'); if (!grid) return;
             grid.innerHTML = memoryCards.map((c, idx) => `
                 <button onclick="flipMemoryCard(${idx})" class="h-16 rounded-2xl ${c.matched ? 'bg-emerald-600/40 border-2 border-emerald-400' : c.flipped ? 'bg-amber-500/30 border-2 border-amber-400' : 'bg-white/10 hover:bg-white/20'} text-2xl font-black cursor-pointer transition">
                     ${c.flipped || c.matched ? c.icon : '❓'}
@@ -2406,34 +2274,15 @@
         }
         function flipMemoryCard(idx) {
             if (memoryLock || memoryCards[idx].flipped || memoryCards[idx].matched) return;
-            memoryCards[idx].flipped = true;
-            flippedIndices.push(idx);
-            renderMemoryGrid();
-
+            memoryCards[idx].flipped = true; flippedIndices.push(idx); renderMemoryGrid();
             if (flippedIndices.length === 2) {
-                memoryLock = true;
-                const [i1, i2] = flippedIndices;
+                memoryLock = true; const [i1, i2] = flippedIndices;
                 if (memoryCards[i1].icon === memoryCards[i2].icon) {
-                    memoryCards[i1].matched = true;
-                    memoryCards[i2].matched = true;
-                    matchedPairs++;
-                    flippedIndices = [];
-                    memoryLock = false;
-                    addPoints(30);
-                    document.getElementById('memory-status-badge').textContent = `Eşleşen: ${matchedPairs} / 6 Çift`;
-                    renderMemoryGrid();
-                    if (matchedPairs === 6) {
-                        addPoints(120);
-                        showToast('🧠 MÜKEMMEL HAFIZA! Tüm çiftleri buldun (+120 ADZ Bonus)!', '🏆');
-                    }
+                    memoryCards[i1].matched = true; memoryCards[i2].matched = true; matchedPairs++; flippedIndices = []; memoryLock = false;
+                    addPoints(30); document.getElementById('memory-status-badge').textContent = `Eşleşen: ${matchedPairs} / 6 Çift`; renderMemoryGrid();
+                    if (matchedPairs === 6) { addPoints(120); showToast('🧠 MÜKEMMEL HAFIZA! Tüm çiftleri buldun (+120 ADZ Bonus)!', '🏆'); }
                 } else {
-                    setTimeout(() => {
-                        memoryCards[i1].flipped = false;
-                        memoryCards[i2].flipped = false;
-                        flippedIndices = [];
-                        memoryLock = false;
-                        renderMemoryGrid();
-                    }, 650);
+                    setTimeout(() => { memoryCards[i1].flipped = false; memoryCards[i2].flipped = false; flippedIndices = []; memoryLock = false; renderMemoryGrid(); }, 650);
                 }
             }
         }
@@ -2441,22 +2290,14 @@
         // SES & GENEL YARDIMCILAR
         let audioCtx = null;
         function toggleAmbientAudio() {
-            const btn = document.getElementById('ambient-audio-btn');
-            state.ambientPlaying = !state.ambientPlaying;
+            const btn = document.getElementById('ambient-audio-btn'); state.ambientPlaying = !state.ambientPlaying;
             if (state.ambientPlaying) {
                 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
                 osc.type = 'sine'; osc.frequency.value = 174; gain.gain.value = 0.015;
-                osc.connect(gain); gain.connect(audioCtx.destination);
-                osc.start();
-                window._ambOsc = osc;
-                btn.textContent = '🔊 Ortam Sesi: AÇIK';
-                showToast('Mekan huzur & sahil ambiyans sesi açıldı!', '🔊');
-            } else {
-                if (window._ambOsc) { window._ambOsc.stop(); window._ambOsc = null; }
-                btn.textContent = '🔊 Ortam Sesi: KAPALI';
-            }
+                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); window._ambOsc = osc;
+                btn.textContent = '🔊 Ortam Sesi: AÇIK'; showToast('Mekan huzur & sahil ambiyans sesi açıldı!', '🔊');
+            } else { if (window._ambOsc) { window._ambOsc.stop(); window._ambOsc = null; } btn.textContent = '🔊 Ortam Sesi: KAPALI'; }
         }
 
         function saveAvatarAndReturn() {
@@ -2464,26 +2305,15 @@
             state.myJob = document.getElementById('avatar-job-select').value;
             state.myBio = document.getElementById('avatar-bio-input').value.trim() || state.myBio;
             document.getElementById('lounge-title').textContent = `${state.myName}'in Özel Yaşam Locası`;
-            saveStateToStorage();
-            switchTab('social');
-            showToast('3D karakter profilin kaydedildi!', '✅');
+            saveStateToStorage(); switchTab('social'); showToast('3D karakter profilin kaydedildi!', '✅');
         }
         function showToast(msg, icon = '✨') {
-            const box = document.getElementById('toast-box');
-            document.getElementById('toast-icon').textContent = icon;
-            document.getElementById('toast-text').textContent = msg;
-            box.classList.remove('hidden');
-            clearTimeout(window._tTimer);
-            window._tTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+            const box = document.getElementById('toast-box'); document.getElementById('toast-icon').textContent = icon; document.getElementById('toast-text').textContent = msg;
+            box.classList.remove('hidden'); clearTimeout(window._tTimer); window._tTimer = setTimeout(() => box.classList.add('hidden'), 3600);
         }
-        function addPoints(amount) {
-            state.points += amount;
-            document.getElementById('user-points').textContent = state.points.toLocaleString('tr-TR');
-            saveStateToStorage();
-        }
+        function addPoints(amount) { state.points += amount; document.getElementById('user-points').textContent = state.points.toLocaleString('tr-TR'); saveStateToStorage(); }
         function enterAppWithMood(tabName, cityKey) {
-            document.getElementById('splash-screen').classList.add('hidden');
-            switchTab(tabName);
+            document.getElementById('splash-screen').classList.add('hidden'); switchTab(tabName);
             showToast('ADZ: TERRA 360° 3D Dünyasına hoş geldin! Aysun Tırnakcı ve mahallendeki herkes burada!', '🌍');
         }
         function showSplash() { document.getElementById('splash-screen').classList.remove('hidden'); }
@@ -2491,11 +2321,7 @@
             ['social', 'mahalle', 'builder', 'lounge', 'feed', 'games', 'avatar'].forEach(t => {
                 document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById(`tab-${t}`);
-                if (btn) {
-                    btn.className = t === tab
-                        ? 'tab-btn px-2.5 py-1.5 rounded-xl text-xs font-black transition cursor-pointer bg-[#1C1917] text-white'
-                        : 'tab-btn px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-[#1C1917]/75 hover:bg-white';
-                }
+                if (btn) btn.className = t === tab ? 'tab-btn px-2.5 py-1.5 rounded-xl text-xs font-black transition cursor-pointer bg-[#1C1917] text-white' : 'tab-btn px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-[#1C1917]/75 hover:bg-white';
             });
         }
         function openSecurityModal() { document.getElementById('security-modal').classList.remove('hidden'); }
@@ -2503,11 +2329,8 @@
         function openPitchModal() { document.getElementById('pitch-modal').classList.remove('hidden'); }
         function openPassportModal() { document.getElementById('passport-modal').classList.remove('hidden'); }
         function completeGoogleSignup() {
-            const n = document.getElementById('google-name-input').value.trim();
-            if (!n) return;
-            state.myName = n;
-            addPoints(1000);
-            document.getElementById('passport-modal').classList.add('hidden');
+            const n = document.getElementById('google-name-input').value.trim(); if (!n) return;
+            state.myName = n; addPoints(1000); document.getElementById('passport-modal').classList.add('hidden');
             showToast(`Kurucu Pasaportun oluşturuldu ${n}! (+1.000 ADZ)`, '🪪');
         }
 
