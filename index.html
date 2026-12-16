@@ -34,11 +34,6 @@
         ::-webkit-scrollbar-track { background: rgba(28, 25, 23, 0.04); }
         ::-webkit-scrollbar-thumb { background: rgba(224, 90, 54, 0.35); border-radius: 9999px; }
 
-        @keyframes popIn {
-            0% { opacity: 0; transform: translate(-50%, 6px) scale(0.92); }
-            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-        }
-        .bubble-anim { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes pulsePin {
             0%, 100% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.35); opacity: 0.7; }
@@ -68,7 +63,7 @@
         <div class="bg-[#1C1917] text-white/85 text-[11px] px-4 py-2 border-b border-white/10">
             <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
-                    <span class="text-emerald-400 font-extrabold">🔒 SSL Güvenli Bağlantı • Gerçek 3D WebGL Motoru Aktif</span>
+                    <span class="text-emerald-400 font-extrabold">🔒 SSL Güvenli Bağlantı • 3D WebGL Motoru &amp; Bulut Kayıt Aktif</span>
                     <button onclick="openSecurityModal()" class="hover:text-amber-300 underline cursor-pointer font-semibold">Güvenlik &amp; Kurallar</button>
                 </div>
                 <div class="flex items-center gap-3">
@@ -83,7 +78,7 @@
             <div class="lg:col-span-6 space-y-4">
                 <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E05A36]/10 border border-[#E05A36]/25 text-[#E05A36] text-xs font-extrabold tracking-wide">
                     <span class="w-2 h-2 rounded-full bg-[#E05A36] animate-ping"></span>
-                    YENİ NESİL 3D SOSYAL YAŞAM, MAHALLE İNŞASI &amp; ÇEVRE DÜNYASI
+                    YENİ NESİL 3D SOSYAL YAŞAM, MAHALLE İNŞASI &amp; O2O ÇEVRE DÜNYASI
                 </div>
 
                 <!-- Özel Amblemli ADZ: TERRA Logosu -->
@@ -167,7 +162,7 @@
             <div class="lg:col-span-6 bg-[#1C1917] rounded-3xl p-5 sm:p-6 text-white space-y-4 shadow-2xl border border-white/10">
                 <div class="flex items-center justify-between gap-2">
                     <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase">
-                        🎬 360° 3D SAHNE • TÜM DÜNYA HARİTASI • CANLI MÜZİK KUTUSU
+                        🎬 360° 3D SAHNE • TÜM DÜNYA HARİTASI • CANLI O2O PANOLARI
                     </span>
                     <span class="text-[11px] font-bold text-emerald-400">Tıkla Keşfet ↗</span>
                 </div>
@@ -202,7 +197,7 @@
                         </div>
                         <div class="text-xs sm:text-sm font-extrabold">Sokağının Fotoğrafını Yükle &amp; 3D İnşa Et</div>
                         <p class="text-[11px] text-white/80 leading-relaxed">
-                            Kendi sokağının görselini sahneye giydir, 3D yapılar ekle ve adım adım ziyaretçi çekme rehberiyle mahalleni doldur!
+                            Kendi sokağının görselini sahneye giydir, 3D yapılar ekle ve <b>Ana 3D Meydan Panosunda</b> canlı yayınla!
                         </p>
                     </button>
 
@@ -282,7 +277,7 @@
                     🔥 Akışı Yakala
                 </button>
                 <button onclick="switchTab('games')" id="tab-games" class="tab-btn px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-[#1C1917]/70 hover:text-[#1C1917]">
-                    🎮 Oyun Salonu (6)
+                    🎮 Oyun Salonu (7)
                 </button>
                 <button onclick="switchTab('avatar')" id="tab-avatar" class="tab-btn px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-[#1C1917]/70 hover:text-[#1C1917]">
                     🛵 3D Garaj &amp; Profil
@@ -328,7 +323,7 @@
                     </div>
                 </div>
 
-                <!-- Görsel İnteraktif Dünya Haritası (SVG Kıtalar + Canlı Pinler) -->
+                <!-- Görsel İnteraktif Dünya Haritası -->
                 <div class="relative rounded-2xl bg-gradient-to-r from-[#090D16] via-[#0F172A] to-[#1E1B4B] p-3 border border-cyan-500/30 overflow-hidden">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-[11px] text-cyan-200">
                         <span class="font-black">🗺️ CANLI UÇUŞ HARİTASI (Bir Şehre Tıkla &amp; Pasaportuna Vize Damgası Al!)</span>
@@ -336,7 +331,6 @@
                     </div>
 
                     <div class="relative h-44 sm:h-52 w-full rounded-xl bg-[#050811]/80 border border-white/10 overflow-hidden">
-                        <!-- Dünya Kıtaları Stilize Silüet Haritası -->
                         <svg class="w-full h-full opacity-35" viewBox="0 0 800 320" fill="none">
                             <path d="M95 65 L195 55 L235 105 L195 160 L145 165 L110 120 Z" fill="#38BDF8"/>
                             <path d="M215 180 L265 190 L280 255 L240 300 L215 260 Z" fill="#34D399"/>
@@ -346,31 +340,29 @@
                             <path d="M625 205 L705 205 L715 260 L635 265 Z" fill="#22D3EE"/>
                         </svg>
 
-                        <!-- Harita Üzerindeki Tıklanabilir Şehir Pinleri -->
-                        <button onclick="flyToCountryCity('ABD', 'New York', 'newyork')" style="left:23%; top:34%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-blue-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
+                        <button onclick="flyToCountryCity('🇺🇸 ABD', 'New York', 'newyork')" style="left:23%; top:34%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-blue-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-amber-300 map-pin-pulse"></span> 🇺🇸 New York
                         </button>
-                        <button onclick="flyToCountryCity('Brezilya', 'Rio de Janeiro', 'miami')" style="left:31%; top:68%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-emerald-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
+                        <button onclick="flyToCountryCity('🇧🇷 Brezilya', 'Rio de Janeiro', 'miami')" style="left:31%; top:68%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-emerald-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-amber-300 map-pin-pulse"></span> 🇧🇷 Rio
                         </button>
-                        <button onclick="flyToCountryCity('İngiltere', 'Londra', 'london')" style="left:46%; top:26%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-indigo-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
+                        <button onclick="flyToCountryCity('🇬🇧 İngiltere', 'Londra', 'london')" style="left:46%; top:26%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-indigo-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-amber-300 map-pin-pulse"></span> 🇬🇧 Londra
                         </button>
-                        <button onclick="flyToCountryCity('Fransa', 'Paris', 'paris')" style="left:49%; top:35%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-rose-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
+                        <button onclick="flyToCountryCity('🇫🇷 Fransa', 'Paris', 'paris')" style="left:49%; top:35%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-rose-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-amber-300 map-pin-pulse"></span> 🇫🇷 Paris
                         </button>
-                        <button onclick="flyToCountryCity('Türkiye', 'İstanbul (Merkez)', 'istanbul_ortakoy')" style="left:56%; top:39%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#E05A36] hover:bg-amber-500 text-white text-[10px] font-black border-2 border-amber-300 shadow-xl cursor-pointer flex items-center gap-1">
+                        <button onclick="flyToCountryCity('🇹🇷 Türkiye', 'İstanbul (Merkez)', 'istanbul_ortakoy')" style="left:56%; top:39%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#E05A36] hover:bg-amber-500 text-white text-[10px] font-black border-2 border-amber-300 shadow-xl cursor-pointer flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-white map-pin-pulse"></span> 🇹🇷 Türkiye (81 İl)
                         </button>
-                        <button onclick="flyToCountryCity('BAE', 'Dubai', 'miami')" style="left:63%; top:50%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-amber-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
+                        <button onclick="flyToCountryCity('🇦🇪 BAE', 'Dubai', 'miami')" style="left:63%; top:50%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-amber-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-white map-pin-pulse"></span> 🇦🇪 Dubai
                         </button>
-                        <button onclick="flyToCountryCity('Japonya', 'Tokyo', 'tokyo')" style="left:82%; top:38%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-purple-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
+                        <button onclick="flyToCountryCity('🇯🇵 Japonya', 'Tokyo', 'tokyo')" style="left:82%; top:38%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-1 rounded-full bg-purple-600/90 hover:bg-amber-500 text-white text-[10px] font-black border border-white shadow-lg cursor-pointer flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-amber-300 map-pin-pulse"></span> 🇯🇵 Tokyo
                         </button>
                     </div>
 
-                    <!-- Tüm Ülkeler & Türkiye 81 İl Seçici Çubuğu -->
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mt-2.5">
                         <select id="global-country-select" onchange="populateCitiesForCountry()" class="sm:col-span-4 px-3 py-2 rounded-xl bg-white text-[#1C1917] text-xs font-extrabold">
                             <option value="TR">🇹🇷 Türkiye (81 İlin Tamamı)</option>
@@ -395,19 +387,38 @@
             <!-- 360° GERÇEK 3D SAHNE (Three.js) + SAĞDA KARAKTER PROFİL & ŞEHİR LİGİ -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <div class="lg:col-span-7 space-y-3">
-                    <div id="three-stage-wrapper" class="relative h-[430px] sm:h-[480px] rounded-3xl overflow-hidden border-2 border-[#1C1917]/20 shadow-2xl bg-[#090D16] select-none">
-                        
-                        <!-- 3D WebGL Canvas -->
-                        <canvas id="three-world-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+                    <div id="three-stage-wrapper" class="relative h-[440px] sm:h-[490px] rounded-3xl overflow-hidden border-2 border-[#1C1917]/20 shadow-2xl bg-[#090D16] select-none">
+                        <canvas id="three-world-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
 
-                        <!-- Üst Bilgi & Yerel Saat / Gece-Gündüz Göstergesi -->
+                        <!-- CANLI O2O YEREL İŞLETME & MAHALLE DİJİTAL PANO (3D SAHNE ÜSTÜNDE) -->
+                        <div onclick="claimO2OQrCoupon()" class="absolute top-16 right-3 z-20 max-w-[205px] bg-gradient-to-br from-amber-500/95 to-orange-600/95 hover:scale-[1.03] transition text-[#1C1917] p-2.5 rounded-2xl shadow-2xl border-2 border-white cursor-pointer">
+                            <div class="flex items-center justify-between text-[9px] font-black uppercase tracking-wider">
+                                <span>📺 CANLI O2O PANO</span>
+                                <span class="bg-black text-amber-300 px-1.5 py-0.2 rounded">QR KUPON</span>
+                            </div>
+                            <img id="o2o-billboard-thumb" src="" class="hidden w-full h-14 object-cover rounded-lg mt-1 border border-black/20" />
+                            <div id="o2o-billboard-title" class="text-[11px] font-black leading-tight mt-1">💇‍♀️ Aysun Kuaför &amp; Ortaköy Kahvesi</div>
+                            <div id="o2o-billboard-offer" class="text-[10px] font-bold leading-tight mt-0.5">Gerçek dükkânda %20 Kahve &amp; Bakım İndirimi! Tıkla Al →</div>
+                        </div>
+
+                        <!-- 3D KARAKTERLERİN ÜSTÜNDE YÜZEN CANLI İSİM ETİKETLERİ -->
+                        <div id="label-3d-me" class="absolute z-10 pointer-events-none -translate-x-1/2 -translate-y-full px-2.5 py-0.5 rounded-full bg-[#E05A36] text-white text-[10px] font-black shadow-lg border border-white whitespace-nowrap">
+                            🧍‍♂️ Emir (Sen)
+                        </div>
+                        <div id="label-3d-aysun" onclick="selectUser('aysun', true)" class="absolute z-10 cursor-pointer -translate-x-1/2 -translate-y-full px-2.5 py-0.5 rounded-full bg-amber-500 text-[#1C1917] text-[10px] font-black shadow-lg border border-white whitespace-nowrap">
+                            💇‍♀️ Aysun Tırnakcı 🐾
+                        </div>
+                        <div id="label-3d-kaan" onclick="selectUser('kaan', true)" class="absolute z-10 cursor-pointer -translate-x-1/2 -translate-y-full px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow-lg border border-white whitespace-nowrap">
+                            ☕ Kaan (27)
+                        </div>
+
                         <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-                            <div class="bg-black/70 backdrop-blur-md text-white px-3.5 py-2 rounded-2xl border border-white/15">
+                            <div class="bg-black/75 backdrop-blur-md text-white px-3.5 py-2 rounded-2xl border border-white/15">
                                 <div class="flex items-center gap-2">
                                     <span id="stage-location-title" class="text-xs sm:text-sm font-extrabold">🇹🇷 Türkiye / İstanbul — Ortaköy 3D Meydanı</span>
                                     <span id="stage-time-badge" class="px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-300 text-[10px] font-black">☀️ Gündüz</span>
                                 </div>
-                                <div id="stage-event-subtitle" class="text-[10px] sm:text-xs text-cyan-300 font-bold">🖱️ Fareyle 360° Döndür • Zemine Tıkla 3D Karakterin Yürüsün!</div>
+                                <div id="stage-event-subtitle" class="text-[10px] sm:text-xs text-cyan-300 font-bold">👆 Parmak/Fareyle 360° Döndür • Zemine Tıkla Karakterin Yürüsün!</div>
                             </div>
                             <div class="flex items-center gap-1.5 pointer-events-auto">
                                 <button onclick="toggleDayNight3D()" class="bg-white/15 hover:bg-white/25 backdrop-blur-md text-white px-2.5 py-1.5 rounded-xl text-[10px] font-black border border-white/20 cursor-pointer">
@@ -419,15 +430,13 @@
                             </div>
                         </div>
 
-                        <!-- Karakterin Üstündeki Canlı Sohbet Balonu Overlay -->
-                        <div class="absolute top-20 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-                            <div id="live-3d-speech-bubble" class="px-4 py-1.5 rounded-2xl bg-white/95 text-[#1C1917] text-xs font-extrabold shadow-xl border-2 border-amber-400 whitespace-nowrap max-w-[300px] truncate">
+                        <div class="absolute top-20 left-3 z-20 pointer-events-none">
+                            <div id="live-3d-speech-bubble" class="px-3.5 py-1.5 rounded-2xl bg-white/95 text-[#1C1917] text-xs font-extrabold shadow-xl border-2 border-amber-400 max-w-[240px] truncate">
                                 💬 Emir: Selam! Yeni 3D dünyaya hoş geldiniz! 👋
                             </div>
                         </div>
 
-                        <!-- Sol Alt: Servis Robotu & Araç Durumu -->
-                        <div onclick="requestRobotService()" class="absolute bottom-3 left-3 z-20 bg-blue-950/90 hover:bg-blue-900 text-white px-3 py-2 rounded-2xl shadow-lg border border-blue-400/50 cursor-pointer transition flex items-center gap-2 max-w-[230px]">
+                        <div onclick="requestRobotService()" class="absolute bottom-3 left-3 z-20 bg-blue-950/90 hover:bg-blue-900 text-white px-3 py-2 rounded-2xl shadow-lg border border-blue-400/50 cursor-pointer transition flex items-center gap-2 max-w-[225px]">
                             <span class="text-xl">🤖</span>
                             <div>
                                 <div id="robot-role-title" class="text-[10px] font-black text-sky-300 uppercase">SERVİS ROBOTU AKTİF</div>
@@ -435,7 +444,6 @@
                             </div>
                         </div>
 
-                        <!-- Sağ Alt: Aysun Tırnakcı & Pati Noktası -->
                         <div onclick="feedStreetPets()" class="absolute bottom-3 right-3 z-20 bg-emerald-950/90 hover:bg-emerald-900 text-white px-3 py-2 rounded-2xl shadow-lg border border-emerald-400/50 cursor-pointer transition flex items-center gap-2 max-w-[235px]">
                             <span class="text-xl">💇‍♀️🐾</span>
                             <div>
@@ -445,7 +453,6 @@
                         </div>
                     </div>
 
-                    <!-- Sohbet Balonu & Odaya Özel Mesaj -->
                     <div class="bg-white p-3 rounded-2xl border border-[#1C1917]/10 shadow-sm space-y-2">
                         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                             <select id="chat-privacy-select" class="px-3 py-2.5 rounded-xl bg-[#FBF7F4] border border-[#1C1917]/15 text-xs font-extrabold text-[#1C1917]">
@@ -460,9 +467,8 @@
                     </div>
                 </div>
 
-                <!-- Sağ Kolon: Ana Karakter Aysun Tırnakcı / Seçili Üye & Şehir Popülerlik Ligi -->
+                <!-- Sağ Kolon: Ana Karakter Aysun Tırnakcı / Seçili Üye & Şehir Ligi -->
                 <div class="lg:col-span-5 space-y-4">
-                    <!-- Seçili Karakter Profil Özeti -->
                     <div id="selected-user-card" class="bg-white rounded-3xl p-4 border-2 border-[#E05A36]/30 shadow-md space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-3">
@@ -487,7 +493,6 @@
                         </div>
                     </div>
 
-                    <!-- Mekandaki 3D Karakterler -->
                     <div class="bg-white rounded-3xl p-4 border border-[#1C1917]/10 shadow-sm space-y-2">
                         <div class="flex items-center justify-between">
                             <h2 class="text-xs font-black uppercase text-[#1C1917]/70">🧍‍♂️ Mekandaki 3D Karakterler (Tıkla &amp; İncele)</h2>
@@ -496,23 +501,22 @@
                         <div id="nearby-users-list" class="space-y-1.5 max-h-[120px] overflow-y-auto pr-1"></div>
                     </div>
 
-                    <!-- Canlı Şehir Popülerlik Ligi -->
                     <div class="bg-[#1C1917] text-white rounded-3xl p-4 border border-amber-400/30 shadow-sm space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-black text-amber-400">🏆 CANLI ŞEHİR POPÜLERLİK LİGİ (TOP 4)</span>
                             <span class="text-[10px] text-emerald-400 font-bold">Anlık Kalabalık</span>
                         </div>
                         <div class="grid grid-cols-2 gap-1.5 text-[11px]">
-                            <button onclick="flyToCountryCity('Türkiye', 'İstanbul', 'istanbul_ortakoy')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between cursor-pointer">
+                            <button onclick="flyToCountryCity('🇹🇷 Türkiye', 'İstanbul', 'istanbul_ortakoy')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between cursor-pointer">
                                 <span>🥇 🇹🇷 İstanbul</span><span class="text-amber-300 font-black">1.840 Kişi</span>
                             </button>
-                            <button onclick="flyToCountryCity('ABD', 'New York', 'newyork')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between cursor-pointer">
+                            <button onclick="flyToCountryCity('🇺🇸 ABD', 'New York', 'newyork')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between cursor-pointer">
                                 <span>🥈 🇺🇸 New York</span><span class="text-amber-300 font-black">1.290 Kişi</span>
                             </button>
-                            <button onclick="flyToCountryCity('Fransa', 'Paris', 'paris')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between cursor-pointer">
+                            <button onclick="flyToCountryCity('🇫🇷 Fransa', 'Paris', 'paris')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between cursor-pointer">
                                 <span>🥉 🇫🇷 Paris</span><span class="text-amber-300 font-black">940 Kişi</span>
                             </button>
-                            <button onclick="flyToCountryCity('Japonya', 'Tokyo', 'tokyo')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between cursor-pointer">
+                            <button onclick="flyToCountryCity('🇯🇵 Japonya', 'Tokyo', 'tokyo')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-between cursor-pointer">
                                 <span>4️⃣ 🇯🇵 Tokyo</span><span class="text-amber-300 font-black">875 Kişi</span>
                             </button>
                         </div>
@@ -564,15 +568,23 @@
                         🔥 Resmi Meydan Okuma İlanı Yayınla (+60 ADZ)
                     </button>
 
-                    <div class="p-4 rounded-2xl bg-[#1C1917] text-white space-y-2.5">
+                    <!-- GÖRSEL 1v1 OKÇULUK & DART HEDEF SAHNESİ -->
+                    <div class="p-4 rounded-2xl bg-[#1C1917] text-white space-y-3 border border-amber-400/30">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-amber-400">🎯🏹 HIZLI 1v1 DART &amp; OKÇULUK DÜELLOSU</span>
+                            <span class="text-xs font-black text-amber-400">🎯🏹 CANLI 1v1 OKÇULUK &amp; DART POLİGONU</span>
                             <span id="duel-score-badge" class="text-[10px] font-black text-emerald-400">Skorun: 0</span>
                         </div>
-                        <p class="text-[11px] text-white/75">Rakip mahalle temsilcisine karşı tek atışta tam 12'den vur, mahallene puan kazandır!</p>
+                        
+                        <div class="relative h-44 rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 to-emerald-950 border border-white/15 flex items-center justify-center">
+                            <canvas id="archery-dart-canvas" class="w-full h-full block"></canvas>
+                            <div id="archery-hit-banner" class="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/75 text-amber-300 text-[10px] font-black whitespace-nowrap">
+                                Hedefe nişan al ve atış butonuna bas!
+                            </div>
+                        </div>
+
                         <div class="grid grid-cols-2 gap-2">
                             <button onclick="playQuick1v1Duel('dart')" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black cursor-pointer">🎯 1v1 Dart Atışı Yap</button>
-                            <button onclick="playQuick1v1Duel('archery')" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black cursor-pointer">🏹 1v1 Ok Atışı Yap</button>
+                            <button onclick="playQuick1v1Duel('archery')" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black cursor-pointer">🏹 1v1 Yay &amp; Ok At</button>
                         </div>
                     </div>
                 </div>
@@ -583,7 +595,7 @@
                             <h3 class="text-sm font-black text-[#1C1917]">📢 CANLI MAHALLE MEYDAN OKUMALARI (#BizimMahalle)</h3>
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">Canlı Derbi Akışı</span>
                         </div>
-                        <div id="mahalle-challenges-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+                        <div id="mahalle-challenges-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
                     </div>
                 </div>
             </div>
@@ -592,9 +604,9 @@
         <!-- ==================== SEKME 3: 🏗️ 3D SOKAĞINI & MAHALLE ORTAMINI İNŞA ET ==================== -->
         <section id="view-builder" class="hidden space-y-5">
             <div class="bg-gradient-to-r from-[#1E1B4B] via-[#31102F] to-[#7C2D12] text-white rounded-3xl p-5 sm:p-6 border border-amber-400/35 shadow-xl space-y-2">
-                <span class="px-3 py-1 rounded-full bg-amber-500 text-[#1C1917] text-[10px] font-black uppercase">🏗️ ÖNE ÇIKAN ÖZELLİK • GERÇEK FOTOĞRAFTAN 3D SOKAK TASARIMI</span>
-                <h2 class="text-xl sm:text-2xl font-black">Kendi Sokağının Fotoğrafını Yükle, 3D Yapılarla İnşa Et &amp; İnsanları Çek!</h2>
-                <p class="text-xs text-white/85">Elindeki gerçek mahalle/sokak fotoğrafını yükleyerek 3D perspektif sahneye dönüştür; üzerine 3D kafe, halı saha, sokak lambası ve pati evi yerleştirip ziyaretçi çekme sihirbazıyla sokağını canlandır!</p>
+                <span class="px-3 py-1 rounded-full bg-amber-500 text-[#1C1917] text-[10px] font-black uppercase">🏗️ ÖNE ÇIKAN ÖZELLİK • GERÇEK FOTOĞRAFTAN 3D SOKAK &amp; O2O PANO</span>
+                <h2 class="text-xl sm:text-2xl font-black">Kendi Sokağının Fotoğrafını Yükle, 3D Yapılarla İnşa Et &amp; Ana Meydan Panosunda Yayınla!</h2>
+                <p class="text-xs text-white/85">Elindeki gerçek mahalle/sokak fotoğrafını yükleyerek 3D sahneye dönüştür; üzerine 3D kafe, halı saha, sokak lambası ve pati evi yerleştir ve tek tuşla **Ana 3D Meydan Panosuna** yansıt!</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -621,13 +633,13 @@
                     </div>
 
                     <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
-                        <div class="text-xs font-black text-emerald-900">ADIM 3 &amp; 4: İnsanları Sokağına Nasıl Çekersin? 🚀</div>
+                        <div class="text-xs font-black text-emerald-900">ADIM 3 &amp; 4: İnsanları Sokağına Çek &amp; 3D Meydan Panosuna Yansıt 🚀</div>
                         <div class="grid grid-cols-1 gap-1.5">
                             <button onclick="promoteStreetToFeed('☕ Sokağımızda Ücretsiz İlk Kahve İkramı Başladı!')" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer">
                                 📢 "Ücretsiz Kahve İkramı" İle Ziyaretçi Çek (+50 ADZ)
                             </button>
-                            <button onclick="promoteStreetToFeed('⚽ Mahalleler Arası Halı Saha Turnuvası Sokağımızda Başlıyor!')" class="py-2 px-3 rounded-xl bg-[#E05A36] hover:bg-[#c94b29] text-white text-xs font-black cursor-pointer">
-                                🔥 "Halı Saha &amp; Müzik Etkinliği" Duyurusu Yap (+50 ADZ)
+                            <button onclick="publishBillboardAdFromStreet()" class="py-2 px-3 rounded-xl bg-[#E05A36] hover:bg-[#c94b29] text-white text-xs font-black cursor-pointer">
+                                📺 Ana 3D Meydan O2O Panosunda Canlı Yayınla (+50 ADZ)
                             </button>
                         </div>
                     </div>
@@ -652,8 +664,8 @@
                         <div id="street-3d-props-layer" class="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-3 my-auto" style="transform: perspective(700px) rotateX(12deg);"></div>
 
                         <div class="relative z-10 bg-black/75 backdrop-blur-md text-white p-3 rounded-2xl border border-white/15 flex items-center justify-between text-xs">
-                            <span>💡 Yeni yapılar ekledikçe mahallenin puanı ve ziyaretçi akışı artar!</span>
-                            <button onclick="publishBillboardAdFromStreet()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-[#1C1917] font-black cursor-pointer shrink-0">📢 Panoda Yayınla</button>
+                            <span>💡 Panoda yayınladığında 3D dünyadaki tüm ziyaretçiler sokağını görür!</span>
+                            <button onclick="publishBillboardAdFromStreet()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-[#1C1917] font-black cursor-pointer shrink-0">📺 3D Panoda Yayınla</button>
                         </div>
                     </div>
                 </div>
@@ -757,26 +769,63 @@
             </div>
         </section>
 
-        <!-- ==================== SEKME 6: 🎮 OYUN SALONU (6 OYUN + AKILLI ROBOT RAKİPLER) ==================== -->
+        <!-- ==================== SEKME 6: 🎮 OYUN SALONU (7 TAM ÇALIŞAN OYUN) ==================== -->
         <section id="view-games" class="hidden space-y-4">
             <div class="bg-white p-4 rounded-3xl border border-[#1C1917]/10 shadow-sm space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-base sm:text-lg font-black text-[#1C1917]">🎮 Sosyalleşme Oyun Salonu — Karşılık Veren Akıllı Robot Rakipler Aktif!</h2>
-                        <p class="text-xs text-[#1C1917]/65">Satrançta, Damada ve Okey'de hamleni yaptığın an karşıdaki yapay zeka robotu hamle yapar!</p>
+                        <h2 class="text-base sm:text-lg font-black text-[#1C1917]">🎮 Sosyalleşme Oyun Salonu — 7 Canlı Oyun &amp; Akıllı Robot Rakipler!</h2>
+                        <p class="text-xs text-[#1C1917]/65">6-Toplu Cepli Bilardo, Canlı Okçuluk &amp; Dart Poligonu, Akıllı Satranç, Vezirli Türk Daması, Okey, Penaltı ve Hafıza Düellosu!</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="selectActiveGame('chess')" id="gbtn-chess" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917] text-amber-300 text-xs font-extrabold cursor-pointer">♟️ 1. Akıllı Satranç (Bot Karşılıklı)</button>
-                    <button onclick="selectActiveGame('checkers')" id="gbtn-checkers" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">🔴 2. Türk Daması (Bot Karşılıklı)</button>
-                    <button onclick="selectActiveGame('okey')" id="gbtn-okey" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">🀄 3. Türk Okey &amp; 101 Okey</button>
-                    <button onclick="selectActiveGame('billiards')" id="gbtn-billiards" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">🎱 4. 8-Top Bilardo</button>
-                    <button onclick="selectActiveGame('penalty')" id="gbtn-penalty" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">⚽ 5. Halı Saha Penaltı</button>
-                    <button onclick="selectActiveGame('memory')" id="gbtn-memory" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">🧠 6. Hafıza Düellosu</button>
+                    <button onclick="selectActiveGame('billiards')" id="gbtn-billiards" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917] text-amber-300 text-xs font-extrabold cursor-pointer">🎱 1. 6-Toplu Bilardo (Tam Masa)</button>
+                    <button onclick="selectActiveGame('archery')" id="gbtn-archery" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">🏹 2. Okçuluk &amp; Dart Poligonu</button>
+                    <button onclick="selectActiveGame('chess')" id="gbtn-chess" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">♟️ 3. Akıllı Satranç (Bot)</button>
+                    <button onclick="selectActiveGame('checkers')" id="gbtn-checkers" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">🔴 4. Türk Daması (Vezirli)</button>
+                    <button onclick="selectActiveGame('okey')" id="gbtn-okey" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">🀄 5. Türk Okey &amp; 101</button>
+                    <button onclick="selectActiveGame('penalty')" id="gbtn-penalty" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">⚽ 6. Halı Saha Penaltı</button>
+                    <button onclick="selectActiveGame('memory')" id="gbtn-memory" class="game-tab-btn px-3.5 py-2 rounded-xl bg-[#1C1917]/5 text-[#1C1917] text-xs font-extrabold cursor-pointer">🧠 7. Hafıza Düellosu</button>
                 </div>
             </div>
 
-            <div id="game-panel-chess" class="game-panel bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
+            <!-- 1. TAM 6-TOPLU CEPLİ VE ISTAKALI BİLARDO MASASI -->
+            <div id="game-panel-billiards" class="game-panel bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <span class="text-xs font-black text-emerald-400">🎱 6-TOPLU CEPLİ BİLARDO MASASI (Fare/Parmakla Nişan Al, Masaya Tıkla &amp; Vur!)</span>
+                        <div class="text-[11px] text-white/70">Beyaz toptan çıkan nişan çizgisini renkli toplara doğrultup tıkla; 6 köşe ve orta ceplere topları sok!</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="billiards-score" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black">Cebe Giren: 0 / 6 Top</span>
+                        <button onclick="resetBilliardsBalls()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold cursor-pointer">🔄 Topları Diz</button>
+                    </div>
+                </div>
+                <div class="relative h-[360px] rounded-2xl overflow-hidden border-8 border-amber-900 bg-emerald-800 shadow-inner">
+                    <canvas id="billiards-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
+            </div>
+
+            <!-- 2. CANLI GÖRSEL OKÇULUK & DART POLİGONU -->
+            <div id="game-panel-archery" class="game-panel hidden bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <span class="text-xs font-black text-sky-400">🏹🎯 CANLI 1v1 OKÇULUK &amp; DART POLİGONU (Hedef Tahtasına Tıkla veya Butonla At!)</span>
+                        <div class="text-[11px] text-white/70">Hareketli hedef tahtasının tam ortasındaki sarı 12 puan halkasına nişan al!</div>
+                    </div>
+                    <span id="salon-archery-score" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black">Toplam Puan: 0</span>
+                </div>
+                <div class="relative h-[340px] rounded-2xl overflow-hidden border-2 border-amber-500/40 bg-gradient-to-b from-slate-900 via-indigo-950 to-emerald-950">
+                    <canvas id="salon-archery-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="fireSalonArrow('arrow')" class="py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black cursor-pointer">🏹 Yay Ger &amp; Ok Fırlat</button>
+                    <button onclick="fireSalonArrow('dart')" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black cursor-pointer">🎯 Profesyonel Dart At</button>
+                </div>
+            </div>
+
+            <!-- 3. AKILLI SATRANÇ -->
+            <div id="game-panel-chess" class="game-panel hidden bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <span class="text-xs font-black text-amber-400">♟️ CANLI SATRANÇ (Beyaz Taşlar Senin • Siyah Taşları Bilge Robot Oynar!)</span>
@@ -787,17 +836,19 @@
                 <div class="max-w-md mx-auto"><div id="chess-board" class="grid grid-cols-8 border-4 border-amber-700 rounded-xl overflow-hidden aspect-square"></div></div>
             </div>
 
+            <!-- 4. TÜRK DAMASI (VEZİRLİ) -->
             <div id="game-panel-checkers" class="game-panel hidden bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <span class="text-xs font-black text-rose-400">🔴 GELENEKSEL TÜRK DAMASI (Kırmızı Taş Senin • Siyah Taşları Bot Oynar!)</span>
-                        <div id="checkers-turn-status" class="text-xs text-emerald-300 font-bold mt-0.5">Sıra Sende: Kırmızı taşını ileri veya yana sür!</div>
+                        <span class="text-xs font-black text-rose-400">🔴 GELENEKSEL TÜRK DAMASI (En Üste Ulaşan Taş 👑 Dama Olur!)</span>
+                        <div id="checkers-turn-status" class="text-xs text-emerald-300 font-bold mt-0.5">Sıra Sende: Kırmızı taşını ileri veya yana sür, rakip taşın üzerinden atla!</div>
                     </div>
                     <button onclick="initCheckersBoard()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold cursor-pointer">🔄 Yeni Dama Oyunu</button>
                 </div>
                 <div class="max-w-md mx-auto"><div id="checkers-board" class="grid grid-cols-8 border-4 border-stone-600 rounded-xl overflow-hidden aspect-square"></div></div>
             </div>
 
+            <!-- 5. TÜRK OKEY & 101 -->
             <div id="game-panel-okey" class="game-panel hidden bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-black text-sky-400">🀄 CANLI TÜRK OKEY &amp; 101 OKEY MASASI (Bot Rakipler Taş Atar!)</span>
@@ -825,16 +876,7 @@
                 </div>
             </div>
 
-            <div id="game-panel-billiards" class="game-panel hidden bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
-                <div class="flex justify-between items-center">
-                    <span class="text-xs font-black text-emerald-400">🎱 KARAKTER KONTROLLÜ 8-TOP BİLARDO (Masanın Üzerine Tıkla &amp; Vur)</span>
-                    <span id="billiards-score" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black">Cebe Giren: 0 / 6 Top</span>
-                </div>
-                <div class="relative h-[340px] rounded-2xl overflow-hidden border-8 border-amber-900 bg-emerald-800">
-                    <canvas id="billiards-canvas" class="w-full h-full block cursor-crosshair"></canvas>
-                </div>
-            </div>
-
+            <!-- 6. PENALTI -->
             <div id="game-panel-penalty" class="game-panel hidden bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-black text-amber-400">⚽ HALI SAHA PENALTI DÜELLOSU</span>
@@ -853,7 +895,18 @@
                 </div>
             </div>
 
+            <!-- 7. TAM EŞLEŞTİRMELİ HAFIZA DÜELLOSU -->
             <div id="game-panel-memory" class="game-panel hidden bg-[#1C1917] text-white rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <span class="text-xs font-black text-purple-400">🧠 CANLI HAFIZA DÜELLOSU (Aynı İkonları Eşleştir!)</span>
+                        <div class="text-[11px] text-white/70">İki kart aç, aynı sembolleri buldukça +30 ADZ kazan, tümünü bitirince +120 ADZ bonus al!</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="memory-status-badge" class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-black">Eşleşen: 0 / 6 Çift</span>
+                        <button onclick="initMemoryGame()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold cursor-pointer">🔄 Yeniden Karıştır</button>
+                    </div>
+                </div>
                 <div id="memory-grid" class="grid grid-cols-4 gap-3 max-w-md mx-auto"></div>
             </div>
         </section>
@@ -867,7 +920,7 @@
                             <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[10px] font-black uppercase">🏎️ PUAN TOPLA &amp; 3D ARAÇ SAHİBİ OL</span>
                             <h2 class="text-lg font-black text-[#1C1917] mt-1">3D Garaj &amp; Ayrıcalık Mağazası</h2>
                         </div>
-                        <span class="text-xs font-black text-emerald-700">Sahnede Anında Görünür!</span>
+                        <span class="text-xs font-black text-emerald-700">Sahnede Anında Görünür &amp; Kaydedilir!</span>
                     </div>
                     <p class="text-xs text-[#1C1917]/75">Sosyal ağlardan paylaşım yaparak veya oyun oynayarak topladığın puanlarla 3D araç kilidini aç; karakterinin yanında 3D dünyada hemen kullan!</p>
 
@@ -876,7 +929,7 @@
                             <div class="text-3xl">🛵</div>
                             <div class="text-xs font-black">3D Elektrikli Scooter</div>
                             <div class="text-[11px] font-extrabold text-[#E05A36]">500 ADZ Puan</div>
-                            <button onclick="unlockAndEquip3DVehicle('scooter', 500, '🛵 3D Elektrikli Scooter')" class="w-full py-2 rounded-xl bg-[#1C1917] hover:bg-[#E05A36] text-white text-xs font-black cursor-pointer">
+                            <button id="btn-veh-scooter" onclick="unlockAndEquip3DVehicle('scooter', 500, '🛵 3D Elektrikli Scooter')" class="w-full py-2 rounded-xl bg-[#1C1917] hover:bg-[#E05A36] text-white text-xs font-black cursor-pointer">
                                 Kilidi Aç &amp; Sür
                             </button>
                         </div>
@@ -884,7 +937,7 @@
                             <div class="text-3xl">🏍️</div>
                             <div class="text-xs font-black">3D Spor Motosiklet</div>
                             <div class="text-[11px] font-extrabold text-[#E05A36]">1.500 ADZ Puan</div>
-                            <button onclick="unlockAndEquip3DVehicle('moto', 1500, '🏍️ 3D Spor Motosiklet')" class="w-full py-2 rounded-xl bg-[#1C1917] hover:bg-[#E05A36] text-white text-xs font-black cursor-pointer">
+                            <button id="btn-veh-moto" onclick="unlockAndEquip3DVehicle('moto', 1500, '🏍️ 3D Spor Motosiklet')" class="w-full py-2 rounded-xl bg-[#1C1917] hover:bg-[#E05A36] text-white text-xs font-black cursor-pointer">
                                 Kilidi Aç &amp; Sür
                             </button>
                         </div>
@@ -892,7 +945,7 @@
                             <div class="text-3xl">🏎️</div>
                             <div class="text-xs font-black">3D Süper Spor Araba</div>
                             <div class="text-[11px] font-extrabold text-[#E05A36]">3.000 ADZ Puan</div>
-                            <button onclick="unlockAndEquip3DVehicle('car', 3000, '🏎️ 3D Süper Spor Araba')" class="w-full py-2 rounded-xl bg-[#1C1917] hover:bg-[#E05A36] text-white text-xs font-black cursor-pointer">
+                            <button id="btn-veh-car" onclick="unlockAndEquip3DVehicle('car', 3000, '🏎️ 3D Süper Spor Araba')" class="w-full py-2 rounded-xl bg-[#1C1917] hover:bg-[#E05A36] text-white text-xs font-black cursor-pointer">
                                 Kilidi Aç &amp; Sür
                             </button>
                         </div>
@@ -1033,6 +1086,8 @@
 
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
+        const STORAGE_KEY = 'adz_terra_v2_state';
+
         const state = {
             points: 1250,
             inviteCount: 0,
@@ -1042,11 +1097,42 @@
             myBubble: 'Selam! Yeni 3D dünyaya hoş geldiniz! 👋',
             selectedCity: 'istanbul_ortakoy',
             selectedUserId: 'aysun',
+            unlockedVehicles: [],
             equippedVehicle: null,
             visitedCountries: ['🇹🇷 Türkiye', '🇫🇷 Fransa'],
             isNight3D: false,
-            ambientPlaying: false
+            ambientPlaying: false,
+            o2oAd: {
+                title: '💇‍♀️ Aysun Kuaför & Ortaköy Kahvesi',
+                offer: 'Gerçek dükkânda %20 Kahve & Bakım İndirimi! Tıkla Al →',
+                img: ''
+            }
         };
+
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    points: state.points,
+                    inviteCount: state.inviteCount,
+                    myName: state.myName,
+                    myJob: state.myJob,
+                    myBio: state.myBio,
+                    unlockedVehicles: state.unlockedVehicles,
+                    equippedVehicle: state.equippedVehicle,
+                    visitedCountries: state.visitedCountries,
+                    o2oAd: state.o2oAd
+                }));
+            } catch (e) {}
+        }
+
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                Object.assign(state, saved);
+            } catch (e) {}
+        }
 
         const turkiye81Iller = [
             "Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir",
@@ -1100,6 +1186,7 @@
             }
             document.getElementById('passport-stamps-counter').textContent = `🛂 Pasaport Damgaların: ${state.visitedCountries.length} Ülke`;
             renderVisaStamps();
+            saveStateToStorage();
 
             overlay.classList.remove('hidden');
             setTimeout(() => {
@@ -1122,9 +1209,25 @@
             }
         }
 
-        let threeScene, threeCamera, threeRenderer, my3DGroup, vehicle3DMesh, ambientLight, sunLight;
+        // ==================== 360° THREE.JS SAHNESİ (MOBİL TOUCH + YÜZEN İSİM ETİKETLERİ) ====================
+        let threeScene, threeCamera, threeRenderer, my3DGroup, aysun3DGroup, kaan3DGroup, vehicle3DMesh, ambientLight, sunLight;
         let my3DTarget = { x: 0, z: 2 };
         let npc3DGroups = [];
+
+        function project3DToScreen(obj3D, labelEl, wrapper, yOffset = 2.85) {
+            if (!obj3D || !labelEl || !threeCamera || !wrapper) return;
+            const pos = new THREE.Vector3(obj3D.position.x, obj3D.position.y + yOffset, obj3D.position.z);
+            pos.project(threeCamera);
+            if (pos.z > 1) {
+                labelEl.style.display = 'none';
+                return;
+            }
+            labelEl.style.display = 'block';
+            const sx = (pos.x * 0.5 + 0.5) * wrapper.clientWidth;
+            const sy = (-pos.y * 0.5 + 0.5) * wrapper.clientHeight;
+            labelEl.style.left = `${sx}px`;
+            labelEl.style.top = `${sy}px`;
+        }
 
         function initThree3DWorld() {
             const canvas = document.getElementById('three-world-canvas');
@@ -1199,15 +1302,15 @@
             my3DGroup.position.set(0, 0, 2);
             threeScene.add(my3DGroup);
 
-            const aysun3D = create3DHuman(0xec4899, 0xfde047, true);
-            aysun3D.position.set(-3.2, 0, -1.5);
-            threeScene.add(aysun3D);
-            npc3DGroups.push(aysun3D);
+            aysun3DGroup = create3DHuman(0xec4899, 0xfde047, true);
+            aysun3DGroup.position.set(-3.2, 0, -1.5);
+            threeScene.add(aysun3DGroup);
+            npc3DGroups.push(aysun3DGroup);
 
-            const kaan3D = create3DHuman(0x10b981, 0x292524, false);
-            kaan3D.position.set(3.4, 0, -1.2);
-            threeScene.add(kaan3D);
-            npc3DGroups.push(kaan3D);
+            kaan3DGroup = create3DHuman(0x10b981, 0x292524, false);
+            kaan3DGroup.position.set(3.4, 0, -1.2);
+            threeScene.add(kaan3DGroup);
+            npc3DGroups.push(kaan3DGroup);
 
             const dogGroup = new THREE.Group();
             const dogBody = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 0.35), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
@@ -1218,25 +1321,57 @@
             dogGroup.position.set(-2.1, 0, -1.2);
             threeScene.add(dogGroup);
 
-            let isDragging = false, prevX = 0, camAngle = 0;
-            canvas.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; });
-            window.addEventListener('mouseup', () => { isDragging = false; });
-            window.addEventListener('mousemove', (e) => {
+            // Fare + Mobil Dokunmatik (Touch) 360° Kamera Döndürme
+            let isDragging = false, prevX = 0, camAngle = 0, dragMoved = false;
+
+            function startRotate(clientX) {
+                isDragging = true;
+                prevX = clientX;
+                dragMoved = false;
+            }
+            function moveRotate(clientX) {
                 if (!isDragging) return;
-                camAngle -= (e.clientX - prevX) * 0.008;
-                prevX = e.clientX;
+                const delta = clientX - prevX;
+                if (Math.abs(delta) > 3) dragMoved = true;
+                camAngle -= delta * 0.008;
+                prevX = clientX;
                 threeCamera.position.x = Math.sin(camAngle) * 13.5;
                 threeCamera.position.z = Math.cos(camAngle) * 13.5;
                 threeCamera.lookAt(0, 1.2, 0);
-            });
+            }
+            function endRotate() { isDragging = false; }
+
+            canvas.addEventListener('mousedown', (e) => startRotate(e.clientX));
+            window.addEventListener('mouseup', endRotate);
+            window.addEventListener('mousemove', (e) => moveRotate(e.clientX));
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) startRotate(e.touches[0].clientX);
+            }, { passive: true });
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) moveRotate(e.touches[0].clientX);
+            }, { passive: true });
+            canvas.addEventListener('touchend', endRotate);
 
             canvas.addEventListener('click', (e) => {
+                if (dragMoved) return;
                 const rect = canvas.getBoundingClientRect();
                 const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
                 const nz = ((e.clientY - rect.top) / rect.height) * 2 - 1;
                 my3DTarget.x = Math.max(-9, Math.min(9, nx * 8));
                 my3DTarget.z = Math.max(-6, Math.min(7, nz * 6));
             });
+
+            window.addEventListener('resize', () => {
+                if (!wrapper || !threeRenderer || !threeCamera) return;
+                threeCamera.aspect = wrapper.clientWidth / wrapper.clientHeight;
+                threeCamera.updateProjectionMatrix();
+                threeRenderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+            });
+
+            const lblMe = document.getElementById('label-3d-me');
+            const lblAysun = document.getElementById('label-3d-aysun');
+            const lblKaan = document.getElementById('label-3d-kaan');
 
             let clock = 0;
             function animate3D() {
@@ -1258,6 +1393,12 @@
                 npc3DGroups.forEach((npc, idx) => {
                     npc.position.y = Math.abs(Math.sin(clock * 0.7 + idx)) * 0.05;
                 });
+
+                if (lblMe) lblMe.textContent = `🧍‍♂️ ${state.myName} (Sen)`;
+                project3DToScreen(my3DGroup, lblMe, wrapper, 2.8);
+                project3DToScreen(aysun3DGroup, lblAysun, wrapper, 2.8);
+                project3DToScreen(kaan3DGroup, lblKaan, wrapper, 2.8);
+
                 threeRenderer.render(threeScene, threeCamera);
             }
             animate3D();
@@ -1276,27 +1417,67 @@
             set3DSceneNightMode(!state.isNight3D);
         }
 
+        function equip3DVehicleMesh(type) {
+            if (!threeScene || !my3DGroup || !type) return;
+            if (vehicle3DMesh) my3DGroup.remove(vehicle3DMesh);
+            const vGroup = new THREE.Group();
+            const color = type === 'scooter' ? 0x22d3ee : type === 'moto' ? 0xf59e0b : 0xef4444;
+            const w = type === 'car' ? 1.5 : 0.6;
+            const l = type === 'car' ? 2.6 : 1.5;
+            const body = new THREE.Mesh(new THREE.BoxGeometry(w, 0.45, l), new THREE.MeshStandardMaterial({ color }));
+            body.position.set(1.2, 0.35, 0);
+            vGroup.add(body);
+            vehicle3DMesh = vGroup;
+            my3DGroup.add(vehicle3DMesh);
+        }
+
         function unlockAndEquip3DVehicle(type, cost, label) {
-            if (state.points < cost) {
-                showToast(`Bu 3D araç için ${cost} ADZ Puan gerekli! Sosyal ağlardan paylaşım yaparak hemen puan topla.`, '🪙');
-                return;
+            const alreadyUnlocked = state.unlockedVehicles.includes(type);
+            if (!alreadyUnlocked) {
+                if (state.points < cost) {
+                    showToast(`Bu 3D araç için ${cost} ADZ Puan gerekli! Sosyal ağlardan paylaşım yaparak hemen puan topla.`, '🪙');
+                    return;
+                }
+                addPoints(-cost);
+                state.unlockedVehicles.push(type);
             }
-            addPoints(-cost);
             state.equippedVehicle = type;
-            if (threeScene && my3DGroup) {
-                if (vehicle3DMesh) my3DGroup.remove(vehicle3DMesh);
-                const vGroup = new THREE.Group();
-                const color = type === 'scooter' ? 0x22d3ee : type === 'moto' ? 0xf59e0b : 0xef4444;
-                const w = type === 'car' ? 1.5 : 0.6;
-                const l = type === 'car' ? 2.6 : 1.5;
-                const body = new THREE.Mesh(new THREE.BoxGeometry(w, 0.45, l), new THREE.MeshStandardMaterial({ color }));
-                body.position.set(1.2, 0.35, 0);
-                vGroup.add(body);
-                vehicle3DMesh = vGroup;
-                my3DGroup.add(vehicle3DMesh);
-            }
+            equip3DVehicleMesh(type);
+            updateGarageButtonsUI();
+            saveStateToStorage();
             switchTab('social');
-            showToast(`Tebrikler! ${label} 3D sahnede karakterinin yanına park edildi!`, '🏎️');
+            showToast(`${label} 3D sahnede karakterinin yanına park edildi!`, '🏎️');
+        }
+
+        function updateGarageButtonsUI() {
+            ['scooter', 'moto', 'car'].forEach(v => {
+                const btn = document.getElementById(`btn-veh-${v}`);
+                if (!btn) return;
+                if (state.equippedVehicle === v) {
+                    btn.textContent = '✅ Sahnede Aktif';
+                    btn.className = 'w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer';
+                } else if (state.unlockedVehicles.includes(v)) {
+                    btn.textContent = '🔑 Kilidi Açık • Sür';
+                    btn.className = 'w-full py-2 rounded-xl bg-amber-500 text-[#1C1917] text-xs font-black cursor-pointer';
+                }
+            });
+        }
+
+        function claimO2OQrCoupon() {
+            addPoints(25);
+            showToast(`🎟️ O2O QR Kuponun Oluşturuldu: "${state.o2oAd.title}" — Dükkânda göster indirimi kap! (+25 ADZ)`, '🎟️');
+        }
+
+        function syncO2OBillboardUI() {
+            const tEl = document.getElementById('o2o-billboard-title');
+            const oEl = document.getElementById('o2o-billboard-offer');
+            const imgEl = document.getElementById('o2o-billboard-thumb');
+            if (tEl) tEl.textContent = state.o2oAd.title;
+            if (oEl) oEl.textContent = state.o2oAd.offer;
+            if (imgEl && state.o2oAd.img) {
+                imgEl.src = state.o2oAd.img;
+                imgEl.classList.remove('hidden');
+            }
         }
 
         const cityUsers = [
@@ -1350,26 +1531,41 @@
             const inp = document.getElementById('modal-direct-bubble-input');
             const text = inp.value.trim();
             if (!text) return;
-            state.myBubble = text;
-            document.getElementById('live-3d-speech-bubble').textContent = `💬 ${state.myName}: ${text}`;
+            const targetUser = cityUsers.find(u => u.id === state.selectedUserId) || cityUsers[0];
+            const bubbleEl = document.getElementById('live-3d-speech-bubble');
+            bubbleEl.className = 'px-3.5 py-1.5 rounded-2xl bg-indigo-950 text-amber-300 text-xs font-extrabold shadow-xl border-2 border-cyan-400 max-w-[260px] truncate';
+            bubbleEl.textContent = `🔒 ${state.myName} ➔ ${targetUser.name.split(' ')[0]}: ${text}`;
             inp.value = '';
             document.getElementById('user-profile-modal').classList.add('hidden');
             addPoints(20);
-            showToast('3D sohbet baloncuğun gönderildi! (+20 ADZ)', '💬');
+            showToast('Özel 3D sohbet baloncuğun gönderildi! (+20 ADZ)', '🔒');
         }
 
         function sendWorldBubble() {
             const inp = document.getElementById('world-chat-input');
+            const privacy = document.getElementById('chat-privacy-select')?.value || 'public';
             const text = inp.value.trim();
             if (!text) return;
             state.myBubble = text;
-            document.getElementById('live-3d-speech-bubble').textContent = `💬 ${state.myName}: ${text}`;
+            const bubbleEl = document.getElementById('live-3d-speech-bubble');
+            if (privacy === 'private') {
+                const targetUser = cityUsers.find(u => u.id === state.selectedUserId) || cityUsers[0];
+                bubbleEl.className = 'px-3.5 py-1.5 rounded-2xl bg-indigo-950 text-amber-300 text-xs font-extrabold shadow-xl border-2 border-cyan-400 max-w-[260px] truncate';
+                bubbleEl.textContent = `🔒 Özel (${targetUser.name.split(' ')[0]}): ${text}`;
+            } else {
+                bubbleEl.className = 'px-3.5 py-1.5 rounded-2xl bg-white/95 text-[#1C1917] text-xs font-extrabold shadow-xl border-2 border-amber-400 max-w-[260px] truncate';
+                bubbleEl.textContent = `💬 ${state.myName}: ${text}`;
+            }
             inp.value = '';
             addPoints(15);
         }
 
         function walkToSelectedUser() {
-            my3DTarget = { x: -2.4, z: -1.0 };
+            if (state.selectedUserId === 'kaan') {
+                my3DTarget = { x: 2.6, z: -0.8 };
+            } else {
+                my3DTarget = { x: -2.4, z: -1.0 };
+            }
             showToast('3D karakterin seçili üyenin yanına yürüyor!', '🚶');
         }
 
@@ -1410,6 +1606,7 @@
                 status: '🔥 YENİ MEYDAN OKUMA YAYINLANDI!',
                 votes: 1
             });
+            completeDailyRoute('r2');
             addPoints(60);
             renderMahalleChallenges();
             showToast(`${home}, ${away} mahallesine ${sport} için meydan okudu! (+60 ADZ)`, '⚔️');
@@ -1448,25 +1645,155 @@
             showToast('Mahalle takımına destek oyu verdin! (+10 ADZ)', '👏');
         }
 
+        // ==================== CANLI 1v1 OKÇULUK & DART POLİGONU ====================
         let duelScore = 0;
-        function playQuick1v1Duel(type) {
-            const hit = Math.floor(Math.random() * 5) + 8;
-            duelScore += hit;
-            document.getElementById('duel-score-badge').textContent = `Skorun: ${duelScore}`;
-            addPoints(25);
-            const label = type === 'dart' ? '🎯 Dart oku' : '🏹 Yay oku';
-            showToast(`${label} ${hit} puan bölgesine saplandı! Mahallene +25 ADZ kazandırdın!`, type === 'dart' ? '🎯' : '🏹');
+        let stuckProjectiles = [];
+        let flyingProjectile = null;
+
+        function initArcheryCanvases() {
+            const miniCanvas = document.getElementById('archery-dart-canvas');
+            const salonCanvas = document.getElementById('salon-archery-canvas');
+
+            if (salonCanvas) {
+                salonCanvas.addEventListener('click', (e) => {
+                    const rect = salonCanvas.getBoundingClientRect();
+                    const tx = ((e.clientX - rect.left) / rect.width) * salonCanvas.width;
+                    const ty = ((e.clientY - rect.top) / rect.height) * salonCanvas.height;
+                    launchVisualProjectile('arrow', tx, ty);
+                });
+            }
+
+            function drawTargetScene(canvas, time) {
+                if (!canvas) return;
+                const w = canvas.clientWidth || 400;
+                const h = canvas.clientHeight || 200;
+                if (canvas.width !== w || canvas.height !== h) {
+                    canvas.width = w;
+                    canvas.height = h;
+                }
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, w, h);
+
+                const cx = w * 0.5 + Math.sin(time * 0.03) * (w * 0.22);
+                const cy = h * 0.45;
+                const maxR = Math.min(w, h) * 0.34;
+
+                ctx.strokeStyle = '#92400e';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy); ctx.lineTo(cx - maxR * 0.6, cy + maxR * 1.35);
+                ctx.moveTo(cx, cy); ctx.lineTo(cx + maxR * 0.6, cy + maxR * 1.35);
+                ctx.stroke();
+
+                const rings = [
+                    { r: maxR, color: '#f8fafc' },
+                    { r: maxR * 0.8, color: '#1e293b' },
+                    { r: maxR * 0.6, color: '#0284c7' },
+                    { r: maxR * 0.4, color: '#dc2626' },
+                    { r: maxR * 0.2, color: '#facc15' }
+                ];
+                rings.forEach(ring => {
+                    ctx.fillStyle = ring.color;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, ring.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                stuckProjectiles.forEach(p => {
+                    const px = cx + p.dx;
+                    const py = cy + p.dy;
+                    ctx.strokeStyle = p.type === 'dart' ? '#f43f5e' : '#fbbf24';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(px + 18, py - 18);
+                    ctx.stroke();
+
+                    ctx.fillStyle = p.type === 'dart' ? '#fb7185' : '#38bdf8';
+                    ctx.beginPath();
+                    ctx.arc(px + 18, py - 18, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (flyingProjectile) {
+                    flyingProjectile.progress += 0.14;
+                    const t = Math.min(1, flyingProjectile.progress);
+                    const curX = w * 0.5 + (flyingProjectile.targetX - w * 0.5) * t;
+                    const curY = h * 0.95 + (flyingProjectile.targetY - h * 0.95) * t;
+
+                    ctx.strokeStyle = '#fde047';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(curX, curY);
+                    ctx.lineTo(curX, curY + 26);
+                    ctx.stroke();
+
+                    if (t >= 1) {
+                        const dx = flyingProjectile.targetX - cx;
+                        const dy = flyingProjectile.targetY - cy;
+                        const dist = Math.hypot(dx, dy);
+                        let pts = 5;
+                        if (dist <= maxR * 0.25) pts = 12;
+                        else if (dist <= maxR * 0.55) pts = 10;
+                        else if (dist <= maxR) pts = 8;
+
+                        stuckProjectiles.push({ dx: Math.max(-maxR * 0.85, Math.min(maxR * 0.85, dx)), dy: Math.max(-maxR * 0.85, Math.min(maxR * 0.85, dy)), type: flyingProjectile.type });
+                        if (stuckProjectiles.length > 6) stuckProjectiles.shift();
+
+                        duelScore += pts;
+                        addPoints(pts * 2);
+                        const dBadge = document.getElementById('duel-score-badge');
+                        const sBadge = document.getElementById('salon-archery-score');
+                        const hBanner = document.getElementById('archery-hit-banner');
+                        if (dBadge) dBadge.textContent = `Skorun: ${duelScore}`;
+                        if (sBadge) sBadge.textContent = `Toplam Puan: ${duelScore}`;
+                        if (hBanner) hBanner.textContent = `🎯 TAM İSABET! +${pts} Puan (${pts === 12 ? 'BULLSEYE 12!' : 'Harika Atış!'})`;
+                        showToast(`${flyingProjectile.type === 'dart' ? '🎯 Dart' : '🏹 Ok'} hedefe saplandı! +${pts} Puan (+${pts * 2} ADZ)`, '🎯');
+                        flyingProjectile = null;
+                    }
+                }
+            }
+
+            let frame = 0;
+            function loopArchery() {
+                frame++;
+                if (!document.getElementById('view-mahalle').classList.contains('hidden')) {
+                    drawTargetScene(miniCanvas, frame);
+                }
+                if (!document.getElementById('view-games').classList.contains('hidden') && !document.getElementById('game-panel-archery').classList.contains('hidden')) {
+                    drawTargetScene(salonCanvas, frame);
+                }
+                requestAnimationFrame(loopArchery);
+            }
+            loopArchery();
         }
 
+        function launchVisualProjectile(type, customX = null, customY = null) {
+            const activeCanvas = !document.getElementById('view-mahalle').classList.contains('hidden')
+                ? document.getElementById('archery-dart-canvas')
+                : document.getElementById('salon-archery-canvas');
+            const w = activeCanvas?.width || 400;
+            const h = activeCanvas?.height || 200;
+            const tx = customX !== null ? customX : (w * 0.5 + (Math.random() - 0.5) * 45);
+            const ty = customY !== null ? customY : (h * 0.45 + (Math.random() - 0.5) * 35);
+            flyingProjectile = { type, targetX: tx, targetY: ty, progress: 0 };
+        }
+
+        function playQuick1v1Duel(type) { launchVisualProjectile(type); }
+        function fireSalonArrow(type) { launchVisualProjectile(type); }
+
+        // ==================== SOKAK İNŞA STÜDYOSU & ANA 3D PANO ENTEGRASYONU ====================
         let street3DProps = ['☕ 3D Mahalle Kahvesi', '💇‍♀️ 3D Aysun Kuaför & Pati Evi'];
+        let uploadedStreetDataUrl = '';
 
         function handleStreetPhotoUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function (e) {
+                uploadedStreetDataUrl = e.target.result;
                 const img = document.getElementById('street-uploaded-bg');
-                img.src = e.target.result;
+                img.src = uploadedStreetDataUrl;
                 img.classList.remove('hidden');
                 addPoints(50);
                 showToast('Sokağının gerçek fotoğrafı 3D sahne zeminine giydirildi! (+50 ADZ)', '📸');
@@ -1479,6 +1806,7 @@
             document.getElementById('street-preview-title').textContent = `🏗️ ${sName} — 3D Sahne`;
             street3DProps.push(propLabel);
             renderStreet3DProps();
+            completeDailyRoute('r3');
             addPoints(25);
             showToast(`${propLabel} sokağına 3D olarak inşa edildi! (+25 ADZ)`, '🏗️');
         }
@@ -1517,10 +1845,20 @@
         }
 
         function publishBillboardAdFromStreet() {
-            addPoints(30);
-            showToast('3D sokağının tanıtımı şehir panolarında yayına alındı! (+30 ADZ)', '📢');
+            const sName = document.getElementById('custom-street-name').value.trim() || 'Kurtuluş Sefa Meydanı';
+            state.o2oAd = {
+                title: `🏘️ ${sName} (${street3DProps.length} Yapı)`,
+                offer: `Canlı Mahalle Kampanyası: İlk Kahve & Halı Saha İndirimi! QR Al →`,
+                img: uploadedStreetDataUrl
+            };
+            syncO2OBillboardUI();
+            saveStateToStorage();
+            addPoints(50);
+            switchTab('social');
+            showToast('Sokağın ve yüklediğin fotoğraf Ana 3D Meydan O2O Panosunda canlı yayına alındı! (+50 ADZ)', '📺');
         }
 
+        // ==================== JUKEBOX & ROTALAR ====================
         let jukeboxQueue = ['@ADZ-77-7 Resmi Mix', 'Boğaz Kafe Cazı'];
 
         function queueJukeboxSong(title, embedPath) {
@@ -1609,6 +1947,7 @@
             }
         }
 
+        // ==================== SOSYAL AKIŞ ====================
         let socialFeedPosts = [
             { id: 'p1', author: 'Aysun Tırnakcı (Ana Karakter)', category: '🐾 Aysun Tırnakcı & Pati Dostları', time: '3 dk önce', text: 'Kuaför salonumuzun önünde sokak dostlarımızla sabah kahvemizi içtik! Reklam gelirlerimizin %10’u ile tüm şehirlerdeki pati noktalarımızı büyütüyoruz 💇‍♀️🐾❤️', likes: 94 },
             { id: 'p2', author: 'Kurtuluş Sefa Meydanı', category: '🏘️ Bizim Mahalle & Derbi', time: '11 dk önce', text: 'Feriköy Alsancak Mahallesi’ne akşam 21:00 Halı Saha Maçı için resmi meydan okuma gönderdik! Tribünleri dolduralım ⚽🔥', likes: 67 }
@@ -1640,6 +1979,7 @@
             `).join('');
         }
 
+        // ==================== OYUN SALONU ====================
         function selectActiveGame(gameKey) {
             document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
             document.getElementById(`game-panel-${gameKey}`)?.classList.remove('hidden');
@@ -1650,6 +1990,186 @@
             });
         }
 
+        // 1. TAM 6-TOPLU, 6 CEPLİ VE NİŞAN ÇİZGİLİ BİLARDO MASASI
+        let billiardsCue = { x: 140, y: 170, vx: 0, vy: 0 };
+        let billiardsBalls = [];
+        let billiardsMouse = { x: 300, y: 170 };
+        let pottedCount = 0;
+
+        function resetBilliardsBalls() {
+            const canvas = document.getElementById('billiards-canvas');
+            const w = canvas?.clientWidth || 600;
+            const h = canvas?.clientHeight || 340;
+            billiardsCue = { x: w * 0.25, y: h * 0.5, vx: 0, vy: 0 };
+            const sx = w * 0.68, sy = h * 0.5;
+            billiardsBalls = [
+                { x: sx, y: sy, vx: 0, vy: 0, color: '#facc15', num: 1, active: true },
+                { x: sx + 22, y: sy - 13, vx: 0, vy: 0, color: '#3b82f6', num: 2, active: true },
+                { x: sx + 22, y: sy + 13, vx: 0, vy: 0, color: '#ef4444', num: 3, active: true },
+                { x: sx + 44, y: sy - 26, vx: 0, vy: 0, color: '#a855f7', num: 4, active: true },
+                { x: sx + 44, y: sy, vx: 0, vy: 0, color: '#111827', num: 8, active: true },
+                { x: sx + 44, y: sy + 26, vx: 0, vy: 0, color: '#f97316', num: 5, active: true }
+            ];
+            pottedCount = 0;
+            const sc = document.getElementById('billiards-score');
+            if (sc) sc.textContent = 'Cebe Giren: 0 / 6 Top';
+        }
+
+        function initBilliardsGame() {
+            const canvas = document.getElementById('billiards-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            resetBilliardsBalls();
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                billiardsMouse.x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+                billiardsMouse.y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+            });
+
+            canvas.addEventListener('click', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+                const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+                const d = Math.hypot(cx - billiardsCue.x, cy - billiardsCue.y) || 1;
+                billiardsCue.vx = ((cx - billiardsCue.x) / d) * 14;
+                billiardsCue.vy = ((cy - billiardsCue.y) / d) * 14;
+            });
+
+            function resolveCollision(b1, b2) {
+                const dx = b2.x - b1.x;
+                const dy = b2.y - b1.y;
+                const dist = Math.hypot(dx, dy);
+                const minDist = 22;
+                if (dist > 0 && dist < minDist) {
+                    const nx = dx / dist, ny = dy / dist;
+                    const overlap = (minDist - dist) * 0.5;
+                    b1.x -= nx * overlap; b1.y -= ny * overlap;
+                    b2.x += nx * overlap; b2.y += ny * overlap;
+
+                    const kx = b1.vx - b2.vx;
+                    const ky = b1.vy - b2.vy;
+                    const p = 2 * (nx * kx + ny * ky) / 2;
+                    b1.vx -= p * nx; b1.vy -= p * ny;
+                    b2.vx += p * nx; b2.vy += p * ny;
+                }
+            }
+
+            function loop() {
+                if (!document.getElementById('game-panel-billiards').classList.contains('hidden')) {
+                    const w = canvas.clientWidth || 600;
+                    const h = canvas.clientHeight || 340;
+                    if (canvas.width !== w || canvas.height !== h) {
+                        canvas.width = w; canvas.height = h;
+                        if (billiardsBalls.length === 0) resetBilliardsBalls();
+                    }
+
+                    ctx.fillStyle = '#065f46';
+                    ctx.fillRect(0, 0, w, h);
+
+                    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(w * 0.25, 16); ctx.lineTo(w * 0.25, h - 16);
+                    ctx.stroke();
+
+                    const pockets = [
+                        { x: 14, y: 14 }, { x: w * 0.5, y: 10 }, { x: w - 14, y: 14 },
+                        { x: 14, y: h - 14 }, { x: w * 0.5, y: h - 10 }, { x: w - 14, y: h - 14 }
+                    ];
+                    pockets.forEach(pk => {
+                        ctx.fillStyle = '#090d16';
+                        ctx.beginPath(); ctx.arc(pk.x, pk.y, 18, 0, Math.PI * 2); ctx.fill();
+                        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2; ctx.stroke();
+                    });
+
+                    billiardsCue.x += billiardsCue.vx;
+                    billiardsCue.y += billiardsCue.vy;
+                    billiardsCue.vx *= 0.975;
+                    billiardsCue.vy *= 0.975;
+                    if (Math.hypot(billiardsCue.vx, billiardsCue.vy) < 0.08) { billiardsCue.vx = 0; billiardsCue.vy = 0; }
+                    if (billiardsCue.x < 22) { billiardsCue.x = 22; billiardsCue.vx *= -0.9; }
+                    if (billiardsCue.x > w - 22) { billiardsCue.x = w - 22; billiardsCue.vx *= -0.9; }
+                    if (billiardsCue.y < 22) { billiardsCue.y = 22; billiardsCue.vy *= -0.9; }
+                    if (billiardsCue.y > h - 22) { billiardsCue.y = h - 22; billiardsCue.vy *= -0.9; }
+
+                    billiardsBalls.forEach(b => {
+                        if (!b.active) return;
+                        b.x += b.vx; b.y += b.vy;
+                        b.vx *= 0.975; b.vy *= 0.975;
+                        if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = 0; b.vy = 0; }
+                        if (b.x < 22) { b.x = 22; b.vx *= -0.9; }
+                        if (b.x > w - 22) { b.x = w - 22; b.vx *= -0.9; }
+                        if (b.y < 22) { b.y = 22; b.vy *= -0.9; }
+                        if (b.y > h - 22) { b.y = h - 22; b.vy *= -0.9; }
+
+                        resolveCollision(billiardsCue, b);
+
+                        for (const pk of pockets) {
+                            if (Math.hypot(b.x - pk.x, b.y - pk.y) < 22) {
+                                b.active = false;
+                                pottedCount++;
+                                addPoints(50);
+                                document.getElementById('billiards-score').textContent = `Cebe Giren: ${pottedCount} / 6 Top (+50 ADZ)`;
+                                showToast(`🎱 ${b.num} numaralı top cebe girdi! (+50 ADZ)`, '🎱');
+                                if (pottedCount === 6) {
+                                    showToast('🏆 TEBRİKLER! Masadaki tüm 6 topu temizledin (+200 ADZ Bonus)!', '🏆');
+                                    addPoints(200);
+                                }
+                                break;
+                            }
+                        }
+                    });
+
+                    for (let i = 0; i < billiardsBalls.length; i++) {
+                        for (let j = i + 1; j < billiardsBalls.length; j++) {
+                            if (billiardsBalls[i].active && billiardsBalls[j].active) {
+                                resolveCollision(billiardsBalls[i], billiardsBalls[j]);
+                            }
+                        }
+                    }
+
+                    if (billiardsCue.vx === 0 && billiardsCue.vy === 0) {
+                        const ang = Math.atan2(billiardsMouse.y - billiardsCue.y, billiardsMouse.x - billiardsCue.x);
+                        ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+                        ctx.setLineDash([6, 6]);
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(billiardsCue.x, billiardsCue.y);
+                        ctx.lineTo(billiardsCue.x + Math.cos(ang) * 180, billiardsCue.y + Math.sin(ang) * 180);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+
+                        ctx.strokeStyle = '#d97706';
+                        ctx.lineWidth = 5;
+                        ctx.beginPath();
+                        ctx.moveTo(billiardsCue.x - Math.cos(ang) * 18, billiardsCue.y - Math.sin(ang) * 18);
+                        ctx.lineTo(billiardsCue.x - Math.cos(ang) * 120, billiardsCue.y - Math.sin(ang) * 120);
+                        ctx.stroke();
+                    }
+
+                    billiardsBalls.forEach(b => {
+                        if (!b.active) return;
+                        ctx.fillStyle = b.color;
+                        ctx.beginPath(); ctx.arc(b.x, b.y, 11, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#fff';
+                        ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#000';
+                        ctx.font = 'bold 8px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(b.num, b.x, b.y);
+                    });
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath(); ctx.arc(billiardsCue.x, billiardsCue.y, 11, 0, Math.PI * 2); ctx.fill();
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // 3. AKILLI SATRANÇ
         let chessState = [], selectedChessCell = null;
         const whitePieces = ['♙','♖','♘','♗','♕','♔'];
         const blackPieces = ['♟','♜','♞','♝','♛','♚'];
@@ -1687,8 +2207,6 @@
                 if (whitePieces.includes(piece)) {
                     selectedChessCell = { r, c };
                     renderChessBoard();
-                } else if (piece) {
-                    showToast('Sen beyaz taşlarla oynuyorsun! Alt sıradaki beyaz taşlardan birini seç.', '♟️');
                 }
             } else {
                 if (whitePieces.includes(piece)) {
@@ -1701,41 +2219,31 @@
                 selectedChessCell = null;
                 renderChessBoard();
                 addPoints(20);
-                document.getElementById('chess-turn-status').textContent = '🤖 Bilge Robot düşünüyor ve karşı hamle yapıyor...';
-
+                document.getElementById('chess-turn-status').textContent = '🤖 Bilge Robot hamle yapıyor...';
                 setTimeout(() => {
-                    makeBotChessMove();
-                }, 500);
-            }
-        }
-
-        function makeBotChessMove() {
-            const botMoves = [];
-            for (let r = 0; r < 8; r++) {
-                for (let c = 0; c < 8; c++) {
-                    if (blackPieces.includes(chessState[r][c])) {
-                        if (r + 1 < 8 && !blackPieces.includes(chessState[r + 1][c]) && chessState[r + 1][c] === '') {
-                            botMoves.push({ fr: r, fc: c, tr: r + 1, tc: c, score: 1 });
-                        }
-                        if (r + 1 < 8 && c - 1 >= 0 && whitePieces.includes(chessState[r + 1][c - 1])) {
-                            botMoves.push({ fr: r, fc: c, tr: r + 1, tc: c - 1, score: 10 });
-                        }
-                        if (r + 1 < 8 && c + 1 < 8 && whitePieces.includes(chessState[r + 1][c + 1])) {
-                            botMoves.push({ fr: r, fc: c, tr: r + 1, tc: c + 1, score: 10 });
+                    const botMoves = [];
+                    for (let br = 0; br < 8; br++) {
+                        for (let bc = 0; bc < 8; bc++) {
+                            if (blackPieces.includes(chessState[br][bc])) {
+                                if (br + 1 < 8 && chessState[br + 1][bc] === '') botMoves.push({ fr: br, fc: bc, tr: br + 1, tc: bc, score: 1 });
+                                if (br + 1 < 8 && bc - 1 >= 0 && whitePieces.includes(chessState[br + 1][bc - 1])) botMoves.push({ fr: br, fc: bc, tr: br + 1, tc: bc - 1, score: 10 });
+                                if (br + 1 < 8 && bc + 1 < 8 && whitePieces.includes(chessState[br + 1][bc + 1])) botMoves.push({ fr: br, fc: bc, tr: br + 1, tc: bc + 1, score: 10 });
+                            }
                         }
                     }
-                }
-            }
-            if (botMoves.length > 0) {
-                botMoves.sort((a, b) => b.score - a.score);
-                const pick = botMoves[0];
-                chessState[pick.tr][pick.tc] = chessState[pick.fr][pick.fc];
-                chessState[pick.fr][pick.fc] = '';
-                renderChessBoard();
-                document.getElementById('chess-turn-status').textContent = '✅ Bilge Robot hamlesini yaptı! Sıra tekrar sende.';
+                    if (botMoves.length > 0) {
+                        botMoves.sort((a, b) => b.score - a.score);
+                        const pick = botMoves[0];
+                        chessState[pick.tr][pick.tc] = chessState[pick.fr][pick.fc];
+                        chessState[pick.fr][pick.fc] = '';
+                        renderChessBoard();
+                        document.getElementById('chess-turn-status').textContent = '✅ Bilge Robot hamlesini yaptı! Sıra sende.';
+                    }
+                }, 450);
             }
         }
 
+        // 4. GELENEKSEL TÜRK DAMASI (VEZİRLİ & TAŞ YEMELİ)
         let checkersState = [], selectedChecker = null;
         function initCheckersBoard() {
             checkersState = Array.from({ length: 8 }, () => Array(8).fill(''));
@@ -1760,32 +2268,50 @@
             board.innerHTML = html;
         }
         function clickCheckerCell(r, c) {
+            const myPieces = ['🔴', '👑'];
+            const botPieces = ['⚫', '🖤'];
             if (!selectedChecker) {
-                if (checkersState[r][c] === '🔴') { selectedChecker = { r, c }; renderCheckersBoard(); }
+                if (myPieces.includes(checkersState[r][c])) { selectedChecker = { r, c }; renderCheckersBoard(); }
             } else {
                 if (!checkersState[r][c]) {
-                    checkersState[r][c] = '🔴';
+                    let movingPiece = checkersState[selectedChecker.r][selectedChecker.c];
+                    if (r === 0) movingPiece = '👑';
+                    checkersState[r][c] = movingPiece;
                     checkersState[selectedChecker.r][selectedChecker.c] = '';
+
                     const midR = Math.floor((r + selectedChecker.r) / 2);
                     const midC = Math.floor((c + selectedChecker.c) / 2);
-                    if (checkersState[midR][midC] === '⚫') checkersState[midR][midC] = '';
-                    addPoints(20);
+                    if (botPieces.includes(checkersState[midR][midC]) && (Math.abs(r - selectedChecker.r) === 2 || Math.abs(c - selectedChecker.c) === 2)) {
+                        checkersState[midR][midC] = '';
+                        addPoints(35);
+                        showToast('🔴 Rakip taşı yedin! (+35 ADZ)', '🔥');
+                    } else {
+                        addPoints(15);
+                    }
                     selectedChecker = null;
                     renderCheckersBoard();
-                    document.getElementById('checkers-turn-status').textContent = '🤖 Bot taşını sürüyor...';
+
                     setTimeout(() => {
                         for (let br = 6; br >= 0; br--) {
                             for (let bc = 0; bc < 8; bc++) {
-                                if (checkersState[br][bc] === '⚫' && checkersState[br + 1][bc] === '') {
-                                    checkersState[br + 1][bc] = '⚫';
-                                    checkersState[br][bc] = '';
-                                    renderCheckersBoard();
-                                    document.getElementById('checkers-turn-status').textContent = '✅ Bot hamlesini yaptı! Sıra sende.';
-                                    return;
+                                if (botPieces.includes(checkersState[br][bc])) {
+                                    if (br + 2 < 8 && myPieces.includes(checkersState[br + 1][bc]) && checkersState[br + 2][bc] === '') {
+                                        checkersState[br + 2][bc] = (br + 2 === 7) ? '🖤' : checkersState[br][bc];
+                                        checkersState[br + 1][bc] = '';
+                                        checkersState[br][bc] = '';
+                                        renderCheckersBoard();
+                                        return;
+                                    }
+                                    if (checkersState[br + 1][bc] === '') {
+                                        checkersState[br + 1][bc] = (br + 1 === 7) ? '🖤' : checkersState[br][bc];
+                                        checkersState[br][bc] = '';
+                                        renderCheckersBoard();
+                                        return;
+                                    }
                                 }
                             }
                         }
-                    }, 450);
+                    }, 400);
                 } else {
                     selectedChecker = null;
                     renderCheckersBoard();
@@ -1793,6 +2319,7 @@
             }
         }
 
+        // 5. TÜRK OKEY
         let okeyHand = [], selectedOkeyIdx = null, deckCount = 42;
         function initRealOkeyGame() {
             const colors = [{ icon: '🔴', css: 'text-rose-600' }, { icon: '🔵', css: 'text-blue-600' }, { icon: '🟡', css: 'text-amber-600' }, { icon: '⚫', css: 'text-stone-900' }];
@@ -1832,36 +2359,7 @@
         function sortOkeyRack() { okeyHand.sort((a, b) => a.icon.localeCompare(b.icon) || a.num - b.num); renderOkeyRack(); }
         function declareOkeyWin() { addPoints(150); showToast('Tebrikler! Okey elini açtın (+150 ADZ)!', '🏆'); initRealOkeyGame(); }
 
-        function initBilliardsGame() {
-            const canvas = document.getElementById('billiards-canvas'); if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let cue = { x: 120, y: 160, vx: 0, vy: 0 }, target = { x: 320, y: 160, active: true };
-            canvas.addEventListener('click', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
-                const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
-                const d = Math.hypot(cx - cue.x, cy - cue.y) || 1;
-                cue.vx = ((cx - cue.x) / d) * 12; cue.vy = ((cy - cue.y) / d) * 12;
-            });
-            function loop() {
-                if (!document.getElementById('game-panel-billiards').classList.contains('hidden')) {
-                    canvas.width = canvas.clientWidth || 500; canvas.height = canvas.clientHeight || 320;
-                    ctx.fillStyle = '#065f46'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    cue.x += cue.vx; cue.y += cue.vy; cue.vx *= 0.97; cue.vy *= 0.97;
-                    if (cue.x < 15 || cue.x > canvas.width - 15) cue.vx *= -1;
-                    if (cue.y < 15 || cue.y > canvas.height - 15) cue.vy *= -1;
-                    if (target.active && Math.hypot(cue.x - target.x, cue.y - target.y) < 22) {
-                        target.active = false; addPoints(100);
-                        document.getElementById('billiards-score').textContent = 'Cebe Giren: 1 / 6 Top (+100 ADZ)';
-                    }
-                    if (target.active) { ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(target.x, target.y, 11, 0, Math.PI * 2); ctx.fill(); }
-                    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cue.x, cue.y, 11, 0, Math.PI * 2); ctx.fill();
-                }
-                requestAnimationFrame(loop);
-            }
-            loop();
-        }
-
+        // 6. PENALTI
         let penaltyGoals = 0;
         function shootCharacterPenalty(dir) {
             const keeper = ['left', 'center', 'right'][Math.floor(Math.random() * 3)];
@@ -1883,12 +2381,64 @@
             }, 900);
         }
 
+        // 7. TAM EŞLEŞTİRMELİ HAFIZA DÜELLOSU
+        let memoryCards = [], flippedIndices = [], matchedPairs = 0, memoryLock = false;
         function initMemoryGame() {
-            const grid = document.getElementById('memory-grid'); if (!grid) return;
-            const icons = ['🐾', '🐾', '⚽', '⚽', '🗼', '🗼', '🏎️', '🏎️'];
-            grid.innerHTML = icons.sort(() => Math.random() - 0.5).map(ic => `<button onclick="this.textContent='${ic}'; addPoints(10);" class="h-16 rounded-2xl bg-white/10 text-2xl font-black cursor-pointer">❓</button>`).join('');
+            const grid = document.getElementById('memory-grid');
+            if (!grid) return;
+            const icons = ['🐾', '🐾', '⚽', '⚽', '🗼', '🗼', '🏎️', '🏎️', '💇‍♀️', '💇‍♀️', '☕', '☕'];
+            memoryCards = icons.sort(() => Math.random() - 0.5).map(ic => ({ icon: ic, matched: false, flipped: false }));
+            flippedIndices = [];
+            matchedPairs = 0;
+            memoryLock = false;
+            const badge = document.getElementById('memory-status-badge');
+            if (badge) badge.textContent = 'Eşleşen: 0 / 6 Çift';
+            renderMemoryGrid();
+        }
+        function renderMemoryGrid() {
+            const grid = document.getElementById('memory-grid');
+            if (!grid) return;
+            grid.innerHTML = memoryCards.map((c, idx) => `
+                <button onclick="flipMemoryCard(${idx})" class="h-16 rounded-2xl ${c.matched ? 'bg-emerald-600/40 border-2 border-emerald-400' : c.flipped ? 'bg-amber-500/30 border-2 border-amber-400' : 'bg-white/10 hover:bg-white/20'} text-2xl font-black cursor-pointer transition">
+                    ${c.flipped || c.matched ? c.icon : '❓'}
+                </button>
+            `).join('');
+        }
+        function flipMemoryCard(idx) {
+            if (memoryLock || memoryCards[idx].flipped || memoryCards[idx].matched) return;
+            memoryCards[idx].flipped = true;
+            flippedIndices.push(idx);
+            renderMemoryGrid();
+
+            if (flippedIndices.length === 2) {
+                memoryLock = true;
+                const [i1, i2] = flippedIndices;
+                if (memoryCards[i1].icon === memoryCards[i2].icon) {
+                    memoryCards[i1].matched = true;
+                    memoryCards[i2].matched = true;
+                    matchedPairs++;
+                    flippedIndices = [];
+                    memoryLock = false;
+                    addPoints(30);
+                    document.getElementById('memory-status-badge').textContent = `Eşleşen: ${matchedPairs} / 6 Çift`;
+                    renderMemoryGrid();
+                    if (matchedPairs === 6) {
+                        addPoints(120);
+                        showToast('🧠 MÜKEMMEL HAFIZA! Tüm çiftleri buldun (+120 ADZ Bonus)!', '🏆');
+                    }
+                } else {
+                    setTimeout(() => {
+                        memoryCards[i1].flipped = false;
+                        memoryCards[i2].flipped = false;
+                        flippedIndices = [];
+                        memoryLock = false;
+                        renderMemoryGrid();
+                    }, 650);
+                }
+            }
         }
 
+        // SES & GENEL YARDIMCILAR
         let audioCtx = null;
         function toggleAmbientAudio() {
             const btn = document.getElementById('ambient-audio-btn');
@@ -1911,9 +2461,12 @@
 
         function saveAvatarAndReturn() {
             state.myName = document.getElementById('avatar-name-input').value.trim() || 'Emir';
+            state.myJob = document.getElementById('avatar-job-select').value;
+            state.myBio = document.getElementById('avatar-bio-input').value.trim() || state.myBio;
             document.getElementById('lounge-title').textContent = `${state.myName}'in Özel Yaşam Locası`;
+            saveStateToStorage();
             switchTab('social');
-            showToast('3D karakter profilin güncellendi!', '✅');
+            showToast('3D karakter profilin kaydedildi!', '✅');
         }
         function showToast(msg, icon = '✨') {
             const box = document.getElementById('toast-box');
@@ -1926,6 +2479,7 @@
         function addPoints(amount) {
             state.points += amount;
             document.getElementById('user-points').textContent = state.points.toLocaleString('tr-TR');
+            saveStateToStorage();
         }
         function enterAppWithMood(tabName, cityKey) {
             document.getElementById('splash-screen').classList.add('hidden');
@@ -1958,14 +2512,25 @@
         }
 
         window.onload = function () {
+            loadStateFromStorage();
+            document.getElementById('user-points').textContent = state.points.toLocaleString('tr-TR');
+            document.getElementById('avatar-name-input').value = state.myName;
+            document.getElementById('lounge-title').textContent = `${state.myName}'in Özel Yaşam Locası`;
+            document.getElementById('passport-stamps-counter').textContent = `🛂 Pasaport Damgaların: ${state.visitedCountries.length} Ülke`;
+
             populateCitiesForCountry();
             initThree3DWorld();
+            if (state.equippedVehicle) equip3DVehicleMesh(state.equippedVehicle);
+            updateGarageButtonsUI();
+            syncO2OBillboardUI();
+
             selectUser('aysun', false);
             renderMahalleChallenges();
             renderStreet3DProps();
             renderVisaStamps();
             renderDailyRoutes();
             renderSocialFeed();
+            initArcheryCanvases();
             initChessBoard();
             initCheckersBoard();
             initRealOkeyGame();
