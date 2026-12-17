@@ -495,7 +495,7 @@
                                 <span>🏆 GÜNÜN KAHRAMANI</span>
                                 <span class="bg-black text-amber-300 px-1.5 py-0.2 rounded">CANLI PANO</span>
                             </div>
-                            <img id="o2o-billboard-thumb" src="watermarked_img_6034412082995146913.jpg" onerror="this.style.display='none'; document.getElementById('o2o-billboard-fallback').classList.remove('hidden');" class="w-full h-16 object-cover rounded-lg mt-1 border border-black/20" />
+                            <img id="o2o-billboard-thumb" src="watermarked_img_10327617768728277019.webp" onerror="this.style.display='none'; document.getElementById('o2o-billboard-fallback').classList.remove('hidden');" class="w-full h-16 object-cover rounded-lg mt-1 border border-black/20" />
                             <div id="o2o-billboard-fallback" class="hidden w-full h-16 rounded-lg mt-1 bg-gradient-to-r from-[#1C1917] via-amber-900 to-[#064E3B] border border-white/30 flex items-center justify-center gap-2 text-white px-2">
                                 <span class="text-2xl">💇‍♀️</span>
                                 <span class="text-2xl">🐾</span>
@@ -503,10 +503,6 @@
                             </div>
                             <div id="o2o-billboard-title" class="text-[11px] font-black leading-tight mt-1">💇‍♀️ Aysun Tırnakcı (Pati Lideri)</div>
                             <div id="o2o-billboard-offer" class="text-[10px] font-bold leading-tight mt-0.5">Vitrini Aç &amp; Destekle (+15 ADZ) →</div>
-                        </div>
-                            <img id="o2o-billboard-thumb" src="" class="hidden w-full h-14 object-cover rounded-lg mt-1 border border-black/20" />
-                            <div id="o2o-billboard-title" class="text-[11px] font-black leading-tight mt-1">💇‍♀️ Aysun Kuaför &amp; Ortaköy Kahvesi</div>
-                            <div id="o2o-billboard-offer" class="text-[10px] font-bold leading-tight mt-0.5">Gerçek dükkânda %20 Kahve &amp; Bakım İndirimi! Tıkla Al →</div>
                         </div>
 
                         <!-- 3D KARAKTERLERİN ÜSTÜNDE YÜZEN CANLI İSİM ETİKETLERİ -->
@@ -640,7 +636,7 @@
                             <button onclick="openVoiceRoomModal()" class="py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black cursor-pointer">🎤 Çay Ocağı Sesli</button>
                         </div>
                         <div class="p-2.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300/60 flex items-center justify-between gap-2">
-                            <img src="watermarked_img_6034412082995146913.jpg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Aysun Tırnakcı - Günün Kahramanı" class="w-12 h-12 rounded-xl object-cover border border-amber-400 shrink-0 shadow-sm" />
+                            <img src="watermarked_img_10327617768728277019.webp" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Aysun Tırnakcı - Günün Kahramanı" class="w-12 h-12 rounded-xl object-cover border border-amber-400 shrink-0 shadow-sm" />
                             <div class="hidden w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 border border-amber-300 shrink-0 flex items-center justify-center text-xl shadow-sm">💇‍♀️🐾</div>
                             <div class="text-[10px] flex-1">
                                 <div class="font-black text-amber-900">🏆 GÜNÜN KAHRAMANI (HERO OF THE DAY)</div>
@@ -1120,6 +1116,17 @@
         <div class="bg-[#1C1917] text-white max-w-md w-full rounded-3xl p-6 space-y-4 shadow-2xl border border-amber-400/40">
             <div class="flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-black uppercase">🎮 ODADAN ÇIKMADAN GRUP OYUNU</span>
+                <button onclick="document.getElementById('sohbet-minigame-modal').classList.add('hidden')" class="font-bold cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-white/80">Soru: ADZ: TERRA'da reklam gelirlerinin yüzde kaçı sokak hayvanlarına aktarılır?</p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <button onclick="answerRoomGroupGame(true)" class="py-2 rounded-xl bg-emerald-600 font-black cursor-pointer">%10 Pati Fonu</button>
+                <button onclick="answerRoomGroupGame(false)" class="py-2 rounded-xl bg-white/10 font-black cursor-pointer">%1</button>
+            </div>
+            <div id="room-group-chat-ticker" class="text-[11px] text-amber-300 font-bold"></div>
+        </div>
+    </div>
+
     <!-- ==================== YENİ TOPLU GÜNCELLEME MODALLARI ==================== -->
     <div id="daily-chest-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[#1C1917] text-white max-w-sm w-full rounded-3xl p-6 text-center space-y-4 shadow-2xl border-2 border-amber-400/60">
@@ -1177,7 +1184,7 @@
         <div class="bg-[#1C1917] text-white max-w-md w-full rounded-3xl p-6 space-y-4 shadow-2xl border-2 border-amber-400/70 text-center">
             <div class="text-xs font-black text-amber-300 uppercase">🏆 GÜNÜN KAHRAMANI • HERO OF THE DAY</div>
             <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-400/40 space-y-2.5">
-                <img src="watermarked_img_6034412082995146913.jpg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Aysun Tırnakcı - Sokak Hayvanları Yürüyüşü" class="w-full h-44 object-cover rounded-xl border-2 border-amber-300/60 shadow-lg" />
+                <img src="watermarked_img_10327617768728277019.webp" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Aysun Tırnakcı - Sokak Hayvanları Yürüyüşü" class="w-full h-44 object-cover rounded-xl border-2 border-amber-300/60 shadow-lg" />
                 <div class="hidden w-full h-44 rounded-xl bg-gradient-to-br from-amber-500 via-orange-600 to-emerald-700 border-2 border-amber-300/60 flex flex-col items-center justify-center gap-2 shadow-lg">
                     <div class="text-5xl">💇‍♀️ 🐾 🐕 🐈</div>
                     <div class="text-xs font-black text-white tracking-wide uppercase">Sokak Hayvanları Yalnız Değildir!</div>
@@ -1244,9 +1251,9 @@
             avatarEmote: null,
             avatarEmoteUntil: 0,
             o2oAd: {
-                title: '💇‍♀️ Aysun Kuaför & Ortaköy Kahvesi',
-                offer: 'Gerçek dükkânda %20 Kahve & Bakım İndirimi! Tıkla Al →',
-                img: ''
+                title: '💇‍♀️ Aysun Tırnakcı (Pati Lideri)',
+                offer: 'Vitrini Aç & Destekle (+15 ADZ) →',
+                img: 'watermarked_img_10327617768728277019.webp'
             }
         };
 
@@ -1716,6 +1723,7 @@
             if (oEl) oEl.textContent = state.o2oAd.offer;
             if (imgEl && state.o2oAd.img) {
                 imgEl.src = state.o2oAd.img;
+                imgEl.style.display = 'block';
                 imgEl.classList.remove('hidden');
             }
         }
