@@ -57,6 +57,19 @@
             </div>
         </div>
 
+        <!-- ŞEFFAF ERKEN ERİŞİM / CANLI MVP BİLGİLENDİRME BANDI -->
+        <div class="bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-emerald-500/15 border-b border-amber-500/30 px-4 py-2.5">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center sm:text-left">
+                <p class="text-[11px] sm:text-xs font-bold text-[#1C1917] leading-snug">
+                    <span class="px-2 py-0.5 rounded-md bg-amber-500 text-[#1C1917] font-black mr-1.5 uppercase text-[10px]">🚧 Erken Erişim • MVP</span>
+                    Şu an geliştirme aşamasındayız! Gördüğün bu sahne <b>Unity/Mobil tam sürüme</b> giden ilk çalışan 3D web prototipimizdir. <b>Kurucu üye</b> olarak fikirlerinle dünyayı bizimle birlikte şekillendirebilirsin! 🚀
+                </p>
+                <button onclick="openPassportModal()" class="px-3 py-1 rounded-full bg-[#1C1917] text-amber-300 text-[10px] font-black hover:bg-stone-800 cursor-pointer shrink-0">
+                    Kurucu Pasaportu Al →
+                </button>
+            </div>
+        </div>
+
         <!-- Orta Ana Vitrin -->
         <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center p-4 sm:p-8 my-auto">
             <div class="lg:col-span-6 space-y-4">
@@ -477,11 +490,20 @@
                         <canvas id="three-world-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
 
                         <!-- CANLI O2O YEREL İŞLETME & MAHALLE DİJİTAL PANO -->
-                        <div onclick="claimO2OQrCoupon()" class="absolute top-16 right-3 z-20 max-w-[205px] bg-gradient-to-br from-amber-500/95 to-orange-600/95 hover:scale-[1.03] transition text-[#1C1917] p-2.5 rounded-2xl shadow-2xl border-2 border-white cursor-pointer">
+                        <div onclick="openHeroOfDayModal()" class="absolute top-16 right-3 z-20 max-w-[205px] bg-gradient-to-br from-amber-500/95 to-orange-600/95 hover:scale-[1.03] transition text-[#1C1917] p-2.5 rounded-2xl shadow-2xl border-2 border-white cursor-pointer">
                             <div class="flex items-center justify-between text-[9px] font-black uppercase tracking-wider">
-                                <span>📺 CANLI O2O PANO</span>
-                                <span class="bg-black text-amber-300 px-1.5 py-0.2 rounded">QR KUPON</span>
+                                <span>🏆 GÜNÜN KAHRAMANI</span>
+                                <span class="bg-black text-amber-300 px-1.5 py-0.2 rounded">CANLI PANO</span>
                             </div>
+                            <img id="o2o-billboard-thumb" src="watermarked_img_6034412082995146913.jpg" onerror="this.style.display='none'; document.getElementById('o2o-billboard-fallback').classList.remove('hidden');" class="w-full h-16 object-cover rounded-lg mt-1 border border-black/20" />
+                            <div id="o2o-billboard-fallback" class="hidden w-full h-16 rounded-lg mt-1 bg-gradient-to-r from-[#1C1917] via-amber-900 to-[#064E3B] border border-white/30 flex items-center justify-center gap-2 text-white px-2">
+                                <span class="text-2xl">💇‍♀️</span>
+                                <span class="text-2xl">🐾</span>
+                                <div class="text-[9px] font-black leading-tight text-amber-300">SOKAK<br/>DOSTLARI<br/>YÜRÜYÜŞÜ</div>
+                            </div>
+                            <div id="o2o-billboard-title" class="text-[11px] font-black leading-tight mt-1">💇‍♀️ Aysun Tırnakcı (Pati Lideri)</div>
+                            <div id="o2o-billboard-offer" class="text-[10px] font-bold leading-tight mt-0.5">Vitrini Aç &amp; Destekle (+15 ADZ) →</div>
+                        </div>
                             <img id="o2o-billboard-thumb" src="" class="hidden w-full h-14 object-cover rounded-lg mt-1 border border-black/20" />
                             <div id="o2o-billboard-title" class="text-[11px] font-black leading-tight mt-1">💇‍♀️ Aysun Kuaför &amp; Ortaköy Kahvesi</div>
                             <div id="o2o-billboard-offer" class="text-[10px] font-bold leading-tight mt-0.5">Gerçek dükkânda %20 Kahve &amp; Bakım İndirimi! Tıkla Al →</div>
@@ -618,7 +640,8 @@
                             <button onclick="openVoiceRoomModal()" class="py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black cursor-pointer">🎤 Çay Ocağı Sesli</button>
                         </div>
                         <div class="p-2.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300/60 flex items-center justify-between gap-2">
-                            <img src="watermarked_img_6034412082995146913.jpg" alt="Aysun Tırnakcı - Günün Kahramanı" class="w-12 h-12 rounded-xl object-cover border border-amber-400 shrink-0 shadow-sm" />
+                            <img src="watermarked_img_6034412082995146913.jpg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Aysun Tırnakcı - Günün Kahramanı" class="w-12 h-12 rounded-xl object-cover border border-amber-400 shrink-0 shadow-sm" />
+                            <div class="hidden w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 border border-amber-300 shrink-0 flex items-center justify-center text-xl shadow-sm">💇‍♀️🐾</div>
                             <div class="text-[10px] flex-1">
                                 <div class="font-black text-amber-900">🏆 GÜNÜN KAHRAMANI (HERO OF THE DAY)</div>
                                 <div class="text-[#1C1917]/80"><b>Aysun Tırnakcı</b> — Sokak Hayvanları Yürüyüşü 🐾</div>
@@ -1154,7 +1177,12 @@
         <div class="bg-[#1C1917] text-white max-w-md w-full rounded-3xl p-6 space-y-4 shadow-2xl border-2 border-amber-400/70 text-center">
             <div class="text-xs font-black text-amber-300 uppercase">🏆 GÜNÜN KAHRAMANI • HERO OF THE DAY</div>
             <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-400/40 space-y-2.5">
-                <img src="watermarked_img_6034412082995146913.jpg" alt="Aysun Tırnakcı - Sokak Hayvanları Yürüyüşü" class="w-full h-44 object-cover rounded-xl border-2 border-amber-300/60 shadow-lg" />
+                <img src="watermarked_img_6034412082995146913.jpg" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Aysun Tırnakcı - Sokak Hayvanları Yürüyüşü" class="w-full h-44 object-cover rounded-xl border-2 border-amber-300/60 shadow-lg" />
+                <div class="hidden w-full h-44 rounded-xl bg-gradient-to-br from-amber-500 via-orange-600 to-emerald-700 border-2 border-amber-300/60 flex flex-col items-center justify-center gap-2 shadow-lg">
+                    <div class="text-5xl">💇‍♀️ 🐾 🐕 🐈</div>
+                    <div class="text-xs font-black text-white tracking-wide uppercase">Sokak Hayvanları Yalnız Değildir!</div>
+                    <div class="text-[10px] font-bold text-amber-200">ADZ: TERRA — Patilerimiz İçin Adalet</div>
+                </div>
                 <h3 class="text-lg font-black">Aysun Tırnakcı</h3>
                 <p class="text-xs text-white/85">"Sokak Hayvanları Yalnız Değildir!" yürüyüşüyle 3D meydanda 1.250 destek oyu toplayarak günün kahramanı seçildi!</p>
             </div>
