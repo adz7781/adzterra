@@ -385,12 +385,12 @@
             <div class="bg-[#0B1120] text-white rounded-3xl p-4 border border-cyan-500/40 shadow-xl space-y-3 overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse">🔴 GÜNCEL</span>
-                        <span class="text-xs font-black text-cyan-300">Döviz &amp; Altın Kayan Bant (18 Aralık 2026)</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse">🔴 CANLI YAYIN</span>
+                        <span class="text-xs font-black text-cyan-300">Ülke Ülke Ekonomi, Altın, Döviz &amp; Borsa Akışı</span>
                     </div>
-                    <button onclick="showToast('Kurlar güncel (18 Aralık 2026)!', '📈')" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-black cursor-pointer">🔄 Kurları Yenile</button>
+                    <span class="text-[10px] text-amber-300 font-bold">🐾 Tüm Reklam Gelirlerinin %10’u Pati Fonu’na Aktarılır</span>
                 </div>
-                <div class="overflow-hidden border-y border-white/10 py-2">
+                <div class="overflow-hidden border-y border-white/10 py-1.5">
                     <div class="animate-marquee gap-8 text-xs font-black">
                         <span class="text-emerald-400">🇹🇷 USD/TRY: 51,42 ₺</span>
                         <span class="text-cyan-300">🇪🇺 EUR/TRY: 55,09 ₺</span>
@@ -404,16 +404,37 @@
                         <span class="text-yellow-300">🪙 Çeyrek Altın: 10.034 ₺</span>
                     </div>
                 </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-[10px] text-white/60 font-bold">🇹🇷 USD / TRY</div>
+                        <div class="text-sm font-black text-emerald-400">51,42 ₺</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-[10px] text-white/60 font-bold">🇪🇺 EUR / TRY</div>
+                        <div class="text-sm font-black text-emerald-400">55,09 ₺</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-[10px] text-white/60 font-bold">🥇 Gram Altın</div>
+                        <div class="text-sm font-black text-amber-300">6.076 ₺</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                        <div class="text-[10px] text-white/60 font-bold">🪙 Çeyrek Altın</div>
+                        <div class="text-sm font-black text-cyan-300">10.034 ₺</div>
+                    </div>
+                </div>
             </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-3">
-                    <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black uppercase">🏪 Yerel Esnaf Vitrini (Erken Erişim)</span>
-                    <h3 class="text-base font-black">Pilot Esnafa Özel Ücretsiz Tanıtım Kaydı</h3>
-                    <p class="text-xs text-[#1C1917]/75">Henüz erken erişim aşamasındayız; sabit paket fiyatı yoktur. İlk pilot esnaflarla özel iş birliği yapıyoruz.</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input id="biz-name" type="text" placeholder="İşletme Adı" class="px-3 py-2.5 rounded-xl bg-[#FBF7F4] border text-xs font-bold" />
-                        <input id="biz-city" type="text" placeholder="İl / İlçe" class="px-3 py-2.5 rounded-xl bg-[#FBF7F4] border text-xs font-bold" />
+                    <div class="lg:col-span-8 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+                            <span class="text-[11px] font-bold text-amber-300">👑 Senin Şarkıların (@ADZ-77-7 Resmi Liste)</span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openOwnerPlaylist()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-black cursor-pointer">▶ Listemi Burada Aç</button>
+                                <a href="https://www.youtube.com/watch?v=4RvftORaOmg&list=PLR7ZEDeyaxAc" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-black">↗ YouTube'da Aç</a>
+                            </div>
+                        </div>
+                        <div class="aspect-video w-full max-h-64 rounded-2xl overflow-hidden border border-white/15 bg-black">
+                            <iframe id="jukebox-player" class="w-full h-full border-0" src="https://www.youtube.com/embed/jfKfPfyJRdk" allowfullscreen></iframe>
+                        </div>
+                        <div id="jukebox-now-playing" class="text-xs font-bold text-cyan-300">Şimdi Çalıyor: Lofi Hip Hop Radio (INST)</div>
                     </div>
                     <button onclick="submitBizForm()" class="w-full py-3 rounded-xl bg-[#1C1917] hover:bg-[#292524] text-amber-300 text-xs font-black cursor-pointer">🚀 Pilot Vitrin Talebi Gönder</button>
                 </div>
@@ -428,10 +449,44 @@
 
         <!-- 3. SEKME: OYUNLAR -->
         <section id="view-games" class="tab-view hidden space-y-4">
-            <div class="flex flex-wrap items-center gap-2">
-                <button onclick="selectGame('billiards')" id="btn-game-billiards" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">🎱 8-Top Bilardo</button>
-                <button onclick="selectGame('chess')" id="btn-game-chess" class="px-4 py-2 rounded-xl bg-white border text-[#1C1917] text-xs font-black cursor-pointer">♟️ Satranç (AI)</button>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="selectGame('billiards')" id="btn-game-billiards" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">🎱 8-Top Bilardo</button>
+                    <button onclick="selectGame('chess')" id="btn-game-chess" class="px-4 py-2 rounded-xl bg-white border text-[#1C1917] text-xs font-black cursor-pointer">♟️ Satranç (AI)</button>
+                </div>
+                <span class="text-[11px] font-bold text-[#1C1917]/60">🎁 Her oyun açılışında +15 ADZ</span>
             </div>
+
+            <!-- Görsel Olarak Zengin Harici Oyun Portalları (Eski Sevdiğin Seçki) -->
+            <div class="bg-[#0B1120] text-white rounded-3xl p-4 border border-cyan-500/30 shadow-xl space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-black text-cyan-300">🕹️ ZENGİN OYUN PORTALLARI • YENİ SEKMEDE TAM EKRAN</span>
+                    <span class="text-[10px] text-amber-300 font-bold">Arcade • 3D Yarış • Zeka • Bağımsız</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <a href="https://poki.com/tr" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-900/70 to-teal-950/80 hover:scale-[1.02] border border-emerald-400/40 space-y-1 transition block">
+                        <div class="font-black text-emerald-300 text-sm">🕹️ Poki Arcade</div>
+                        <div class="text-[11px] text-white/75">Spor, yarış ve çok oyunculu popüler oyunlar.</div>
+                        <div class="text-[10px] font-black text-amber-300 pt-1">Aç &amp; Oyna ↗ (+15 ADZ)</div>
+                    </a>
+                    <a href="https://www.crazygames.com/" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-gradient-to-br from-cyan-900/70 to-blue-950/80 hover:scale-[1.02] border border-cyan-400/40 space-y-1 transition block">
+                        <div class="font-black text-cyan-300 text-sm">🏎️ CrazyGames 3D</div>
+                        <div class="text-[11px] text-white/75">Drift, bilardo, nişancı ve 3D simülasyonlar.</div>
+                        <div class="text-[10px] font-black text-amber-300 pt-1">Aç &amp; Oyna ↗ (+15 ADZ)</div>
+                    </a>
+                    <a href="https://lichess.org/" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-gradient-to-br from-amber-900/70 to-stone-900/80 hover:scale-[1.02] border border-amber-400/40 space-y-1 transition block">
+                        <div class="font-black text-amber-300 text-sm">♟️ Lichess Satranç</div>
+                        <div class="text-[11px] text-white/75">Reklamsız, gerçek zamanlı satranç &amp; bulmaca.</div>
+                        <div class="text-[10px] font-black text-amber-300 pt-1">Aç &amp; Oyna ↗ (+15 ADZ)</div>
+                    </a>
+                    <a href="https://itch.io/games/free" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-gradient-to-br from-purple-900/70 to-fuchsia-950/80 hover:scale-[1.02] border border-purple-400/40 space-y-1 transition block">
+                        <div class="font-black text-purple-300 text-sm">✨ itch.io Bağımsız</div>
+                        <div class="text-[11px] text-white/75">Ücretsiz indie oyunlar ve deneysel projeler.</div>
+                        <div class="text-[10px] font-black text-amber-300 pt-1">Aç &amp; Oyna ↗ (+15 ADZ)</div>
+                    </a>
+                </div>
+            </div>
+
             <div id="game-panel-billiards" class="bg-[#0B1120] text-white rounded-3xl p-4 border border-emerald-400/40 shadow-xl space-y-3">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                     <span class="text-xs font-black text-emerald-400">🎱 8-TOP BİLARDO</span>
@@ -569,17 +624,30 @@
     </main>
 
     <script>
-        let points = parseInt(localStorage.getItem('adz_points') || '450', 10);
-        let uploadedStreetDataUrl = null;
-        let threeScene, threeCamera, threeRenderer, threeBox, threeInitialized = false;
-        let audioCtx = null, synthTimer = null, isPlaying = false, currentTrackIndex = 0;
-
+        let points = parseInt(localStorage.getItem('adz_points') || '450', 10), uploadedStreetDataUrl = null, threeScene, threeCamera, threeRenderer, streetGroup;
+        const savedStreets = [
+            { name: 'Kurtuluş Sefa Meydanı Sokağı', density: 8, color: 0xf59e0b }
+        ];
+        const garageDone = { invite: false, share: false, like: false, street: false };
         document.getElementById('adz-points').textContent = points;
 
         function addPoints(n) {
             points += n;
             localStorage.setItem('adz_points', String(points));
             document.getElementById('adz-points').textContent = points;
+        }
+        function enterWorld(tab) { document.getElementById('landing-page').classList.add('hidden'); if (tab) switchTab(tab); }
+        function showLandingPage() { document.getElementById('landing-page').classList.remove('hidden'); }
+        function openPitchModal() { document.getElementById('pitch-modal').classList.remove('hidden'); }
+        function closePitchModal() { document.getElementById('pitch-modal').classList.add('hidden'); }
+        function openUpdatesModal() { document.getElementById('updates-modal').classList.remove('hidden'); }
+        function closeUpdatesModal() { document.getElementById('updates-modal').classList.add('hidden'); }
+        function openHelpModal() { document.getElementById('help-modal').classList.remove('hidden'); }
+        function closeHelpModal() { document.getElementById('help-modal').classList.add('hidden'); }
+        function openOwnerPlaylist() {
+            document.getElementById('jukebox-player').src = 'https://www.youtube.com/embed/4RvftORaOmg?list=PLR7ZEDeyaxAc&autoplay=1';
+            document.getElementById('jukebox-now-playing').textContent = 'Şimdi Çalıyor: @ADZ-77-7 Resmi YouTube Listesi';
+            showToast('Kendi YouTube çalma listeniz açıldı!', '👑');
         }
 
         function showToast(msg, icon = '✅') {
