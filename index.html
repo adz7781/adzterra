@@ -926,31 +926,6 @@
             }, 2200);
         }
 
-        // Müzik Kutusu
-        const jukeboxLibrary = [
-            { title: '@ADZ-77-7 Resmi Liste', genre: 'pop', lang: 'TR', badge: '👑 Resmi • 🇹🇷 TR', embed: '4RvftORaOmg?list=PLR7ZEDeyaxAc' },
-            { title: 'Lofi Hip Hop Radio', genre: 'lofi', lang: 'INST', badge: '☕ Lo-Fi • 🎶 INST', embed: 'jfKfPfyJRdk' },
-            { title: 'Synthwave / Chill Mix', genre: 'pop', lang: 'INST', badge: '🔥 Pop/Synth • 🎶 INST', embed: '4xDzrJKXOOY' },
-            { title: 'Acoustic Guitar Sessions', genre: 'anadolu', lang: 'INST', badge: '🇹🇷 Akustik • 🎶 INST', embed: '5qap5aO4i9A' },
-            { title: 'Indie Rock Instrumental', genre: 'rock', lang: 'EN', badge: '🎸 Rock • 🇬🇧 EN', embed: 'DWcJFNfaw9c' },
-            { title: 'Latin Urban Beats', genre: 'rap', lang: 'ES', badge: '🎤 Rap • 🇪🇸 ES', embed: 'hHW1oY26kxQ' }
-        ];
-
-        function renderJukeboxLibrary() {
-            const g = document.getElementById('jukebox-genre-filter')?.value || 'all';
-            const l = document.getElementById('jukebox-lang-filter')?.value || 'all';
-            const grid = document.getElementById('jukebox-library-grid');
-            if (!grid) return;
-            grid.innerHTML = jukeboxLibrary
-                .filter(s => (g === 'all' || s.genre === g) && (l === 'all' || s.lang === l))
-                .map(s => `
-                    <button onclick="document.getElementById('jukebox-player').src='https://www.youtube.com/embed/${s.embed}'" class="p-3 rounded-2xl bg-white/10 hover:bg-amber-500/20 border border-white/15 text-left cursor-pointer space-y-1">
-                        <div class="font-black text-white truncate">${s.title}</div>
-                        <div class="text-[10px] text-amber-300 font-bold">${s.badge}</div>
-                    </button>
-                `).join('');
-        }
-
         // Akış Paylaşımı
         function publishFeedPost() {
             const txt = document.getElementById('feed-post-text')?.value.trim();
