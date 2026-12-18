@@ -235,6 +235,42 @@
                     <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">
                         💡 İpucu: Yüklediğin fotoğraf sağdaki canlı 3D Three.js sahnesindeki dev meydan panosuna doku (texture) olarak giydirilir!
                     </div>
+                    <!-- İNTERAKTİF 3D YAPI EKLEME ARACI -->
+                    <div class="pt-3 border-t border-stone-200 space-y-2.5">
+                        <div class="text-xs font-black text-[#1C1917]">🛠️ Komple 3D Sokak &amp; Bina Tasarımcı</div>
+                        <div class="grid grid-cols-3 gap-1 text-[10px] font-black">
+                            <button type="button" onclick="loadStreetPreset('mahalle')" class="py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 cursor-pointer">🏘️ Mahalle</button>
+                            <button type="button" onclick="loadStreetPreset('bulvar')" class="py-1.5 rounded-lg bg-cyan-100 hover:bg-cyan-200 text-cyan-900 cursor-pointer">🏙️ Bulvar</button>
+                            <button type="button" onclick="loadStreetPreset('park')" class="py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 cursor-pointer">🌳 Park</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                            <select id="builder-type" class="px-2.5 py-2 rounded-xl bg-[#FBF7F4] border">
+                                <option value="building">🏢 Bina</option>
+                                <option value="shop">🏪 Dükkân / Kafe</option>
+                                <option value="tower">🏬 Apartman / Kule</option>
+                                <option value="tree">🌳 Ağaç</option>
+                                <option value="lamp">💡 Sokak Lambası</option>
+                                <option value="billboard">📺 Reklam Panosu</option>
+                                <option value="bench">🪑 Bank</option>
+                            </select>
+                            <input id="builder-color" type="color" value="#334155" title="Yapı Rengi" class="w-full h-9 rounded-xl border cursor-pointer" />
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
+                            <label class="block">X <input id="builder-x" type="number" value="0" min="-10" max="10" step="1" class="w-full px-1.5 py-1.5 rounded-lg bg-[#FBF7F4] border mt-0.5" /></label>
+                            <label class="block">Z <input id="builder-z" type="number" value="1" min="-10" max="8" step="1" class="w-full px-1.5 py-1.5 rounded-lg bg-[#FBF7F4] border mt-0.5" /></label>
+                            <label class="block">Boy <input id="builder-h" type="number" value="2.5" min="0.5" max="8" step="0.5" class="w-full px-1.5 py-1.5 rounded-lg bg-[#FBF7F4] border mt-0.5" /></label>
+                            <label class="block">Açı° <input id="builder-rot" type="number" value="0" min="0" max="360" step="15" class="w-full px-1.5 py-1.5 rounded-lg bg-[#FBF7F4] border mt-0.5" /></label>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-black">
+                            <button type="button" onclick="addCustomStreetObject()" class="col-span-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">+ Sahneye Ekle</button>
+                            <button type="button" onclick="undoLastStreetObject()" class="py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-[#1C1917] cursor-pointer">↩ Geri Al</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 text-[11px] font-black">
+                            <button type="button" onclick="saveStreetDesign()" class="py-1.5 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-amber-300 cursor-pointer">💾 Tasarımı Kaydet</button>
+                            <button type="button" onclick="clearCustomStreetObjects()" class="py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer">🗑️ Temizle</button>
+                        </div>
+                        <div id="street-objects-list" class="max-h-28 overflow-y-auto space-y-1 text-[10px]"></div>
+                    </div>
                     <div class="pt-2 border-t border-stone-200 space-y-2">
                         <div class="text-[11px] font-black text-[#1C1917]">🌐 Ücretsiz 3D Sahne &amp; Sokak Tasarım Araçları</div>
                         <div class="grid grid-cols-2 gap-1.5 text-[10px] font-black">
@@ -243,6 +279,19 @@
                             <a href="https://spline.design/" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-center">🎨 Spline 3D Web ↗</a>
                             <a href="https://sketchfab.com/" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-center">🏛️ Sketchfab ↗</a>
                         </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 relative h-[380px] lg:h-[520px] rounded-3xl overflow-hidden border-4 border-[#1C1917] shadow-2xl bg-[#090D16]">
+                    <div id="three-container" class="w-full h-full"></div>
+                    <div id="street-build-overlay" class="hidden absolute inset-0 z-30 bg-[#090D16]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-3 text-white">
+                        <div class="text-4xl animate-bounce">🏗️✨</div>
+                        <div id="street-build-status" class="text-sm font-black text-cyan-300">Zemin analiz ediliyor...</div>
+                        <div class="w-full max-w-xs h-2.5 bg-white/10 rounded-full overflow-hidden">
+                            <div id="street-build-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 left-3 bg-[#1C1917]/80 text-white px-3 py-1.5 rounded-xl text-[11px] font-black backdrop-blur-sm border border-white/15">
+                        📍 <span id="street-label">Kurtuluş Sefa Meydanı Sokağı</span> • <span id="custom-obj-count">0</span> Eklenen Yapı • Fareyle 360° Döndür
                     </div>
                 </div>
             </div>
@@ -273,6 +322,17 @@
                         <label class="flex items-center gap-2 pt-1 cursor-pointer">
                             <input id="av-glasses" type="checkbox" onchange="updateAvatar3D()" class="accent-amber-500 w-4 h-4" /> 🕶️ Güneş Gözlüğü Tak
                         </label>
+                        <div class="pt-2 border-t border-stone-200 space-y-2">
+                            <div class="text-[11px] font-black text-purple-900">📸 Kendi Görselini 3D Avatara Giydir</div>
+                            <label class="block w-full py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-black text-center cursor-pointer transition">
+                                🖼️ Yüz / Tişört İçin Fotoğraf Yükle
+                                <input type="file" accept="image/*" onchange="handleAvatarPhotoUpload(event)" class="hidden" />
+                            </label>
+                            <div class="grid grid-cols-2 gap-1.5 text-[10px] font-black">
+                                <button type="button" onclick="applyAvatarTexture('shirt')" class="py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 cursor-pointer">👕 Tişörte Giydir</button>
+                                <button type="button" onclick="applyAvatarTexture('head')" class="py-1.5 rounded-lg bg-cyan-100 hover:bg-cyan-200 text-cyan-900 cursor-pointer">🙂 Yüze Giydir</button>
+                            </div>
+                        </div>
                     </div>
                     <button onclick="saveAvatarDesign()" class="w-full py-3 rounded-xl bg-[#1C1917] text-amber-300 text-xs font-black cursor-pointer">
                         ✅ Avatarımı Kaydet (+40 ADZ)
@@ -594,6 +654,32 @@
 
         // 3D Avatar Tasarım Stüdyosu (Three.js)
         let avatarScene, avatarCamera, avatarRenderer, avatarGroup, avHead, avBody, avLegL, avLegR, avHair, avGlasses;
+        let uploadedAvatarDataUrl = null;
+        function handleAvatarPhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                uploadedAvatarDataUrl = ev.target.result;
+                applyAvatarTexture('shirt');
+                addPoints(25);
+                showToast('Görsel yüklendi ve 3D tişörte giydirildi! (+25 ADZ)', '📸');
+            };
+            reader.readAsDataURL(file);
+        }
+        function applyAvatarTexture(target) {
+            if (!uploadedAvatarDataUrl || !window.THREE) {
+                return showToast('Önce bir fotoğraf yükle!', '⚠️');
+            }
+            const tex = new THREE.TextureLoader().load(uploadedAvatarDataUrl);
+            if (target === 'head' && avHead) {
+                avHead.material = new THREE.MeshBasicMaterial({ map: tex });
+                showToast('Görsel 3D avatarın yüzüne giydirildi!', '🙂');
+            } else if (avBody) {
+                avBody.material = new THREE.MeshBasicMaterial({ map: tex });
+                showToast('Görsel 3D avatarın tişörtüne giydirildi!', '👕');
+            }
+        }
         function initAvatar3D() {
             const c = document.getElementById('avatar-three-container');
             if (!c || !window.THREE) return;
@@ -856,36 +942,269 @@
         }
 
         // Three.js 3D Sokak Sahnesi
+        const customStreetObjects = [];
+        let camAngle = 0, camRadius = 11.5, camHeight = 4.5, isOrbiting = false, lastMouseX = 0;
+
         function initThreeScene() {
             const container = document.getElementById('three-container');
             if (!container || !window.THREE) return;
             threeScene = new THREE.Scene();
             threeScene.background = new THREE.Color(0x0b1120);
             threeCamera = new THREE.PerspectiveCamera(55, (container.clientWidth || 600) / (container.clientHeight || 380), 0.1, 1000);
-            threeCamera.position.set(0, 2.8, 7.5);
+            threeCamera.position.set(0, camHeight, camRadius);
+            threeCamera.lookAt(0, 1.5, 0);
             threeRenderer = new THREE.WebGLRenderer({ antialias: true });
             threeRenderer.setSize(container.clientWidth || 600, container.clientHeight || 380);
             container.innerHTML = '';
             container.appendChild(threeRenderer.domElement);
 
-            threeScene.add(new THREE.GridHelper(20, 20, 0x38bdf8, 0x1e293b));
-            const light = new THREE.DirectionalLight(0xffffff, 1.2);
-            light.position.set(5, 10, 7);
+            // Fare / dokunmatik ile 360° kamera döndürme ve yakınlaştırma
+            const dom = threeRenderer.domElement;
+            dom.style.cursor = 'grab';
+            dom.addEventListener('mousedown', e => { isOrbiting = true; lastMouseX = e.clientX; dom.style.cursor = 'grabbing'; });
+            window.addEventListener('mouseup', () => { isOrbiting = false; dom.style.cursor = 'grab'; });
+            window.addEventListener('mousemove', e => {
+                if (!isOrbiting) return;
+                camAngle -= (e.clientX - lastMouseX) * 0.008;
+                lastMouseX = e.clientX;
+            });
+            dom.addEventListener('wheel', e => {
+                e.preventDefault();
+                camRadius = Math.max(5, Math.min(22, camRadius + e.deltaY * 0.01));
+            }, { passive: false });
+
+            threeScene.add(new THREE.GridHelper(28, 28, 0x38bdf8, 0x1e293b));
+            // Zemin asfalt yol
+            const road = new THREE.Mesh(
+                new THREE.PlaneGeometry(5.5, 28),
+                new THREE.MeshStandardMaterial({ color: 0x1e293b })
+            );
+            road.rotation.x = -Math.PI / 2;
+            road.position.y = 0.01;
+            threeScene.add(road);
+
+            const light = new THREE.DirectionalLight(0xffffff, 1.25);
+            light.position.set(6, 12, 8);
             threeScene.add(light);
-            threeScene.add(new THREE.AmbientLight(0xffffff, 0.6));
+            threeScene.add(new THREE.AmbientLight(0xffffff, 0.7));
 
             threeBox = new THREE.Mesh(
                 new THREE.BoxGeometry(5.5, 3, 0.4),
                 new THREE.MeshStandardMaterial({ color: 0xf59e0b })
             );
-            threeBox.position.set(0, 1.8, -1.5);
+            threeBox.position.set(0, 1.8, -5);
             threeScene.add(threeBox);
+
+            // Kayıtlı tasarım varsa otomatik yükle, yoksa hazır Mahalle şablonu aç
+            const saved = localStorage.getItem('adz_street_design_v1');
+            if (saved) {
+                try {
+                    const arr = JSON.parse(saved);
+                    arr.forEach(item => createStreetObject(item, false));
+                    renderStreetObjectsList();
+                } catch (_) {
+                    loadStreetPreset('mahalle', false);
+                }
+            } else {
+                loadStreetPreset('mahalle', false);
+            }
 
             (function animate() {
                 requestAnimationFrame(animate);
-                if (threeBox) threeBox.rotation.y += 0.004;
+                threeCamera.position.x = Math.sin(camAngle) * camRadius;
+                threeCamera.position.z = Math.cos(camAngle) * camRadius;
+                threeCamera.position.y = camHeight;
+                threeCamera.lookAt(0, 1.5, 0);
                 threeRenderer.render(threeScene, threeCamera);
             })();
+        }
+
+        function createStreetObject(cfg, awardPoints = true) {
+            if (!threeScene || !window.THREE) return;
+            const { type, color, x, z, h, rot } = cfg;
+            const group = new THREE.Group();
+
+            if (type === 'building' || type === 'tower') {
+                const w = type === 'tower' ? 1.8 : 2.1;
+                const d = type === 'tower' ? 1.8 : 2.0;
+                const body = new THREE.Mesh(
+                    new THREE.BoxGeometry(w, h, d),
+                    new THREE.MeshStandardMaterial({ color })
+                );
+                body.position.y = h / 2;
+                group.add(body);
+                // Çatı şeridi
+                const roof = new THREE.Mesh(
+                    new THREE.BoxGeometry(w + 0.12, 0.14, d + 0.12),
+                    new THREE.MeshStandardMaterial({ color: 0x0f172a })
+                );
+                roof.position.y = h + 0.07;
+                group.add(roof);
+            } else if (type === 'shop') {
+                const body = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.4, h, 1.8),
+                    new THREE.MeshStandardMaterial({ color })
+                );
+                body.position.y = h / 2;
+                const awning = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.5, 0.15, 0.7),
+                    new THREE.MeshStandardMaterial({ color: 0xe05a36 })
+                );
+                awning.position.set(0, Math.min(h * 0.65, 1.6), 1.15);
+                group.add(body, awning);
+            } else if (type === 'tree') {
+                const trunk = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.12, 0.16, h * 0.45, 8),
+                    new THREE.MeshStandardMaterial({ color: 0x78350f })
+                );
+                trunk.position.y = h * 0.225;
+                const crown = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.6, 10, 10),
+                    new THREE.MeshStandardMaterial({ color: color || 0x16a34a })
+                );
+                crown.position.y = h * 0.6;
+                group.add(trunk, crown);
+            } else if (type === 'lamp') {
+                const pole = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.05, 0.07, h, 8),
+                    new THREE.MeshStandardMaterial({ color: 0x64748b })
+                );
+                pole.position.y = h / 2;
+                const bulb = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.2, 10, 10),
+                    new THREE.MeshBasicMaterial({ color: 0xfde047 })
+                );
+                bulb.position.y = h;
+                group.add(pole, bulb);
+            } else if (type === 'billboard') {
+                const post = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.16, h * 0.6, 0.16),
+                    new THREE.MeshStandardMaterial({ color: 0x475569 })
+                );
+                post.position.y = h * 0.3;
+                const board = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.4, 1.25, 0.15),
+                    new THREE.MeshStandardMaterial({ color })
+                );
+                board.position.y = h * 0.6 + 0.55;
+                group.add(post, board);
+            } else {
+                const seat = new THREE.Mesh(
+                    new THREE.BoxGeometry(1.5, 0.18, 0.55),
+                    new THREE.MeshStandardMaterial({ color: 0x92400e })
+                );
+                seat.position.y = 0.45;
+                group.add(seat);
+            }
+
+            group.position.set(x, 0, z);
+            group.rotation.y = ((rot || 0) * Math.PI) / 180;
+            threeScene.add(group);
+            customStreetObjects.push({ group, cfg });
+            const cnt = document.getElementById('custom-obj-count');
+            if (cnt) cnt.textContent = customStreetObjects.length;
+            if (awardPoints) addPoints(15);
+        }
+
+        function addCustomStreetObject() {
+            const cfg = {
+                type: document.getElementById('builder-type').value,
+                color: document.getElementById('builder-color').value || '#334155',
+                x: Number(document.getElementById('builder-x').value) || 0,
+                z: Number(document.getElementById('builder-z').value) || 1,
+                h: Math.max(0.5, Number(document.getElementById('builder-h').value) || 2.5),
+                rot: Number(document.getElementById('builder-rot').value) || 0
+            };
+            createStreetObject(cfg, true);
+            renderStreetObjectsList();
+            showToast('Yapı 3D sokağına eklendi! (+15 ADZ)', '🏗️');
+        }
+
+        function loadStreetPreset(preset, notify = true) {
+            clearCustomStreetObjects(false);
+            const presets = {
+                mahalle: [
+                    { type: 'shop', color: '#e05a36', x: -4.5, z: -2, h: 2.2, rot: 90 },
+                    { type: 'building', color: '#475569', x: -4.5, z: 2, h: 3.4, rot: 90 },
+                    { type: 'shop', color: '#0284c7', x: 4.5, z: -2, h: 2.0, rot: 270 },
+                    { type: 'building', color: '#64748b', x: 4.5, z: 2, h: 3.8, rot: 270 },
+                    { type: 'lamp', color: '#fde047', x: -2.8, z: 0, h: 2.6, rot: 0 },
+                    { type: 'lamp', color: '#fde047', x: 2.8, z: 0, h: 2.6, rot: 0 },
+                    { type: 'tree', color: '#16a34a', x: -3.4, z: 4.5, h: 2.5, rot: 0 },
+                    { type: 'bench', color: '#92400e', x: 3.4, z: 4.5, h: 0.6, rot: 270 }
+                ],
+                bulvar: [
+                    { type: 'tower', color: '#1e3a8a', x: -5, z: -2, h: 6.0, rot: 0 },
+                    { type: 'tower', color: '#0f172a', x: 5, z: -2, h: 5.5, rot: 0 },
+                    { type: 'building', color: '#334155', x: -5, z: 3, h: 4.2, rot: 0 },
+                    { type: 'building', color: '#475569', x: 5, z: 3, h: 4.0, rot: 0 },
+                    { type: 'billboard', color: '#f59e0b', x: 0, z: 3.5, h: 3.0, rot: 0 },
+                    { type: 'lamp', color: '#fde047', x: -2.8, z: 1, h: 3.0, rot: 0 },
+                    { type: 'lamp', color: '#fde047', x: 2.8, z: 1, h: 3.0, rot: 0 }
+                ],
+                park: [
+                    { type: 'tree', color: '#16a34a', x: -4, z: -1, h: 3.0, rot: 0 },
+                    { type: 'tree', color: '#15803d', x: 4, z: -1, h: 2.8, rot: 0 },
+                    { type: 'tree', color: '#22c55e', x: -4, z: 3.5, h: 2.6, rot: 0 },
+                    { type: 'tree', color: '#16a34a', x: 4, z: 3.5, h: 3.2, rot: 0 },
+                    { type: 'bench', color: '#92400e', x: -2.8, z: 1.2, h: 0.6, rot: 90 },
+                    { type: 'bench', color: '#92400e', x: 2.8, z: 1.2, h: 0.6, rot: 270 },
+                    { type: 'lamp', color: '#fde047', x: 0, z: 1.2, h: 2.8, rot: 0 }
+                ]
+            };
+            (presets[preset] || []).forEach(item => createStreetObject(item, false));
+            renderStreetObjectsList();
+            if (notify) showToast('Hazır "' + preset.toUpperCase() + '" 3D sokak şablonu kuruldu!', '🏘️');
+        }
+
+        function removeStreetObject(idx) {
+            const entry = customStreetObjects[idx];
+            if (!entry || !threeScene) return;
+            threeScene.remove(entry.group);
+            customStreetObjects.splice(idx, 1);
+            const cnt = document.getElementById('custom-obj-count');
+            if (cnt) cnt.textContent = customStreetObjects.length;
+            renderStreetObjectsList();
+        }
+
+        function renderStreetObjectsList() {
+            const box = document.getElementById('street-objects-list');
+            if (!box) return;
+            const labels = { building: '🏢 Bina', shop: '🏪 Dükkân', tower: '🏬 Kule', tree: '🌳 Ağaç', lamp: '💡 Lamba', billboard: '📺 Pano', bench: '🪑 Bank' };
+            box.innerHTML = customStreetObjects.map((entry, idx) => `
+                <div class="flex items-center justify-between px-2 py-1 rounded-lg bg-[#FBF7F4] border">
+                    <span class="font-bold truncate">${labels[entry.cfg.type] || entry.cfg.type} (${entry.cfg.x},${entry.cfg.z})</span>
+                    <button type="button" onclick="removeStreetObject(${idx})" class="text-rose-600 font-black ml-2 cursor-pointer">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function saveStreetDesign() {
+            const data = customStreetObjects.map(e => e.cfg);
+            localStorage.setItem('adz_street_design_v1', JSON.stringify(data));
+            addPoints(30);
+            showToast('3D sokak tasarımın tarayıcıya kaydedildi! (+30 ADZ)', '💾');
+        }
+
+        function undoLastStreetObject() {
+            const last = customStreetObjects.pop();
+            if (!last || !threeScene) return;
+            threeScene.remove(last.group);
+            const cnt = document.getElementById('custom-obj-count');
+            if (cnt) cnt.textContent = customStreetObjects.length;
+            renderStreetObjectsList();
+            showToast('Son eklenen yapı geri alındı.', '↩');
+        }
+
+        function clearCustomStreetObjects(notify = true) {
+            while (customStreetObjects.length > 0) {
+                const obj = customStreetObjects.pop();
+                if (threeScene) threeScene.remove(obj.group);
+            }
+            const cnt = document.getElementById('custom-obj-count');
+            if (cnt) cnt.textContent = '0';
+            renderStreetObjectsList();
+            if (notify) showToast('Eklenen yapılar temizlendi.', '🗑️');
         }
 
         function handleStreetPhotoUpload(e) {
