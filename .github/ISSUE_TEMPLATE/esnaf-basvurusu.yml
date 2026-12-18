@@ -1,0 +1,36 @@
+name: Yerel Esnaf / Sponsorluk Başvurusu
+description: ADZ: TERRA 3D vitrin veya reklam alanı başvurusu
+title: "[Vitrin] "
+labels: ["esnaf-basvurusu"]
+body:
+  - type: input
+    id: isletme
+    attributes:
+      label: İşletme / Marka Adı
+      placeholder: Örn. Kurtuluş Kahve Evi
+    validations:
+      required: true
+  - type: input
+    id: sehir
+    attributes:
+      label: İl / İlçe / Mahalle
+      placeholder: Örn. İstanbul / Şişli / Kurtuluş
+    validations:
+      required: true
+  - type: dropdown
+    id: paket
+    attributes:
+      label: İlgilenilen Alan
+      options:
+        - Yerel Esnaf Vitrini
+        - 3D Meydan Panosu
+        - Oyun / Etkinlik Sponsorluğu
+    validations:
+      required: true
+  - type: input
+    id: iletisim
+    attributes:
+      label: İletişim (E-posta veya Sosyal Bağlantı)
+      placeholder: adzemr7@gmail.com
+    validations:
+      required: true
