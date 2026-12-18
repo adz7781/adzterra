@@ -28,8 +28,8 @@
                     <button onclick="openUpdatesModal()" class="px-3 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-200 font-black cursor-pointer transition">
                         ✨ Yeni Güncellemeler
                     </button>
-                    <button onclick="enterWorld('ads')" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-extrabold cursor-pointer">
-                        💼 Yatırımcı &amp; Reklam
+                    <button onclick="openPitchModal()" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-extrabold cursor-pointer">
+                        💼 Yatırımcı Sunumu
                     </button>
                 </div>
             </div>
@@ -220,6 +220,51 @@
         </div>
     </div>
 
+    <!-- YATIRIMCI & ORTAK SUNUMU AÇILIR PENCERESİ -->
+    <div id="pitch-modal" class="hidden fixed inset-0 z-[165] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#0B1120] text-white border-2 border-amber-400/60 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[86vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#1C1917] text-[10px] font-black">PITCH DECK • MVP</span>
+                    <h3 class="text-xl font-black text-amber-300 mt-1">💼 ADZ: TERRA — Yatırımcı &amp; Ortak Sunumu</h3>
+                </div>
+                <button onclick="closePitchModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-600 text-white font-black cursor-pointer transition">✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                    <div class="text-cyan-300 font-black">Vizyon</div>
+                    <p class="text-white/80 text-[11px] leading-relaxed">3D sokak keşfi, yerel esnaf vitrini, topluluk akışı ve müzik/oyun katmanını tek sahnede birleştirir.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                    <div class="text-amber-300 font-black">Gelir Modeli</div>
+                    <p class="text-white/80 text-[11px] leading-relaxed">Mahalle/ilçe esnaf vitrinleri, 3D billboard sponsorlukları ve büyüme/kampanya paketleri.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                    <div class="text-emerald-300 font-black">Sosyal Etki</div>
+                    <p class="text-white/80 text-[11px] leading-relaxed">Gelirlerin <b>%10'u Pati Fonu</b> odağıyla konumlanır; Günün Kahramanı vitrini yerel hikâyeleri öne çıkarır.</p>
+                </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+                <div class="font-black text-cyan-300">Yol Haritası</div>
+                <ul class="space-y-1 text-white/80 text-[11px] list-disc list-inside">
+                    <li><b>Faz 1 (Stabilizasyon):</b> Form doğrulama, kırık medya/embed kontrolü, mobil hizalama.</li>
+                    <li><b>Faz 2 (Kalıcı Altyapı):</b> Kullanıcı hesabı, bulut kayıt, moderasyon ve analitik.</li>
+                    <li><b>Faz 3 (Ölçekleme):</b> Mobil/Unity istemci entegrasyonu ve pilot şehir lansmanı.</li>
+                </ul>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div class="flex items-center gap-3 text-xs">
+                    <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="text-sky-300 font-bold underline">LinkedIn</a>
+                    <a href="mailto:adzemr7@gmail.com" class="text-amber-300 font-bold underline">adzemr7@gmail.com</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="closePitchModal(); enterWorld('ads');" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-black cursor-pointer">Reklam Vitrini</button>
+                    <button onclick="closePitchModal()" class="px-5 py-2 rounded-xl bg-amber-400 text-[#1C1917] text-xs font-black cursor-pointer">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- YENİ GÜNCELLEMELER AÇILIR PENCERE (MODAL) -->
     <div id="updates-modal" class="hidden fixed inset-0 z-[150] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[#0B1120] text-white border-2 border-amber-400/50 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
@@ -297,7 +342,7 @@
     <!-- ANA İÇERİK ALANI -->
     <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-5">
 
-        <!-- 1. SEKME: AI 3D SOKAK İNŞA (GERÇEK İNŞA AKSİYONU + KAYITLI SOKAKLAR) -->
+        <!-- 1. SEKME: AI 3D SOKAK İNŞA -->
         <section id="view-street" class="tab-view grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-3.5 h-fit">
                 <div>
@@ -380,6 +425,7 @@
                         <input id="local-biz-city" type="text" placeholder="İl / İlçe (Örn: İstanbul Şişli)" class="px-3 py-2.5 rounded-xl bg-[#FBF7F4] border text-xs font-bold" />
                     </div>
                     <button onclick="submitLocalAd()" class="w-full py-3 rounded-xl bg-[#1C1917] text-amber-300 text-xs font-black cursor-pointer">🚀 Yerel Vitrin Oluştur</button>
+                    <div id="local-ad-preview" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-300 text-[11px] font-bold text-amber-950"></div>
                 </div>
                 <div class="bg-gradient-to-br from-[#1C1917] via-[#0F172A] to-[#1E1B4B] text-white rounded-3xl p-5 border border-amber-400/40 shadow-xl space-y-3">
                     <div class="flex items-center justify-between">
@@ -397,7 +443,7 @@
             </div>
         </section>
 
-        <!-- 3. SEKME: OYUN MERKEZİ (GERÇEK ÜCRETSİZ PORTALLAR + REFLEKS) -->
+        <!-- 3. SEKME: OYUN MERKEZİ -->
         <section id="view-games" class="tab-view hidden space-y-4">
             <div class="bg-[#0B1120] text-white rounded-3xl p-5 border border-emerald-400/40 shadow-xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -432,9 +478,13 @@
                 </div>
 
                 <div id="reflex-panel" class="hidden rounded-2xl bg-[#1C1917] p-4 border border-amber-400/40 space-y-2">
-                    <div class="flex items-center justify-between text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span class="font-black text-amber-300">🎯 Refleks Hedefi (30 sn Mini Skor)</span>
-                        <span class="font-black text-emerald-300">Skor: <span id="dart-score">0</span></span>
+                        <div class="flex items-center gap-2">
+                            <span class="font-black text-cyan-300">Süre: <span id="dart-timer">30</span>s</span>
+                            <span class="font-black text-emerald-300">Skor: <span id="dart-score">0</span></span>
+                            <button onclick="startReflexRound()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-black cursor-pointer">Yeniden Başlat</button>
+                        </div>
                     </div>
                     <div class="relative h-[240px] rounded-xl overflow-hidden border border-white/15 bg-[#0F172A]">
                         <button id="dart-target" onclick="hitDartTarget()" class="absolute text-4xl cursor-pointer transition-all duration-200 select-none" style="top: 40%; left: 45%;">🎯</button>
@@ -443,7 +493,7 @@
             </div>
         </section>
 
-        <!-- 4. SEKME: MÜZİK KUTUSU (TARZ & DİL FİLTRELİ + SIRA) -->
+        <!-- 4. SEKME: MÜZİK KUTUSU -->
         <section id="view-jukebox" class="tab-view hidden space-y-4">
             <div class="bg-[#0B1120] text-white rounded-3xl p-5 border border-amber-400/40 shadow-xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -477,7 +527,10 @@
                         <div id="jukebox-now-playing" class="text-xs font-bold text-cyan-300">Şimdi Çalıyor: Lofi Hip Hop Radio (INST)</div>
                     </div>
                     <div class="lg:col-span-4 bg-white/5 rounded-2xl p-3 border border-white/10 space-y-2">
-                        <div class="text-xs font-black text-amber-300">📃 Çalma Sırası</div>
+                        <div class="flex items-center justify-between">
+                            <div class="text-xs font-black text-amber-300">📃 Çalma Sırası</div>
+                            <button onclick="clearQueue()" class="text-[10px] font-black text-rose-300 hover:underline cursor-pointer">Temizle</button>
+                        </div>
                         <div id="jukebox-queue" class="space-y-1.5 text-[11px] text-white/80 max-h-52 overflow-y-auto"></div>
                     </div>
                 </div>
@@ -485,7 +538,7 @@
             </div>
         </section>
 
-        <!-- 5. SEKME: AKIŞ (EMEK, CANLI & TANITIM VİDEOSU) -->
+        <!-- 5. SEKME: AKIŞ -->
         <section id="view-feed" class="tab-view hidden space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-3 h-fit">
@@ -493,7 +546,7 @@
                     <div class="grid grid-cols-2 gap-2">
                         <select id="feed-category-select" class="px-3 py-2 rounded-xl bg-[#FBF7F4] border text-xs font-bold">
                             <option value="💪 Spor / Antrenman">💪 Spor / Antrenman</option>
-                            <option value="🍳 Yemek & Mutfak">🍳 Yemek &amp; Mutfak</option>
+                            <option value="🍳 Yemek & Mutfak">🍳 Yemek & Mutfak</option>
                             <option value="🎸 Müzisyen / Sahne">🎸 Müzisyen / Sahne</option>
                             <option value="✂️ Terzi & El Emeği">✂️ Terzi & El Emeği</option>
                             <option value="🛵 Kurye / Yolda">🛵 Kurye / Yolda</option>
@@ -522,7 +575,7 @@
             </div>
         </section>
 
-        <!-- 6. SEKME: GARAJ (DETAYLI KİLİT AÇMA REHBERİ) -->
+        <!-- 6. SEKME: GARAJ -->
         <section id="view-garage" class="tab-view hidden space-y-5">
             <div class="bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -562,19 +615,63 @@
     </main>
 
     <script>
+        const STORAGE_KEY = 'adz_terra_mvp_state_v1';
         let points = 450, uploadedStreetDataUrl = null, threeScene, threeCamera, threeRenderer, streetGroup;
         const savedStreets = [
-            { name: 'Kurtuluş Sefa Meydanı Sokağı', density: 8, color: 0xf59e0b }
+            { name: 'Kurtuluş Sefa Meydanı Sokağı', density: 8, texture: null }
         ];
         const garageDone = { invite: false, share: false, like: false, street: false };
 
-        function addPoints(n) { points += n; document.getElementById('adz-points').textContent = points; }
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ points, garageDone }));
+            } catch (err) {
+                // Gizli sekme veya kota sınırında sessizce geç
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (typeof parsed.points === 'number') points = parsed.points;
+                if (parsed.garageDone && typeof parsed.garageDone === 'object') {
+                    Object.assign(garageDone, parsed.garageDone);
+                }
+            } catch (err) {
+                // Bozuk kayıt varsa varsayılanlarla devam et
+            }
+        }
+
+        function syncGarageUI() {
+            const doneCount = Object.values(garageDone).filter(Boolean).length;
+            const countEl = document.getElementById('garage-completed-count');
+            const barEl = document.getElementById('garage-progress-bar');
+            if (countEl) countEl.textContent = doneCount;
+            if (barEl) barEl.style.width = (doneCount * 25) + '%';
+            Object.keys(garageDone).forEach(key => {
+                const badge = document.getElementById('task-badge-' + key);
+                if (badge && garageDone[key]) badge.textContent = 'Tamamlandı ✓';
+            });
+            const ptsEl = document.getElementById('adz-points');
+            if (ptsEl) ptsEl.textContent = points;
+        }
+
+        function addPoints(n) {
+            points += n;
+            const el = document.getElementById('adz-points');
+            if (el) el.textContent = points;
+            saveState();
+        }
         function enterWorld(tab) { document.getElementById('landing-page').classList.add('hidden'); if (tab) switchTab(tab); }
         function showLandingPage() { document.getElementById('landing-page').classList.remove('hidden'); }
         function openUpdatesModal() { document.getElementById('updates-modal').classList.remove('hidden'); }
         function closeUpdatesModal() { document.getElementById('updates-modal').classList.add('hidden'); }
         function openHelpModal() { document.getElementById('help-modal').classList.remove('hidden'); }
         function closeHelpModal() { document.getElementById('help-modal').classList.add('hidden'); }
+        function openPitchModal() { document.getElementById('pitch-modal').classList.remove('hidden'); }
+        function closePitchModal() { document.getElementById('pitch-modal').classList.add('hidden'); }
 
         function showToast(msg, icon = '✅') {
             const box = document.getElementById('toast-box');
@@ -592,11 +689,29 @@
             if (a) { a.classList.add('tab-active'); a.classList.remove('bg-white/10', 'text-white'); }
         }
 
+        let dartScore = 0, dartTimeLeft = 30, dartInterval = null, dartActive = false;
         function toggleReflexArena() {
-            document.getElementById('reflex-panel').classList.toggle('hidden');
+            const panel = document.getElementById('reflex-panel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden') && !dartActive) startReflexRound();
         }
-        let dartScore = 0;
+        function startReflexRound() {
+            clearInterval(dartInterval);
+            dartScore = 0; dartTimeLeft = 30; dartActive = true;
+            document.getElementById('dart-score').textContent = '0';
+            document.getElementById('dart-timer').textContent = '30';
+            dartInterval = setInterval(() => {
+                dartTimeLeft -= 1;
+                document.getElementById('dart-timer').textContent = String(Math.max(0, dartTimeLeft));
+                if (dartTimeLeft <= 0) {
+                    clearInterval(dartInterval);
+                    dartActive = false;
+                    showToast(`Refleks turu bitti! Skorun: ${dartScore}`, '🎯');
+                }
+            }, 1000);
+        }
         function hitDartTarget() {
+            if (!dartActive) startReflexRound();
             dartScore += 10; addPoints(10); document.getElementById('dart-score').textContent = dartScore;
             const t = document.getElementById('dart-target');
             t.style.top = (10 + Math.random()*70)+'%';
@@ -670,7 +785,7 @@
         }
 
         function handleStreetPhotoUpload(e) {
-            const f = e.target.files[0]; if (!f) return;
+            const f = e.target.files?.[0]; if (!f) return;
             const r = new FileReader();
             r.onload = ev => {
                 uploadedStreetDataUrl = ev.target.result;
@@ -678,6 +793,7 @@
                 addPoints(50);
                 showToast('Fotoğraf yüklendi! Şimdi Sokağı İnşa Et butonuna bas. (+50 ADZ)', '📸');
             };
+            r.onerror = () => showToast('Fotoğraf okunamadı, farklı bir görsel dene.', '⚠️');
             r.readAsDataURL(f);
         }
 
@@ -715,9 +831,17 @@
 
         function renderSavedStreets() {
             const el = document.getElementById('saved-streets-list'); if (!el) return;
-            el.innerHTML = savedStreets.map(st =>
-                `<button onclick="buildStreetObjects(${st.density}, ${st.texture ? `'${st.texture.replace(/'/g, '')}'` : 'null'}); document.getElementById('street-label').textContent='${st.name.replace(/'/g, '')}';" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 border font-bold cursor-pointer">${st.name}</button>`
+            el.innerHTML = savedStreets.map((st, idx) =>
+                `<button onclick="selectSavedStreet(${idx})" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-amber-100 border font-bold cursor-pointer">${st.name}</button>`
             ).join('');
+        }
+
+        function selectSavedStreet(idx) {
+            const st = savedStreets[idx]; if (!st) return;
+            buildStreetObjects(st.density, st.texture);
+            document.getElementById('street-label').textContent = st.name;
+            document.getElementById('street-build-meta').textContent = st.density + ' Bina + Lambalar Aktif';
+            showToast(st.name + ' sahneye yüklendi.', '📍');
         }
 
         // Müzik Kutusu
@@ -744,10 +868,31 @@
         }
 
         function renderQueue() {
-            const el = document.getElementById('jukebox-queue'); if (!el) return;
-            el.innerHTML = jukeboxQueue.length
-                ? jukeboxQueue.map((q, i) => `<div class="flex items-center justify-between bg-white/5 px-2.5 py-1.5 rounded-lg"><span class="truncate">${i + 1}. ${q.title}</span><button onclick="playTrack(jukeboxQueue[${i}])" class="text-amber-300 font-black ml-2 cursor-pointer">▶</button></div>`).join('')
-                : '<div class="text-white/50">Sıra boş. Kartlardaki + Sıra ile parça ekle.</div>';
+            const el = document.getElementById('jukebox-queue');
+            if (!el) return;
+            if (!jukeboxQueue.length) {
+                el.innerHTML = '<div class="text-white/50 text-[11px]">Sıra boş. Parçalardan "+ Sıra" ile ekleyebilirsin.</div>';
+                return;
+            }
+            el.innerHTML = jukeboxQueue.map((track, i) => `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/10">
+                    <button onclick="playTrack(jukeboxQueue[${i}])" class="text-left truncate flex-1 hover:text-amber-300 cursor-pointer">
+                        ${i + 1}. ${track.title}
+                    </button>
+                    <button onclick="removeFromQueue(${i})" class="text-rose-300 hover:text-rose-200 font-black cursor-pointer">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function removeFromQueue(i) {
+            jukeboxQueue.splice(i, 1);
+            renderQueue();
+        }
+
+        function clearQueue() {
+            jukeboxQueue.length = 0;
+            renderQueue();
+            showToast('Çalma sırası temizlendi.', '🗑️');
         }
 
         function renderJukeboxLibrary() {
@@ -778,7 +923,11 @@
         ];
 
         function publishFeedPost() {
-            const text = document.getElementById('feed-post-text').value.trim(); if (!text) return;
+            const text = document.getElementById('feed-post-text').value.trim();
+            if (!text) {
+                showToast('Paylaşım için kısa bir metin yaz.', '⚠️');
+                return;
+            }
             socialFeedPosts.unshift({
                 author: 'Sen',
                 cat: document.getElementById('feed-category-select').value,
@@ -789,6 +938,7 @@
                 likes: 1
             });
             document.getElementById('feed-post-text').value = '';
+            document.getElementById('feed-media-url').value = '';
             addPoints(35);
             renderSocialFeed();
             showToast('Akışta yayınlandı! (+35 ADZ)', '🔥');
@@ -825,23 +975,32 @@
                 addPoints(reward);
                 showToast(`Görev tamamlandı! (+${reward} ADZ)`, '🔓');
             }
-            const doneCount = Object.values(garageDone).filter(Boolean).length;
-            document.getElementById('garage-completed-count').textContent = doneCount;
-            document.getElementById('garage-progress-bar').style.width = (doneCount * 25) + '%';
-            const badge = document.getElementById('task-badge-' + key);
-            if (badge) badge.textContent = 'Tamamlandı ✓';
+            syncGarageUI();
         }
 
         function submitLocalAd() {
             const name = document.getElementById('local-biz-name').value.trim();
             const city = document.getElementById('local-biz-city').value.trim();
-            showToast(name ? `${name} (${city || 'Yerel'}) vitrin kaydı alındı!` : 'Esnaf reklam talebiniz alındı!', '🏪');
+            if (!name) {
+                showToast('Lütfen önce işletme adını gir.', '⚠️');
+                return;
+            }
+            const preview = document.getElementById('local-ad-preview');
+            preview.textContent = `✅ Aktif Taslak Vitrin: ${name} • ${city || 'Yerel Mahalle'} (3D meydan panosu kuyruğunda)`;
+            preview.classList.remove('hidden');
+            showToast(`${name} (${city || 'Yerel'}) vitrin kaydı alındı!`, '🏪');
         }
 
-        function copyInviteLink() { navigator.clipboard?.writeText(window.location.href); showToast('Davet linki kopyalandı!', '📢'); }
-        function shareWhatsAppStory() { window.open('https://wa.me/?text=' + encodeURIComponent('ADZ: TERRA 3D Dünyasına katıl! ' + window.location.href), '_blank'); }
+        function copyInviteLink() {
+            const url = window.location.href;
+            if (navigator.clipboard?.writeText) {
+                navigator.clipboard.writeText(url).catch(() => {});
+            }
+            showToast('Davet linki kopyalandı!', '📢');
+        }
+        function shareWhatsAppStory() { window.open('https://wa.me/?text=' + encodeURIComponent('ADZ: TERRA 3D Dünyasına katıl! ' + window.location.href), '_blank', 'noopener'); }
 
-        window.addEventListener('load', () => { initThreeScene(); renderJukeboxLibrary(); renderSocialFeed(); });
+        window.addEventListener('load', () => { loadState(); syncGarageUI(); initThreeScene(); renderJukeboxLibrary(); renderSocialFeed(); });
     </script>
 </body>
 </html>
