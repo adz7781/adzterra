@@ -51,6 +51,35 @@
     <!-- ANA İÇERİK -->
     <main class="max-w-7xl mx-auto w-full px-4 py-5 flex-1 space-y-6">
 
+        <!-- GİRİŞ & KARŞILAMA SAYFASI (HERO BANNER) -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1C1917] via-[#0F172A] to-[#1E1B4B] text-white p-6 sm:p-8 border border-amber-400/30 shadow-2xl">
+            <div class="relative z-10 max-w-2xl space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] font-black">
+                    🐾 ADZ: TERRA • 3D Dünya &amp; Yerel Esnaf Platformu
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                    Kendi 3D Sokağını Kur, Oyna ve <span class="text-amber-300">Mahalleni Yaşat!</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+                    Aysun Tırnakcı ve sokak dostlarımızla birlikte; esnaf vitrinleri, canlı oyun salonu, tarz/dil filtreli müzik kutusu ve <strong>%10 Pati Fonu</strong> tek çatı altında.
+                </p>
+                <div class="flex flex-wrap gap-2.5 pt-2">
+                    <button onclick="switchTab('street')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-[#E05A36] text-[#1C1917] text-xs font-black shadow-lg cursor-pointer hover:opacity-90 transition">
+                        🏗️ 3D Sokağını İnşa Et
+                    </button>
+                    <button onclick="switchTab('games')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-black cursor-pointer transition">
+                        🎮 Oyun Salonuna Gir
+                    </button>
+                    <button onclick="switchTab('ads')" class="px-5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-black cursor-pointer transition">
+                        📺 Reklam &amp; Ekonomi
+                    </button>
+                </div>
+            </div>
+            <div class="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 w-44 h-44 rounded-3xl bg-white/5 border border-white/10 items-center justify-center text-6xl shadow-inner">
+                🏙️
+            </div>
+        </section>
+
         <!-- 1. SEKME: AI 3D SOKAK İNŞA ET -->
         <section id="view-street" class="tab-view space-y-4">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -159,25 +188,27 @@
         <!-- 3. SEKME: GERÇEK PROFESYONEL HTML5 OYUNLAR (IFRAME) -->
         <section id="view-games" class="tab-view hidden space-y-4">
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="selectGame('billiards')" id="btn-game-billiards" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">🎱 Gerçek 8-Top Bilardo</button>
-                <button onclick="selectGame('chess')" id="btn-game-chess" class="px-4 py-2 rounded-xl bg-white border text-[#1C1917] text-xs font-black cursor-pointer">♟️ Gerçek Satranç (AI)</button>
+                <button onclick="selectGame('billiards')" id="btn-game-billiards" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">🎱 Gerçek 8-Top Bilardo (Yerel)</button>
+                <button onclick="selectGame('chess')" id="btn-game-chess" class="px-4 py-2 rounded-xl bg-white border text-[#1C1917] text-xs font-black cursor-pointer">🎯 Hedef Vurma / Refleks</button>
             </div>
             <div id="game-panel-billiards" class="bg-[#0B1120] text-white rounded-3xl p-4 border border-emerald-400/40 shadow-xl space-y-3">
                 <div class="flex flex-wrap justify-between items-center gap-2">
-                    <span class="text-xs font-black text-emerald-400">🎱 GERÇEK 8-TOP BİLARDO (Profesyonel Fizik Motoru)</span>
-                    <a href="https://playpager.com/embed/billiards/index.html" target="_blank" class="px-3 py-1 rounded-xl bg-emerald-500 text-[#1C1917] text-xs font-black">↗ Tam Ekran Aç</a>
+                    <span class="text-xs font-black text-emerald-400">🎱 8-TOP BİLARDO — Bağlantı Hatası Yok (%100 Tarayıcı İçi Fizik Motoru)</span>
+                    <button onclick="resetBilliards()" class="px-3 py-1 rounded-xl bg-emerald-500 text-[#1C1917] text-xs font-black cursor-pointer">🔄 Yeni Oyun</button>
                 </div>
-                <div class="h-[460px] rounded-2xl overflow-hidden border-2 border-emerald-400/50 bg-black">
-                    <iframe src="https://playpager.com/embed/billiards/index.html" class="w-full h-full border-0" allowfullscreen></iframe>
+                <p class="text-[11px] text-white/70">Beyaz topa fareyle tıkla ve geriye doğru çekip bırakarak vuruş yap! Skor: <strong id="billiard-score" class="text-amber-300">0</strong></p>
+                <div class="flex justify-center bg-[#064e3b] rounded-2xl overflow-hidden border-4 border-amber-800 p-2">
+                    <canvas id="billiard-canvas" width="760" height="380" class="w-full max-w-[760px] h-auto rounded-xl cursor-crosshair bg-[#047857]"></canvas>
                 </div>
             </div>
             <div id="game-panel-chess" class="hidden bg-[#1C1917] text-white rounded-3xl p-4 border border-amber-400/40 shadow-xl space-y-3">
                 <div class="flex flex-wrap justify-between items-center gap-2">
-                    <span class="text-xs font-black text-amber-400">♟️ GERÇEK SATRANÇ (Profesyonel Yapay Zeka Rakip)</span>
-                    <a href="https://playpager.com/embed/chess/index.html" target="_blank" class="px-3 py-1 rounded-xl bg-amber-500 text-[#1C1917] text-xs font-black">↗ Tam Ekran Aç</a>
+                    <span class="text-xs font-black text-amber-400">🎯 OKÇULUK &amp; REFLEKS ARENASI</span>
+                    <span class="px-3 py-1 rounded-xl bg-amber-500 text-[#1C1917] text-xs font-black">Skor: <span id="dart-score">0</span></span>
                 </div>
-                <div class="h-[460px] rounded-2xl overflow-hidden border-2 border-amber-500/50 bg-black">
-                    <iframe src="https://playpager.com/embed/chess/index.html" class="w-full h-full border-0" allowfullscreen></iframe>
+                <p class="text-[11px] text-white/70">Hareket eden hedefi vurarak ADZ puanı kazan!</p>
+                <div class="relative h-[320px] rounded-2xl overflow-hidden border-2 border-amber-500/50 bg-[#0F172A]" id="dart-arena">
+                    <button id="dart-target" onclick="hitDartTarget()" class="absolute text-4xl cursor-pointer transition-all duration-300 select-none" style="top: 40%; left: 45%;">🎯</button>
                 </div>
             </div>
         </section>
@@ -336,6 +367,155 @@
             document.getElementById('btn-game-chess').className = game === 'chess'
                 ? 'px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-black cursor-pointer'
                 : 'px-4 py-2 rounded-xl bg-white border text-[#1C1917] text-xs font-black cursor-pointer';
+        }
+
+        // Yerel HTML5 Fizik Motorlu Bilardo Oyunu
+        let bBalls = [], bScore = 0, bDragging = false, bStartX = 0, bStartY = 0, bCurX = 0, bCurY = 0;
+        function resetBilliards() {
+            bScore = 0;
+            const scoreEl = document.getElementById('billiard-score');
+            if (scoreEl) scoreEl.textContent = bScore;
+            bBalls = [
+                { x: 180, y: 190, vx: 0, vy: 0, r: 11, color: '#ffffff', active: true, isCue: true },
+                { x: 520, y: 190, vx: 0, vy: 0, r: 11, color: '#f59e0b', active: true },
+                { x: 545, y: 175, vx: 0, vy: 0, r: 11, color: '#ef4444', active: true },
+                { x: 545, y: 205, vx: 0, vy: 0, r: 11, color: '#3b82f6', active: true },
+                { x: 570, y: 160, vx: 0, vy: 0, r: 11, color: '#a855f7', active: true },
+                { x: 570, y: 190, vx: 0, vy: 0, r: 11, color: '#111827', active: true },
+                { x: 570, y: 220, vx: 0, vy: 0, r: 11, color: '#ec4899', active: true }
+            ];
+        }
+
+        function initBilliards() {
+            const canvas = document.getElementById('billiard-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const pockets = [
+                { x: 0, y: 0 }, { x: 380, y: 0 }, { x: 760, y: 0 },
+                { x: 0, y: 380 }, { x: 380, y: 380 }, { x: 760, y: 380 }
+            ];
+            resetBilliards();
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+            }
+
+            canvas.addEventListener('mousedown', e => {
+                const p = getPos(e);
+                const cue = bBalls[0];
+                if (cue && Math.hypot(p.x - cue.x, p.y - cue.y) < 35) {
+                    bDragging = true; bStartX = cue.x; bStartY = cue.y; bCurX = p.x; bCurY = p.y;
+                }
+            });
+            canvas.addEventListener('mousemove', e => {
+                if (!bDragging) return;
+                const p = getPos(e);
+                bCurX = p.x; bCurY = p.y;
+            });
+            window.addEventListener('mouseup', () => {
+                if (!bDragging) return;
+                bDragging = false;
+                const cue = bBalls[0];
+                if (cue) {
+                    cue.vx = (bStartX - bCurX) * 0.16;
+                    cue.vy = (bStartY - bCurY) * 0.16;
+                }
+            });
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                // Delikler
+                pockets.forEach(pk => {
+                    ctx.beginPath(); ctx.arc(pk.x, pk.y, 20, 0, Math.PI * 2);
+                    ctx.fillStyle = '#022c22'; ctx.fill();
+                });
+
+                // Fizik güncelleme
+                for (let i = 0; i < bBalls.length; i++) {
+                    const b = bBalls[i];
+                    if (!b.active) continue;
+                    b.x += b.vx; b.y += b.vy;
+                    b.vx *= 0.985; b.vy *= 0.985;
+                    if (Math.hypot(b.vx, b.vy) < 0.05) { b.vx = 0; b.vy = 0; }
+
+                    if (b.x - b.r < 0) { b.x = b.r; b.vx *= -0.85; }
+                    if (b.x + b.r > canvas.width) { b.x = canvas.width - b.r; b.vx *= -0.85; }
+                    if (b.y - b.r < 0) { b.y = b.r; b.vy *= -0.85; }
+                    if (b.y + b.r > canvas.height) { b.y = canvas.height - b.r; b.vy *= -0.85; }
+
+                    // Deliğe girme kontrolü
+                    for (const pk of pockets) {
+                        if (Math.hypot(b.x - pk.x, b.y - pk.y) < 22) {
+                            if (b.isCue) {
+                                b.x = 180; b.y = 190; b.vx = 0; b.vy = 0;
+                            } else {
+                                b.active = false;
+                                bScore += 100;
+                                addPoints(25);
+                                document.getElementById('billiard-score').textContent = bScore;
+                                showToast('Harika atış! +25 ADZ', '🎱');
+                            }
+                        }
+                    }
+
+                    // Çarpışma
+                    for (let j = i + 1; j < bBalls.length; j++) {
+                        const b2 = bBalls[j];
+                        if (!b2.active) continue;
+                        const dx = b2.x - b.x, dy = b2.y - b.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist > 0 && dist < b.r + b2.r) {
+                            const nx = dx / dist, ny = dy / dist;
+                            const overlap = (b.r + b2.r - dist) / 2;
+                            b.x -= nx * overlap; b.y -= ny * overlap;
+                            b2.x += nx * overlap; b2.y += ny * overlap;
+                            const tx = -ny, ty = nx;
+                            const dpTan1 = b.vx * tx + b.vy * ty;
+                            const dpTan2 = b2.vx * tx + b2.vy * ty;
+                            const dpNorm1 = b.vx * nx + b.vy * ny;
+                            const dpNorm2 = b2.vx * nx + b2.vy * ny;
+                            b.vx = tx * dpTan1 + nx * dpNorm2;
+                            b.vy = ty * dpTan1 + ny * dpNorm2;
+                            b2.vx = tx * dpTan2 + nx * dpNorm1;
+                            b2.vy = ty * dpTan2 + ny * dpNorm1;
+                        }
+                    }
+                }
+
+                // Çizim
+                bBalls.forEach(b => {
+                    if (!b.active) return;
+                    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fillStyle = b.color; ctx.fill();
+                    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.stroke();
+                });
+
+                if (bDragging && bBalls[0]) {
+                    ctx.beginPath();
+                    ctx.moveTo(bBalls[0].x, bBalls[0].y);
+                    ctx.lineTo(bBalls[0].x + (bStartX - bCurX) * 0.6, bBalls[0].y + (bStartY - bCurY) * 0.6);
+                    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.setLineDash([6, 6]); ctx.stroke(); ctx.setLineDash([]);
+                }
+
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // Hedef Vurma Oyunu
+        let dartScore = 0;
+        function hitDartTarget() {
+            dartScore += 10;
+            addPoints(10);
+            document.getElementById('dart-score').textContent = dartScore;
+            const target = document.getElementById('dart-target');
+            target.style.top = (10 + Math.random() * 70) + '%';
+            target.style.left = (10 + Math.random() * 75) + '%';
         }
 
         // Three.js 3D Sokak Sahnesi
@@ -504,6 +684,7 @@
 
         window.onload = () => {
             initThreeScene();
+            initBilliards();
             renderJukeboxLibrary();
             renderSocialFeed();
         };
