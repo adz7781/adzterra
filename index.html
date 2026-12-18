@@ -789,61 +789,58 @@
             if (!text) return;
             socialFeedPosts.unshift({
                 id: 'p_' + Date.now(),
-                author: 'Sen',
+                author: 'Sen (Kurucu Üye)',
                 cat: document.getElementById('feed-category-select').value,
                 isLive: document.getElementById('feed-live-checkbox').checked,
-                time: 'Az önce',
-                img: document.getElementById('feed-media-url').value.trim(),
-                text,
-                likes: 1
+                time: 'Şimdi',
+                img: document.getElementById('feed-media-url').value.trim() || null,
+                text, likes: 1
             });
             document.getElementById('feed-post-text').value = '';
             document.getElementById('feed-media-url').value = '';
             addPoints(35);
             renderSocialFeed();
-            showToast('Paylaşımın yayında! (+35 ADZ)', '🔥');
+            showToast('Paylaşımın akışta yayında! (+35 ADZ)', '🔥');
         }
 
         function renderSocialFeed() {
             document.getElementById('social-feed-container').innerHTML = socialFeedPosts.map(p => `
-                <div class="bg-white rounded-3xl p-4 border border-[#1C1917]/10 shadow-sm space-y-2">
-                    <div class="flex flex-wrap justify-between items-center gap-1">
-                        <span class="text-xs font-black">${p.author} <span class="text-[10px] text-black/40">• ${p.time}</span></span>
-                        <div class="flex items-center gap-1">
+                <article class="bg-white rounded-3xl p-4 border border-[#1C1917]/10 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-black">${p.author}</span>
                             ${p.isLive ? '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-black animate-pulse">🔴 CANLI</span>' : ''}
-                            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black">${p.cat}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">${p.cat}</span>
                         </div>
+                        <span class="text-[10px] text-[#1C1917]/50 font-bold">${p.time}</span>
                     </div>
-                    ${p.img ? `<img src="${p.img}" onerror="this.style.display='none'" class="w-full h-40 object-cover rounded-2xl border" />` : ''}
-                    <p class="text-xs text-[#1C1917]/85">${p.text}</p>
-                    <button onclick="const x=socialFeedPosts.find(i=>i.id==='${p.id}'); if(x){x.likes++; addPoints(5); renderSocialFeed();}" class="px-3 py-1 rounded-xl bg-rose-50 text-rose-700 text-[11px] font-black cursor-pointer">👏 Destekle (${p.likes})</button>
-                </div>`).join('');
+                    <p class="text-xs leading-relaxed">${p.text}</p>
+                    ${p.img ? `<img src="${p.img}" class="w-full h-44 object-cover rounded-2xl border" />` : ''}
+                    <div class="flex items-center gap-2 pt-1">
+                        <button onclick="addPoints(5); showToast('Komşuna destek verdin! (+5 ADZ)', '❤️')" class="px-3 py-1 rounded-xl bg-rose-50 text-rose-700 text-[11px] font-black cursor-pointer">❤️ Destekle (${p.likes})</button>
+                    </div>
+                </article>
+            `).join('');
         }
 
-        // Garaj Viral Görevler
         function copyInviteLink() {
-            const ta = document.createElement('textarea');
-            ta.value = 'ADZ: TERRA 3D Dünyasına katıl! https://adzterra.com';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); } catch (e) {}
-            document.body.removeChild(ta);
+            navigator.clipboard?.writeText(window.location.href);
             addPoints(150);
             showToast('Davet linki kopyalandı! (+150 ADZ)', '📢');
         }
 
         function shareWhatsAppStory() {
-            window.open('https://wa.me/?text=' + encodeURIComponent('ADZ: TERRA 3D dünyasında kendi sokağımı kurdum! Sen de katıl 🐾'), '_blank');
+            window.open('https://wa.me/?text=' + encodeURIComponent('ADZ: TERRA 3D Dünyasına katıl, kendi sokağını inşa et! ' + window.location.href), '_blank');
             addPoints(75);
-            showToast('Paylaşım ödülü eklendi! (+75 ADZ)', '📱');
+            showToast('WhatsApp paylaşım ödülü eklendi! (+75 ADZ)', '📱');
         }
 
-        window.onload = () => {
+        window.addEventListener('load', () => {
             initThreeScene();
             initBilliards();
             renderJukeboxLibrary();
             renderSocialFeed();
-        };
+        });
     </script>
 </body>
 </html>
