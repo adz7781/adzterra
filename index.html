@@ -39,15 +39,15 @@
         <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center p-4 sm:p-8 my-auto">
             <div class="lg:col-span-7 space-y-4">
                 <!-- ÖZEL GEOMETRİK TİPOGRAFİLİ ADZ: TERRA LOGOSU + SAĞDA GÜNÜN KAHRAMANI (2 SÜTUN) -->
-                <div class="p-4 sm:p-5 rounded-3xl bg-[#080F1E] border border-cyan-400/35 shadow-[0_18px_45px_rgba(8,15,30,0.45)] relative overflow-hidden">
+                <div class="p-4 sm:p-5 rounded-3xl bg-[#050914] border border-cyan-400/45 shadow-[0_18px_45px_rgba(8,15,30,0.55)] relative overflow-hidden">
                     <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px); background-size: 28px 28px;"></div>
                     <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-orange-500/20 blur-2xl pointer-events-none"></div>
-                    <div class="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-cyan-500/20 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-cyan-500/25 blur-2xl pointer-events-none"></div>
 
                     <div class="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                         <!-- SOL YARI: ADZ: TERRA NEON SVG LOGOSU -->
-                        <div class="sm:col-span-5 flex items-center justify-center sm:border-r sm:border-white/10 sm:pr-3">
-                            <svg class="w-full max-w-[215px] mx-auto block" viewBox="0 0 420 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <div class="sm:col-span-5 flex items-center justify-center sm:border-r sm:border-white/15 sm:pr-3 bg-[#02050C]/90 rounded-2xl py-2">
+                            <svg class="w-full max-w-[225px] mx-auto block" viewBox="0 0 420 225" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <linearGradient id="logoBlueGrad" x1="125" y1="10" x2="215" y2="115" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#A5F3FC"/>
@@ -59,15 +59,14 @@
                                         <stop offset="45%" stop-color="#FB923C"/>
                                         <stop offset="100%" stop-color="#EA580C"/>
                                     </linearGradient>
-                                    <linearGradient id="adzWordGrad" x1="210" y1="122" x2="210" y2="174" gradientUnits="userSpaceOnUse">
+                                    <linearGradient id="adzWordGrad" x1="98" y1="128" x2="287" y2="170" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#FFFFFF"/>
-                                        <stop offset="68%" stop-color="#F1F5F9"/>
-                                        <stop offset="100%" stop-color="#BAE6FD"/>
+                                        <stop offset="52%" stop-color="#FDE68A"/>
+                                        <stop offset="100%" stop-color="#67E8F9"/>
                                     </linearGradient>
-                                    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
-                                        <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                                    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+                                        <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#38BDF8" flood-opacity="0.85"/>
                                         <feMerge>
-                                            <feMergeNode in="blur"/>
                                             <feMergeNode in="SourceGraphic"/>
                                         </feMerge>
                                     </filter>
@@ -80,12 +79,12 @@
                                     <path d="M188 78 L210 106 L232 78" stroke="url(#logoBlueGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </g>
                                 <g filter="url(#neonGlow)">
-                                    <path d="M118 128 H135 L155 170 H141 L137 161 H116 L112 170 H98 L118 128 Z M120.5 151 H132.5 L126.5 138 L120.5 151 Z" fill="url(#adzWordGrad)"/>
-                                    <path d="M166 128 H200 C213 128 221 136 221 149 C221 162 213 170 200 170 H166 V128 Z M180 139 V159 H198 C204 159 207 155 207 149 C207 143 204 139 198 139 H180 Z" fill="url(#adzWordGrad)"/>
-                                    <path d="M233 128 H286 V138 L252 159 H287 V170 H232 V160 L266 139 H233 V128 Z" fill="url(#adzWordGrad)"/>
+                                    <path d="M118 128 H135 L155 170 H141 L137 161 H116 L112 170 H98 L118 128 Z M120.5 151 H132.5 L126.5 138 L120.5 151 Z" fill="url(#adzWordGrad)" stroke="#020617" stroke-width="3.2" stroke-linejoin="round"/>
+                                    <path d="M166 128 H200 C213 128 221 136 221 149 C221 162 213 170 200 170 H166 V128 Z M180 139 V159 H198 C204 159 207 155 207 149 C207 143 204 139 198 139 H180 Z" fill="url(#adzWordGrad)" stroke="#020617" stroke-width="3.2" stroke-linejoin="round"/>
+                                    <path d="M233 128 H286 V138 L252 159 H287 V170 H232 V160 L266 139 H233 V128 Z" fill="url(#adzWordGrad)" stroke="#020617" stroke-width="3.2" stroke-linejoin="round"/>
                                 </g>
-                                <text x="210" y="196" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="21" letter-spacing="13">TERRA</text>
-                                <text x="210" y="216" text-anchor="middle" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.4">3D WORLD &amp; LOCAL COMMUNITY</text>
+                                <text x="210" y="196" text-anchor="middle" fill="#FFFFFF" stroke="#020617" stroke-width="1.2" paint-order="stroke" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="21" letter-spacing="13">TERRA</text>
+                                <text x="210" y="216" text-anchor="middle" fill="#CBD5E1" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.4">3D WORLD &amp; LOCAL COMMUNITY</text>
                             </svg>
                         </div>
 
@@ -115,8 +114,9 @@
                         <span class="font-black text-[#1C1917]">🌐 SOSYAL HESAPLAR &amp; TOPLULUK</span>
                         <span class="text-emerald-700 font-bold">Paylaş &amp; +75 ADZ Kazan</span>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-extrabold">
+                    <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs font-extrabold">
                         <button onclick="shareWhatsAppStory()" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">💬 WhatsApp</button>
+                        <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-center">💼 LinkedIn</a>
                         <a href="https://t.me/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-center">✈️ Telegram</a>
                         <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-white text-center">🎵 TikTok</a>
                         <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white text-center">📸 Instagram</a>
@@ -182,7 +182,8 @@
                 <div class="space-y-1.5">
                     <div class="font-black text-cyan-300 uppercase text-[11px]">Yardım, Destek &amp; İletişim</div>
                     <div class="flex flex-col gap-1 text-white/80">
-                        <a href="mailto:adzemr7@gmail.com" class="hover:text-amber-300 font-bold">📩 İletişim: adzemr7@gmail.com</a>
+                        <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="hover:text-sky-300 font-bold">💼 LinkedIn: Emrah Aydeniz</a>
+                        <a href="mailto:adzemr7@gmail.com" class="hover:text-amber-300 font-bold">📩 E-posta: adzemr7@gmail.com</a>
                         <button onclick="openHelpModal()" class="text-left hover:text-amber-300 cursor-pointer">🛟 Yardım &amp; Sık Sorulanlar</button>
                         <button onclick="openHelpModal()" class="text-left hover:text-emerald-300 cursor-pointer">🛡️ Güvenlik, Gizlilik &amp; Topluluk Kuralları</button>
                     </div>
@@ -190,6 +191,7 @@
                 <div class="space-y-1.5">
                     <div class="font-black text-emerald-300 uppercase text-[11px]">Sosyal Kanallar</div>
                     <div class="flex flex-wrap gap-2">
+                        <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-[#0A66C2]/40 hover:bg-[#0A66C2]/70">LinkedIn</a>
                         <button onclick="shareWhatsAppStory()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer">WhatsApp</button>
                         <a href="https://t.me/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20">Telegram</a>
                         <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20">TikTok</a>
@@ -210,7 +212,7 @@
             <div class="space-y-2.5 text-xs text-white/85 leading-relaxed">
                 <p><b>3D Sokak İnşa:</b> Fotoğraf yükledikten sonra 3D sahneye giydirme işlemi tarayıcı içinde çalışır.</p>
                 <p><b>Oyunlar &amp; Müzik:</b> Bilardo ve Refleks oyunları bağlantısız çalışır; Müzik Kutusu tarz ve dile göre filtrelenir.</p>
-                <p><b>İletişim &amp; Destek:</b> Öneri, esnaf başvurusu veya destek için <a href="mailto:adzemr7@gmail.com" class="text-amber-300 underline">adzemr7@gmail.com</a> adresine yazabilirsin.</p>
+                <p><b>İletişim &amp; Destek:</b> <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="text-sky-300 underline">LinkedIn profili</a> veya <a href="mailto:adzemr7@gmail.com" class="text-amber-300 underline">adzemr7@gmail.com</a> üzerinden ulaşabilirsin.</p>
             </div>
             <div class="flex justify-end">
                 <button onclick="closeHelpModal()" class="px-5 py-2 rounded-xl bg-cyan-400 text-[#0B1120] text-xs font-black cursor-pointer">Kapat</button>
