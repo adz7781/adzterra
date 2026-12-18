@@ -7,39 +7,25 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
         .tab-active { background: #1C1917; color: #FDE047; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 24s linear infinite;
-        }
     </style>
 </head>
-<body class="bg-[#FBF7F4] text-[#1C1917] min-h-screen flex flex-col">
+<body class="bg-[#F5EFEA] text-[#1C1917] min-h-screen flex flex-col">
 
-    <!-- ==================== 1. TAM EKRAN GİRİŞ / VİTRİN SAYFASI ==================== -->
-    <div id="landing-page" class="fixed inset-0 z-[100] bg-[#FBF7F4] overflow-y-auto flex flex-col justify-between">
-        
+    <!-- ==================== 1. ORİJİNAL TAM EKRAN GİRİŞ / VİTRİN SAYFASI (1_2.JPG) ==================== -->
+    <div id="landing-page" class="fixed inset-0 z-[100] bg-[#1C1917] text-white overflow-y-auto flex flex-col justify-between">
         <!-- Üst Güvenlik & Yenilikler Şeridi -->
-        <div class="bg-[#1C1917] text-white/85 text-[11px] px-4 py-2 border-b border-white/10">
+        <div class="bg-[#0B1120] text-white/85 text-[11px] px-4 py-2 border-b border-white/10">
             <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
                     <span class="text-emerald-400 font-extrabold">🔒 SSL Güvenli Bağlantı • 3D WebGL Motoru Aktif</span>
                     <span class="text-amber-300 font-bold hidden sm:inline">🐾 Gelirin %10'u Sokak Dostlarına (Pati Fonu)</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="openUpdatesModal()" class="px-3 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-200 font-black cursor-pointer transition">
-                        ✨ Yeni Güncellemeler
-                    </button>
-                    <button onclick="openPitchModal()" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-extrabold cursor-pointer">
-                        💼 Yatırımcı Sunumu
-                    </button>
+                    <button onclick="openUpdatesModal()" class="px-3 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-200 font-black cursor-pointer transition">✨ Yeni Güncellemeler</button>
+                    <button onclick="openPitchModal()" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-extrabold cursor-pointer">💼 Yatırımcı Sunumu</button>
                 </div>
             </div>
         </div>
@@ -47,142 +33,98 @@
         <!-- Orta Ana Vitrin -->
         <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center p-4 sm:p-8 my-auto">
             <div class="lg:col-span-7 space-y-4">
-                <!-- ÖZEL GEOMETRİK TİPOGRAFİLİ ADZ: TERRA LOGOSU + SAĞDA GÜNÜN KAHRAMANI (2 SÜTUN) -->
+                <!-- 2 Sütunlu Neon ADZ: TERRA Logo + Aysun Tırnakcı -->
                 <div class="p-4 sm:p-5 rounded-3xl bg-[#050914] border border-cyan-400/45 shadow-[0_18px_45px_rgba(8,15,30,0.55)] relative overflow-hidden">
-                    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px); background-size: 28px 28px;"></div>
-                    <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-orange-500/20 blur-2xl pointer-events-none"></div>
-                    <div class="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-cyan-500/25 blur-2xl pointer-events-none"></div>
-
                     <div class="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                        <!-- SOL YARI: ADZ: TERRA NEON SVG LOGOSU -->
                         <div class="sm:col-span-5 flex items-center justify-center sm:border-r sm:border-white/15 sm:pr-3 bg-[#02050C]/90 rounded-2xl py-2">
                             <svg class="w-full max-w-[225px] mx-auto block" viewBox="0 0 420 225" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <linearGradient id="logoBlueGrad" x1="125" y1="10" x2="215" y2="115" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#A5F3FC"/>
-                                        <stop offset="45%" stop-color="#38BDF8"/>
-                                        <stop offset="100%" stop-color="#2563EB"/>
+                                        <stop offset="0%" stop-color="#A5F3FC"/><stop offset="45%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/>
                                     </linearGradient>
                                     <linearGradient id="logoOrangeGrad" x1="205" y1="15" x2="295" y2="115" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FDE047"/>
-                                        <stop offset="45%" stop-color="#FB923C"/>
-                                        <stop offset="100%" stop-color="#EA580C"/>
+                                        <stop offset="0%" stop-color="#FDE047"/><stop offset="45%" stop-color="#FB923C"/><stop offset="100%" stop-color="#EA580C"/>
                                     </linearGradient>
                                     <linearGradient id="adzWordGrad" x1="98" y1="128" x2="287" y2="170" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FFFFFF"/>
-                                        <stop offset="52%" stop-color="#FDE68A"/>
-                                        <stop offset="100%" stop-color="#67E8F9"/>
+                                        <stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#67E8F9"/>
                                     </linearGradient>
-                                    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
-                                        <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#38BDF8" flood-opacity="0.85"/>
-                                        <feMerge>
-                                            <feMergeNode in="SourceGraphic"/>
-                                        </feMerge>
-                                    </filter>
                                 </defs>
-                                <g filter="url(#neonGlow)">
-                                    <path d="M210 10 L162 38 V92 L210 118" stroke="url(#logoBlueGrad)" stroke-width="6.5" stroke-linejoin="round"/>
-                                    <path d="M210 10 L258 38 V92 L210 118" stroke="url(#logoOrangeGrad)" stroke-width="6.5" stroke-linejoin="round"/>
-                                    <path d="M210 20 L177 82 H214 M186 64 H212" stroke="url(#logoBlueGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M204 42 H243 L204 94 H244" stroke="url(#logoOrangeGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M188 78 L210 106 L232 78" stroke="url(#logoBlueGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                </g>
-                                <g filter="url(#neonGlow)">
-                                    <path d="M118 128 H135 L155 170 H141 L137 161 H116 L112 170 H98 L118 128 Z M120.5 151 H132.5 L126.5 138 L120.5 151 Z" fill="url(#adzWordGrad)" stroke="#020617" stroke-width="3.2" stroke-linejoin="round"/>
-                                    <path d="M166 128 H200 C213 128 221 136 221 149 C221 162 213 170 200 170 H166 V128 Z M180 139 V159 H198 C204 159 207 155 207 149 C207 143 204 139 198 139 H180 Z" fill="url(#adzWordGrad)" stroke="#020617" stroke-width="3.2" stroke-linejoin="round"/>
-                                    <path d="M233 128 H286 V138 L252 159 H287 V170 H232 V160 L266 139 H233 V128 Z" fill="url(#adzWordGrad)" stroke="#020617" stroke-width="3.2" stroke-linejoin="round"/>
-                                </g>
-                                <text x="210" y="196" text-anchor="middle" fill="#FFFFFF" stroke="#020617" stroke-width="1.2" paint-order="stroke" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="21" letter-spacing="13">TERRA</text>
-                                <text x="210" y="216" text-anchor="middle" fill="#CBD5E1" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.4">3D WORLD &amp; LOCAL COMMUNITY</text>
+                                <path d="M210 10 L162 38 V92 L210 118" stroke="url(#logoBlueGrad)" stroke-width="6.5" stroke-linejoin="round"/>
+                                <path d="M210 10 L258 38 V92 L210 118" stroke="url(#logoOrangeGrad)" stroke-width="6.5" stroke-linejoin="round"/>
+                                <path d="M210 20 L177 82 H214 M186 64 H212" stroke="url(#logoBlueGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M204 42 H243 L204 94 H244" stroke="url(#logoOrangeGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M188 78 L210 106 L232 78" stroke="url(#logoBlueGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="210" y="168" text-anchor="middle" fill="url(#adzWordGrad)" font-weight="900" font-size="44" letter-spacing="10">ADZ</text>
+                                <text x="210" y="196" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="21" letter-spacing="13">TERRA</text>
+                                <text x="210" y="216" text-anchor="middle" fill="#CBD5E1" font-weight="700" font-size="9.5" letter-spacing="2.4">3D WORLD &amp; LOCAL COMMUNITY</text>
                             </svg>
                         </div>
-
-                        <!-- SAĞ YARI: GÜNÜN KAHRAMANI (AYSUN TIRNAKCI) -->
-                        <div onclick="enterWorld('feed')" class="sm:col-span-7 flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/15 to-emerald-500/15 border border-amber-400/40 cursor-pointer hover:border-amber-300 transition group">
-                            <img src="watermarked_img_10327617768728277019.webp" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Aysun Tırnakcı - Günün Kahramanı" class="w-20 h-24 rounded-xl object-cover border border-amber-300/70 shrink-0 shadow-md group-hover:scale-[1.03] transition" />
+                        <div onclick="enterWorld('feed')" class="sm:col-span-7 flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/15 to-emerald-500/15 border border-amber-400/40 cursor-pointer hover:border-amber-300 transition">
+                            <img src="watermarked_img_10327617768728277019.webp" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Aysun Tırnakcı" class="w-20 h-24 rounded-xl object-cover border border-amber-300/70 shrink-0 shadow-md" />
                             <div class="hidden w-20 h-24 rounded-xl bg-amber-500/20 border border-amber-300/70 shrink-0 flex items-center justify-center text-3xl">💇‍♀️🐾</div>
                             <div class="min-w-0 space-y-1">
-                                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400 text-[#1C1917] text-[9px] font-black uppercase tracking-wider">
-                                    <span>🏆</span><span>Günün Kahramanı • Etkinlik</span>
-                                </div>
+                                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400 text-[#1C1917] text-[9px] font-black uppercase">🏆 Günün Kahramanı • Etkinlik</div>
                                 <div class="text-xs sm:text-sm font-black text-white leading-tight">Aysun Tırnakcı</div>
                                 <div class="text-[10px] text-amber-100/90 leading-snug">Sokak Dostları Yürüyüşü • Gelirlerin %10'u can dostlarımıza!</div>
-                                <div class="text-[10px] font-black text-cyan-300 pt-0.5">Akışta Gör →</div>
+                                <div class="text-[10px] font-black text-cyan-300">Akışta Gör →</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <p class="text-xs sm:text-sm text-[#1C1917]/85 font-semibold leading-relaxed bg-white p-4 rounded-2xl border border-[#1C1917]/10 shadow-sm">
+                <p class="text-xs sm:text-sm text-white/90 font-semibold leading-relaxed bg-[#0B1120] p-4 rounded-2xl border border-white/10 shadow-sm">
                     <b>İstediğin ülkede, istediğin şehirde yeni bir hayat kur!</b> Kendi sokağının fotoğrafını yükleyip 3D inşa et, <b>Reklam &amp; Ekonomi</b> merkezinde işletmeni tanıt, oyun merkezinde yarış ve puanlarla <b>3D Scooter, Motor &amp; Spor Araba</b> kazan!
                 </p>
 
                 <!-- Sosyal Hesaplar & Hızlı Paylaşım Satırı -->
-                <div class="p-3.5 rounded-2xl bg-white border border-[#1C1917]/10 shadow-sm space-y-2">
+                <div class="p-3.5 rounded-2xl bg-[#0B1120] border border-white/10 shadow-sm space-y-2">
                     <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-black text-[#1C1917]">🌐 SOSYAL HESAPLAR &amp; TOPLULUK</span>
-                        <span class="text-emerald-700 font-bold">Paylaş &amp; +75 ADZ Kazan</span>
+                        <span class="font-black text-white">🌐 SOSYAL HESAPLAR &amp; TOPLULUK</span>
+                        <span class="text-emerald-400 font-bold">Paylaş &amp; +75 ADZ Kazan</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs font-extrabold">
                         <button onclick="shareWhatsAppStory()" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">💬 WhatsApp</button>
                         <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-center">💼 LinkedIn</a>
                         <a href="https://t.me/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-center">✈️ Telegram</a>
-                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-white text-center">🎵 TikTok</a>
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-center">🎵 TikTok</a>
                         <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white text-center">📸 Instagram</a>
-                        <button onclick="copyInviteLink()" class="py-2 px-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 cursor-pointer">🔗 Linki Kopyala</button>
+                        <button onclick="copyInviteLink()" class="py-2 px-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 cursor-pointer">🔗 Linki Kopyala</button>
                     </div>
                 </div>
 
                 <!-- 3 Ana Giriş Butonu -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <button onclick="enterWorld('street')" class="py-3.5 px-3 rounded-2xl bg-gradient-to-r from-[#E05A36] to-[#F59E0B] text-white font-extrabold text-xs shadow-xl hover:opacity-95 transition cursor-pointer">
-                        🏗️ 3D Dünyaya Gir &amp; İnşa Et
-                    </button>
-                    <button onclick="enterWorld('ads')" class="py-3.5 px-3 rounded-2xl bg-[#1C1917] hover:bg-[#292524] text-amber-300 font-extrabold text-xs shadow-xl transition cursor-pointer">
-                        📺 Reklam &amp; Ekonomi Vitrini
-                    </button>
-                    <button onclick="openUpdatesModal()" class="py-3.5 px-3 rounded-2xl bg-white hover:bg-cyan-50 border border-cyan-500/40 text-cyan-900 font-extrabold text-xs shadow transition cursor-pointer">
-                        ✨ Tüm Yeni Güncellemeler
-                    </button>
+                    <button onclick="enterWorld('street')" class="py-3.5 px-3 rounded-2xl bg-gradient-to-r from-[#E05A36] to-[#F59E0B] text-white font-extrabold text-xs shadow-xl cursor-pointer">🏗️ 3D Dünyaya Gir &amp; İnşa Et</button>
+                    <button onclick="enterWorld('ads')" class="py-3.5 px-3 rounded-2xl bg-[#0B1120] hover:bg-stone-800 border border-white/15 text-amber-300 font-extrabold text-xs shadow-xl cursor-pointer">📺 Reklam &amp; Ekonomi Vitrini</button>
+                    <button onclick="openUpdatesModal()" class="py-3.5 px-3 rounded-2xl bg-[#0B1120] hover:bg-cyan-950 border border-cyan-500/40 text-cyan-200 font-extrabold text-xs shadow cursor-pointer">✨ Tüm Yeni Güncellemeler</button>
                 </div>
             </div>
 
             <!-- Sağ Taraf: 4 Aktif Sahne Vitrini -->
-            <div class="lg:col-span-5 bg-[#1C1917] rounded-3xl p-5 text-white space-y-3 shadow-2xl border border-white/10">
+            <div class="lg:col-span-5 bg-[#0B1120] rounded-3xl p-5 text-white space-y-3 shadow-2xl border border-white/10">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase">
-                        🎬 HIZLI ERİŞİM • 6 CANLI MODÜL
-                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase">🎬 HIZLI ERİŞİM • 6 CANLI MODÜL</span>
                     <span class="text-[11px] font-bold text-emerald-400">Tıkla Gir ↗</span>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <button onclick="enterWorld('street')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#9A3412] to-[#B45309] hover:scale-[1.02] border border-amber-300/40 space-y-1 transition cursor-pointer">
-                        <div class="text-lg">🏗️🌍</div>
-                        <div class="text-xs font-extrabold">3D Sokak İnşa</div>
-                        <p class="text-[10px] text-white/85">Fotoğraf yükle, bina/lamba kur, sahneye giydir.</p>
+                        <div class="text-lg">🏗️🌍</div><div class="text-xs font-extrabold">3D Sokak İnşa</div><p class="text-[10px] text-white/85">Fotoğraf yükle, bina/lamba kur, sahneye giydir.</p>
                     </button>
                     <button onclick="enterWorld('games')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#1E293B] hover:scale-[1.02] border border-white/15 space-y-1 transition cursor-pointer">
-                        <div class="text-lg">🎮🎯</div>
-                        <div class="text-xs font-extrabold">Oyun Merkezi</div>
-                        <p class="text-[10px] text-white/80">Harici oyun portalı + fizik/refleks modları.</p>
+                        <div class="text-lg">🎮🎯</div><div class="text-xs font-extrabold">Oyun Merkezi</div><p class="text-[10px] text-white/80">Harici oyun portalı + fizik/refleks modları.</p>
                     </button>
                     <button onclick="enterWorld('jukebox')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#1E1B4B] to-[#831843] hover:scale-[1.02] border border-white/15 space-y-1 transition cursor-pointer">
-                        <div class="text-lg">🎵📻</div>
-                        <div class="text-xs font-extrabold">Müzik Kutusu</div>
-                        <p class="text-[10px] text-white/80">Tarz &amp; dil filtreli telifsiz katalog + sıra.</p>
+                        <div class="text-lg">🎵📻</div><div class="text-xs font-extrabold">Müzik Kutusu</div><p class="text-[10px] text-white/80">Telifsiz MP3/ses + YouTube listesi.</p>
                     </button>
                     <button onclick="enterWorld('garage')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#31102F] to-[#7C2D12] hover:scale-[1.02] border border-white/15 space-y-1 transition cursor-pointer">
-                        <div class="text-lg">🏎️🎁</div>
-                        <div class="text-xs font-extrabold">Garaj &amp; Görevler</div>
-                        <p class="text-[10px] text-white/80">Davet et, paylaş, beğen; kilitleri aç.</p>
+                        <div class="text-lg">🏎️🎁</div><div class="text-xs font-extrabold">Garaj &amp; Görevler</div><p class="text-[10px] text-white/80">Davet et, paylaş, beğen; kilitleri aç.</p>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Geniş Alt Footer -->
-        <footer class="bg-[#1C1917] text-white border-t border-white/10 px-4 sm:px-8 py-6">
+        <footer class="bg-[#0B1120] text-white border-t border-white/10 px-4 sm:px-8 py-6">
             <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs">
                 <div class="space-y-1.5">
                     <div class="font-black text-amber-400 text-sm">ADZ: TERRA</div>
@@ -193,8 +135,6 @@
                     <div class="flex flex-col gap-1 text-white/80">
                         <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="hover:text-sky-300 font-bold">💼 LinkedIn: Emrah Aydeniz</a>
                         <a href="mailto:adzemr7@gmail.com" class="hover:text-amber-300 font-bold">📩 E-posta: adzemr7@gmail.com</a>
-                        <button onclick="openHelpModal()" class="text-left hover:text-amber-300 cursor-pointer">🛟 Yardım &amp; Sık Sorulanlar</button>
-                        <button onclick="openHelpModal()" class="text-left hover:text-emerald-300 cursor-pointer">🛡️ Güvenlik, Gizlilik &amp; Topluluk Kuralları</button>
                     </div>
                 </div>
                 <div class="space-y-1.5">
@@ -211,178 +151,148 @@
         </footer>
     </div>
 
-    <!-- YARDIM, DESTEK & GÜVENLİK MODAL -->
-    <div id="help-modal" class="hidden fixed inset-0 z-[160] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#0B1120] text-white border-2 border-cyan-400/50 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 class="text-base font-black text-cyan-300">🛟 Yardım, Destek &amp; Güvenlik</h3>
-                <button onclick="closeHelpModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rose-600 font-black cursor-pointer">✕</button>
-            </div>
-            <div class="space-y-2.5 text-xs text-white/85 leading-relaxed">
-                <p><b>3D Sokak İnşa:</b> Fotoğraf yükledikten sonra bina yoğunluğu seçip <b>İnşa Et</b> aksiyonuyla sokağını sahneye kurabilirsin.</p>
-                <p><b>Oyunlar:</b> Tarayıcı içi oyunlar hafif prototiptir; güçlü oyun deneyimi için harici ücretsiz oyun portallarını yeni sekmede açma seçeneği eklenmiştir.</p>
-                <p><b>İletişim:</b> <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="text-sky-300 underline">LinkedIn profili</a> veya <a href="mailto:adzemr7@gmail.com" class="text-amber-300 underline">adzemr7@gmail.com</a>.</p>
-            </div>
-            <div class="flex justify-end">
-                <button onclick="closeHelpModal()" class="px-5 py-2 rounded-xl bg-cyan-400 text-[#0B1120] text-xs font-black cursor-pointer">Kapat</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- YATIRIMCI & ORTAK SUNUMU AÇILIR PENCERESİ -->
-    <div id="pitch-modal" class="hidden fixed inset-0 z-[165] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#0B1120] text-white border-2 border-amber-400/60 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[86vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#1C1917] text-[10px] font-black">PITCH DECK • MVP</span>
-                    <h3 class="text-xl font-black text-amber-300 mt-1">💼 ADZ: TERRA — Yatırımcı &amp; Ortak Sunumu</h3>
-                </div>
-                <button onclick="closePitchModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-600 text-white font-black cursor-pointer transition">✕</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                    <div class="text-cyan-300 font-black">Vizyon</div>
-                    <p class="text-white/80 text-[11px] leading-relaxed">3D sokak keşfi, yerel esnaf vitrini, topluluk akışı ve müzik/oyun katmanını tek sahnede birleştirir.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                    <div class="text-amber-300 font-black">Gelir Modeli</div>
-                    <p class="text-white/80 text-[11px] leading-relaxed">Erken erişimde sabit paket fiyatı yoktur; pilot esnaflarla özel iş birliği ve sponsorluk uygulanır.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                    <div class="text-emerald-300 font-black">Sosyal Etki</div>
-                    <p class="text-white/80 text-[11px] leading-relaxed">Gelirlerin <b>%10'u Pati Fonu</b> odağıyla konumlanır; Günün Kahramanı vitrini yerel hikâyeleri öne çıkarır.</p>
-                </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                <div class="flex items-center gap-3 text-xs">
-                    <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="text-sky-300 font-bold underline">LinkedIn</a>
-                    <a href="mailto:adzemr7@gmail.com" class="text-amber-300 font-bold underline">adzemr7@gmail.com</a>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="closePitchModal(); enterWorld('ads');" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-black cursor-pointer">Reklam Vitrini</button>
-                    <button onclick="closePitchModal()" class="px-5 py-2 rounded-xl bg-amber-400 text-[#1C1917] text-xs font-black cursor-pointer">Kapat</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- YENİ GÜNCELLEMELER AÇILIR PENCERE (MODAL) -->
-    <div id="updates-modal" class="hidden fixed inset-0 z-[150] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#0B1120] text-white border-2 border-amber-400/50 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#1C1917] text-[10px] font-black">YENİ SÜRÜM</span>
-                    <h3 class="text-xl font-black text-amber-300 mt-1">✨ ADZ: TERRA Son Güncellemeler</h3>
-                </div>
-                <button onclick="closeUpdatesModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-600 text-white font-black cursor-pointer transition">✕</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <button onclick="closeUpdatesModal(); enterWorld('street');" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left space-y-1 cursor-pointer">
-                    <div class="font-black text-amber-300">1. 🏗️ Aksiyonlu 3D Sokak İnşa</div>
-                    <div class="text-[11px] text-white/70">Fotoğraf yükle, bina/lamba kur, sahneye oturt.</div>
-                </button>
-                <button onclick="closeUpdatesModal(); enterWorld('ads');" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left space-y-1 cursor-pointer">
-                    <div class="font-black text-cyan-300">2. 📺 Reklam &amp; Güncel Ekonomi</div>
-                    <div class="text-[11px] text-white/70">Sabit paket fiyatı yok • Kayan altın &amp; döviz bandı.</div>
-                </button>
-                <button onclick="closeUpdatesModal(); enterWorld('games');" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left space-y-1 cursor-pointer">
-                    <div class="font-black text-emerald-300">3. 🎮 Oyun Merkezi</div>
-                    <div class="text-[11px] text-white/70">8-Top Bilardo ve AI Satranç.</div>
-                </button>
-                <button onclick="closeUpdatesModal(); enterWorld('jukebox');" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left space-y-1 cursor-pointer">
-                    <div class="font-black text-purple-300">4. 🎵 20 Parçalık Müzik Kutusu</div>
-                    <div class="text-[11px] text-white/70">Sıfır reklam + @ADZ-77-7 YouTube listeniz.</div>
-                </button>
-                <button onclick="closeUpdatesModal(); enterWorld('feed');" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left space-y-1 cursor-pointer">
-                    <div class="font-black text-rose-300">5. 🔴 Emek &amp; Tanıtım Akışı</div>
-                    <div class="text-[11px] text-white/70">Spor, yemek, müzik, pati dostları paylaşımı.</div>
-                </button>
-                <button onclick="closeUpdatesModal(); enterWorld('garage');" class="p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left space-y-1 cursor-pointer">
-                    <div class="font-black text-orange-300">6. 🔓 Görev Odaklı Garaj</div>
-                    <div class="text-[11px] text-white/70">Davet, paylaşım ve beğeni ilerlemesi.</div>
-                </button>
-            </div>
-            <div class="flex justify-end pt-2">
-                <button onclick="closeUpdatesModal()" class="px-6 py-2.5 rounded-xl bg-amber-400 text-[#1C1917] text-xs font-black cursor-pointer hover:bg-amber-300">
-                    Tamam, Harika!
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- BİLDİRİM TOAST -->
-    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-[200] bg-[#1C1917] text-white px-4 py-3 rounded-2xl border border-amber-400/50 shadow-2xl flex items-center gap-2 text-xs font-bold">
-        <span id="toast-icon">✅</span>
-        <span id="toast-msg"></span>
-    </div>
-
-    <!-- ÜST BAR (DÜNYA İÇİ NAVİGASYON) -->
-    <header class="bg-[#0B1120] text-white border-b border-white/10 sticky top-0 z-50">
+    <!-- ÜST BAR (HEADER) -->
+    <header class="sticky top-0 z-50 bg-[#1C1917]/95 backdrop-blur-md text-white border-b border-amber-400/30">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="showLandingPage()">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-[#E05A36] flex items-center justify-center font-black text-xl text-[#1C1917]">A</div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-[#E05A36] flex items-center justify-center font-black text-[#1C1917] text-lg shadow-lg">A</div>
                 <div>
-                    <div class="font-black text-sm leading-tight">ADZ: TERRA</div>
-                    <div class="text-[10px] text-amber-300 font-bold">🐾 %10 Pati Fonu Aktif</div>
+                    <div class="text-sm sm:text-base font-black tracking-tight flex items-center gap-2">
+                        ADZ: TERRA <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">CANLI MVP</span>
+                    </div>
+                    <div class="text-[10px] text-amber-300 font-bold">🐾 Gelirin %10'u Sokak Dostlarına (Pati Fonu)</div>
                 </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="showLandingPage()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-black cursor-pointer">🏠 Giriş</button>
-                <button onclick="openUpdatesModal()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 text-xs font-black cursor-pointer">✨ Yenilikler</button>
-                <button id="tab-street" onclick="switchTab('street')" class="tab-btn tab-active px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🏗️ 3D Sokak</button>
-                <button id="tab-ads" onclick="switchTab('ads')" class="tab-btn bg-white/10 text-white px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">📺 Reklam</button>
-                <button id="tab-games" onclick="switchTab('games')" class="tab-btn bg-white/10 text-white px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🎮 Oyunlar</button>
-                <button id="tab-jukebox" onclick="switchTab('jukebox')" class="tab-btn bg-white/10 text-white px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🎵 Müzik</button>
-                <button id="tab-feed" onclick="switchTab('feed')" class="tab-btn bg-white/10 text-white px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🔥 Akış</button>
-                <button id="tab-garage" onclick="switchTab('garage')" class="tab-btn bg-white/10 text-white px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">🏎️ Garaj</button>
-                <div class="px-3 py-1.5 rounded-xl bg-amber-400 text-[#1C1917] text-xs font-black">🪙 <span id="adz-points">450</span> ADZ</div>
+            <div class="flex items-center gap-2 text-xs font-black">
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">🪙 <span id="adz-points">450</span> ADZ</span>
+                <span class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-300">🔥 Seri: 1. Gün</span>
             </div>
         </div>
+        <!-- SEKME MENÜSÜ -->
+        <nav class="max-w-7xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto text-xs font-black">
+            <button onclick="switchTab('street')" id="tab-street" class="tab-btn tab-active px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition">🏗️ 3D Sokak İnşa</button>
+            <button onclick="switchTab('avatar')" id="tab-avatar" class="tab-btn bg-white/10 text-white hover:bg-white/20 px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition">🧍 3D Avatar Tasarla</button>
+            <button onclick="switchTab('ads')" id="tab-ads" class="tab-btn bg-white/10 text-white hover:bg-white/20 px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition">📺 Reklam &amp; Ekonomi</button>
+            <button onclick="switchTab('games')" id="tab-games" class="tab-btn bg-white/10 text-white hover:bg-white/20 px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition">🎮 Gerçek Oyunlar</button>
+            <button onclick="switchTab('jukebox')" id="tab-jukebox" class="tab-btn bg-white/10 text-white hover:bg-white/20 px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition">🎵 Müzik Kutusu</button>
+            <button onclick="switchTab('feed')" id="tab-feed" class="tab-btn bg-white/10 text-white hover:bg-white/20 px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition">🔥 Akışı Yakala</button>
+            <button onclick="switchTab('garage')" id="tab-garage" class="tab-btn bg-white/10 text-white hover:bg-white/20 px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition">🚗 Garaj &amp; Görevler</button>
+        </nav>
     </header>
 
-    <!-- ANA İÇERİK ALANI -->
-    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-5">
+    <!-- TOAST BİLDİRİM -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 bg-[#1C1917] text-white px-4 py-3 rounded-2xl border border-amber-400/50 shadow-2xl text-xs font-bold flex items-center gap-2 max-w-xs">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">İşlem başarılı!</span>
+    </div>
 
-        <!-- 1. SEKME: AI 3D SOKAK İNŞA -->
-        <section id="view-street" class="tab-view grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-3.5 h-fit">
-                <div>
-                    <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black">AI 3D STÜDYO • İNŞA MODU</span>
-                    <h2 class="text-lg font-black mt-1">🏗️ Kendi 3D Sokağını İnşa Et</h2>
-                    <p class="text-xs text-[#1C1917]/70 mt-1">1) Fotoğraf yükle 2) Bina yoğunluğu seç 3) <b>İnşa Et</b> ile sokağı sahneye kur.</p>
+    <!-- ANA İÇERİK -->
+    <main class="max-w-7xl mx-auto w-full px-4 py-5 flex-1 space-y-6">
+
+        <!-- HERO BANNER -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1C1917] via-[#0F172A] to-[#1E1B4B] text-white p-6 sm:p-8 border border-amber-400/30 shadow-2xl">
+            <div class="relative z-10 max-w-2xl space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] font-black">
+                    🐾 ADZ: TERRA • 3D Dünya &amp; Yerel Esnaf Platformu
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                    Kendi 3D Sokağını Kur, Oyna ve <span class="text-amber-300">Mahalleni Yaşat!</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+                    Aysun Tırnakcı ve sokak dostlarımızla birlikte; esnaf vitrinleri, canlı oyun salonu, tarz/dil filtreli müzik kutusu ve <strong>%10 Pati Fonu</strong> tek çatı altında.
+                </p>
+                <div class="flex flex-wrap gap-2.5 pt-2">
+                    <button onclick="switchTab('street')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-[#E05A36] text-[#1C1917] text-xs font-black shadow-lg cursor-pointer hover:opacity-90 transition">
+                        🏗️ 3D Sokağını İnşa Et
+                    </button>
+                    <button onclick="switchTab('games')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-black cursor-pointer transition">
+                        🎮 Oyun Salonuna Gir
+                    </button>
+                    <button onclick="switchTab('ads')" class="px-5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-black cursor-pointer transition">
+                        📺 Reklam &amp; Ekonomi
+                    </button>
                 </div>
-                <input id="custom-street-name" type="text" value="Kurtuluş Sefa Meydanı Sokağı" placeholder="Sokak Adı" class="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F4] border text-xs font-bold" />
-                <select id="street-density" class="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F4] border text-xs font-bold">
-                    <option value="4">🏢 Mahalle Dokusu (4 Bina + Lambalar)</option>
-                    <option value="8" selected>🏙️ Çarşı &amp; Cadde (8 Bina + Işıklar)</option>
-                    <option value="12">🌆 Yoğun Meydan (12 Bina + Neon Panolar)</option>
-                </select>
-                <label class="block w-full py-3 rounded-xl bg-[#FBF7F4] hover:bg-amber-50 border-2 border-dashed border-amber-400/60 text-center text-xs font-black text-amber-900 cursor-pointer">
-                    📸 Mahallenin / Sokağının Fotoğrafını Yükle
-                    <input type="file" accept="image/*" class="hidden" onchange="handleStreetPhotoUpload(event)" />
-                </label>
-                <button onclick="runAI3DStreetBuild()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-black shadow-lg cursor-pointer">
-                    ✨ 3D Sokağı İnşa Et &amp; Sahneye Giydir
-                </button>
             </div>
-            <div class="lg:col-span-8 relative h-[400px] rounded-3xl overflow-hidden border-4 border-[#1C1917] shadow-2xl bg-[#090D16]">
-                <div id="three-container" class="w-full h-full"></div>
-                <div id="street-build-overlay" class="hidden absolute inset-0 z-30 bg-[#090D16]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-3 text-white">
-                    <div class="text-4xl animate-bounce">🏗️✨</div>
-                    <div id="street-build-status" class="text-sm font-black text-cyan-300">Zemin analiz ediliyor...</div>
-                    <div class="w-full max-w-xs h-2.5 bg-white/10 rounded-full overflow-hidden">
-                        <div id="street-build-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 15%"></div>
+            <div class="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 w-44 h-44 rounded-3xl bg-white/5 border border-white/10 items-center justify-center text-6xl shadow-inner">
+                🏙️
+            </div>
+        </section>
+
+        <!-- 1. SEKME: AI 3D SOKAK İNŞA ET -->
+        <section id="view-street" class="tab-view space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-3">
+                    <h2 class="text-base font-black">🏗️ AI 3D Sokağını İnşa Et</h2>
+                    <p class="text-xs text-[#1C1917]/70">Mahallenin fotoğrafını yükle, <strong>3D Sokağı İnşa Et</strong> butonuna bas; lazer tarama ile fotoğrafın 360° 3D sahneye giydirilsin!</p>
+                    <input id="custom-street-name" type="text" value="Kurtuluş Sefa Meydanı Sokağı" class="w-full px-3 py-2.5 rounded-xl bg-[#FBF7F4] border text-xs font-bold" />
+                    <label class="block w-full py-3 px-3 rounded-xl bg-[#1C1917] hover:bg-[#292524] text-amber-300 text-xs font-black text-center cursor-pointer">
+                        🖼️ Mahallenin / Sokağının Fotoğrafını Yükle
+                        <input type="file" accept="image/*" onchange="handleStreetPhotoUpload(event)" class="hidden" />
+                    </label>
+                    <button onclick="runAI3DStreetBuild()" class="w-full py-3 px-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-black shadow-lg cursor-pointer">
+                        ✨ 3D Sokağı İnşa Et &amp; 360° Sahneye Giydir
+                    </button>
+                    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">
+                        💡 İpucu: Yüklediğin fotoğraf sağdaki canlı 3D Three.js sahnesindeki dev meydan panosuna doku (texture) olarak giydirilir!
                     </div>
-                </div>
-                <div class="absolute bottom-3 left-3 bg-[#1C1917]/80 text-white px-3 py-1.5 rounded-xl text-[11px] font-black backdrop-blur-sm border border-white/15">
-                    📍 <span id="street-label">Kurtuluş Sefa Meydanı Sokağı</span> • 360° Canlı 3D
+                    <div class="pt-2 border-t border-stone-200 space-y-2">
+                        <div class="text-[11px] font-black text-[#1C1917]">🌐 Ücretsiz 3D Sahne &amp; Sokak Tasarım Araçları</div>
+                        <div class="grid grid-cols-2 gap-1.5 text-[10px] font-black">
+                            <a href="https://polycam.ai/" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-center">📷 Polycam 3D Tarama ↗</a>
+                            <a href="https://lumalabs.ai/" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-center">✨ Luma AI 3D ↗</a>
+                            <a href="https://spline.design/" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-center">🎨 Spline 3D Web ↗</a>
+                            <a href="https://sketchfab.com/" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-center">🏛️ Sketchfab ↗</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. SEKME: REKLAM & GÜNCEL EKONOMİ -->
+        <!-- YENİ SEKME: 3D AVATAR / KARAKTER TASARLA (CANLI THREE.JS) -->
+        <section id="view-avatar" class="tab-view hidden space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-3 h-fit">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-900 text-[10px] font-black">CANLI 3D STÜDYO</span>
+                        <h2 class="text-lg font-black mt-1">🧍 Kendini 3D Tasarla</h2>
+                        <p class="text-xs text-[#1C1917]/70">Renkleri ve aksesuarı değiştir, sağdaki 3D karakterini anında canlı döndürerek test et!</p>
+                    </div>
+                    <div class="space-y-2 text-xs font-bold">
+                        <label class="block">Ten Rengi
+                            <input id="av-skin" type="color" value="#f1c27d" onchange="updateAvatar3D()" class="w-full h-9 rounded-xl border cursor-pointer mt-1" />
+                        </label>
+                        <label class="block">Saç / Şapka Rengi
+                            <input id="av-hair" type="color" value="#1c1917" onchange="updateAvatar3D()" class="w-full h-9 rounded-xl border cursor-pointer mt-1" />
+                        </label>
+                        <label class="block">Üst Kıyafet Rengi
+                            <input id="av-shirt" type="color" value="#e05a36" onchange="updateAvatar3D()" class="w-full h-9 rounded-xl border cursor-pointer mt-1" />
+                        </label>
+                        <label class="block">Pantolon Rengi
+                            <input id="av-pants" type="color" value="#1e293b" onchange="updateAvatar3D()" class="w-full h-9 rounded-xl border cursor-pointer mt-1" />
+                        </label>
+                        <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                            <input id="av-glasses" type="checkbox" onchange="updateAvatar3D()" class="accent-amber-500 w-4 h-4" /> 🕶️ Güneş Gözlüğü Tak
+                        </label>
+                    </div>
+                    <button onclick="saveAvatarDesign()" class="w-full py-3 rounded-xl bg-[#1C1917] text-amber-300 text-xs font-black cursor-pointer">
+                        ✅ Avatarımı Kaydet (+40 ADZ)
+                    </button>
+                    <a href="https://readyplayer.me/" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 text-[11px] font-black text-center">
+                        🌐 Ready Player Me (Gerçek Fotoğraftan 3D Avatar) ↗
+                    </a>
+                </div>
+                <div class="lg:col-span-8 relative h-[410px] rounded-3xl overflow-hidden border-4 border-[#1C1917] shadow-2xl bg-[#0B1120]">
+                    <div id="avatar-three-container" class="w-full h-full"></div>
+                    <div class="absolute bottom-3 left-3 bg-black/75 text-white px-3 py-1.5 rounded-xl text-[11px] font-black border border-white/15">
+                        🔄 360° Canlı 3D Önizleme • Gerçek Zamanlı Three.js
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SEKME: REKLAM & EKONOMİ -->
         <section id="view-ads" class="tab-view hidden space-y-5">
-            <div class="bg-[#0B1120] text-white rounded-3xl p-4 border border-cyan-500/40 shadow-xl space-y-3 overflow-hidden">
+            <div class="bg-[#0B1120] text-white rounded-3xl p-4 border border-cyan-500/40 shadow-xl space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse">🔴 CANLI YAYIN</span>
@@ -390,130 +300,152 @@
                     </div>
                     <span class="text-[10px] text-amber-300 font-bold">🐾 Tüm Reklam Gelirlerinin %10’u Pati Fonu’na Aktarılır</span>
                 </div>
-                <div class="overflow-hidden border-y border-white/10 py-1.5">
-                    <div class="animate-marquee gap-8 text-xs font-black">
-                        <span class="text-emerald-400">🇹🇷 USD/TRY: 51,42 ₺</span>
-                        <span class="text-cyan-300">🇪🇺 EUR/TRY: 55,09 ₺</span>
-                        <span class="text-amber-300">🇬🇧 GBP/TRY: 65,59 ₺</span>
-                        <span class="text-yellow-400">🥇 Gram Altın: 6.076 ₺</span>
-                        <span class="text-yellow-300">🪙 Çeyrek Altın: 10.034 ₺</span>
-                        <span class="text-emerald-400">🇹🇷 USD/TRY: 51,42 ₺</span>
-                        <span class="text-cyan-300">🇪🇺 EUR/TRY: 55,09 ₺</span>
-                        <span class="text-amber-300">🇬🇧 GBP/TRY: 65,59 ₺</span>
-                        <span class="text-yellow-400">🥇 Gram Altın: 6.076 ₺</span>
-                        <span class="text-yellow-300">🪙 Çeyrek Altın: 10.034 ₺</span>
-                    </div>
-                </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                     <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
                         <div class="text-[10px] text-white/60 font-bold">🇹🇷 USD / TRY</div>
-                        <div class="text-sm font-black text-emerald-400">51,42 ₺</div>
+                        <div class="text-sm font-black text-emerald-400">35.42 ₺ <span class="text-[10px]">▲ %0.2</span></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
                         <div class="text-[10px] text-white/60 font-bold">🇪🇺 EUR / TRY</div>
-                        <div class="text-sm font-black text-emerald-400">55,09 ₺</div>
+                        <div class="text-sm font-black text-emerald-400">37.18 ₺ <span class="text-[10px]">▲ %0.1</span></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
                         <div class="text-[10px] text-white/60 font-bold">🥇 Gram Altın</div>
-                        <div class="text-sm font-black text-amber-300">6.076 ₺</div>
+                        <div class="text-sm font-black text-amber-300">3.085 ₺ <span class="text-[10px]">▲ %0.6</span></div>
                     </div>
                     <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-                        <div class="text-[10px] text-white/60 font-bold">🪙 Çeyrek Altın</div>
-                        <div class="text-sm font-black text-cyan-300">10.034 ₺</div>
+                        <div class="text-[10px] text-white/60 font-bold">📈 BIST 100</div>
+                        <div class="text-sm font-black text-cyan-300">10.420 <span class="text-[10px]">▲ %1.1</span></div>
                     </div>
                 </div>
             </div>
-                    <div class="lg:col-span-8 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
-                            <span class="text-[11px] font-bold text-amber-300">👑 Senin Şarkıların (@ADZ-77-7 Resmi Liste)</span>
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="openOwnerPlaylist()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-black cursor-pointer">▶ Listemi Burada Aç</button>
-                                <a href="https://www.youtube.com/watch?v=4RvftORaOmg&list=PLR7ZEDeyaxAc" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-black">↗ YouTube'da Aç</a>
-                            </div>
-                        </div>
-                        <div class="aspect-video w-full max-h-64 rounded-2xl overflow-hidden border border-white/15 bg-black">
-                            <iframe id="jukebox-player" class="w-full h-full border-0" src="https://www.youtube.com/embed/jfKfPfyJRdk" allowfullscreen></iframe>
-                        </div>
-                        <div id="jukebox-now-playing" class="text-xs font-bold text-cyan-300">Şimdi Çalıyor: Lofi Hip Hop Radio (INST)</div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black uppercase">🏪 Yerel Esnaf &amp; Mahalle Vitrini</span>
+                        <span class="text-xs font-black text-[#E05A36]">Pilot Başvuru</span>
                     </div>
-                    <button onclick="submitBizForm()" class="w-full py-3 rounded-xl bg-[#1C1917] hover:bg-[#292524] text-amber-300 text-xs font-black cursor-pointer">🚀 Pilot Vitrin Talebi Gönder</button>
+                    <h3 class="text-base font-black">Kafeni, Kuaförünü veya Dükkânını 3D Meydanda Tanıt</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" placeholder="İşletme Adı (Örn: Şişli Kahve)" class="px-3 py-2.5 rounded-xl bg-[#FBF7F4] border text-xs font-bold" />
+                        <input type="text" placeholder="İl / İlçe (Örn: İstanbul Şişli)" class="px-3 py-2.5 rounded-xl bg-[#FBF7F4] border text-xs font-bold" />
+                    </div>
+                    <button onclick="showToast('Esnaf reklam talebiniz alındı! 3D meydan panonuz hazırlanıyor.', '🏪')" class="w-full py-3 rounded-xl bg-[#1C1917] hover:bg-[#292524] text-amber-300 text-xs font-black cursor-pointer">
+                        🚀 Yerel Vitrin Oluştur &amp; Yayına Al
+                    </button>
                 </div>
                 <div class="bg-gradient-to-br from-[#1C1917] via-[#0F172A] to-[#1E1B4B] text-white rounded-3xl p-5 border border-amber-400/40 shadow-xl space-y-3">
-                    <span class="px-2.5 py-1 rounded-full bg-amber-400 text-[#1C1917] text-[10px] font-black uppercase">🏢 Kurumsal İş Birliği</span>
-                    <h3 class="text-base font-black">Özel Teklif Usulü 3D Meydan &amp; Sponsorluk</h3>
-                    <p class="text-xs text-white/80">Tüm reklam gelirlerinin %10'u sokak dostları (Pati Fonu) için ayrılır.</p>
-                    <button onclick="openPitchModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-[#E05A36] text-[#1C1917] text-xs font-black shadow-lg cursor-pointer">💼 İletişime Geç &amp; Teklif Al</button>
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-full bg-amber-400 text-[#1C1917] text-[10px] font-black uppercase">🏢 Kurumsal &amp; Global Medya</span>
+                        <span class="text-xs font-black text-cyan-300">81 İl + Dünya</span>
+                    </div>
+                    <h3 class="text-base font-black">Gerçek Hayattaki Tüm Reklam Alanları 3D Dünyada</h3>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-black">
+                        <div class="p-2.5 rounded-xl bg-white/10 border border-white/15">🏙️ 3D Billboard</div>
+                        <div class="p-2.5 rounded-xl bg-white/10 border border-white/15">🎮 Oyun Sponsoru</div>
+                        <div class="p-2.5 rounded-xl bg-white/10 border border-white/15">🌍 Global Kampanya</div>
+                    </div>
+                    <button onclick="showToast('Kurumsal medya kiti ve sponsorluk ekibiyle iletişime geçildi!', '🏢')" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-[#E05A36] text-[#1C1917] text-xs font-black shadow-lg cursor-pointer">
+                        💼 Kurumsal Reklam &amp; Sponsorluk Başvurusu
+                    </button>
+                </div>
+            </div>
+
+            <!-- GERÇEK DÜNYADAKİ TÜM REKLAM ALANLARI & NASIL REKLAM OLUŞTURULUR (PAKET/FİYAT YOK) -->
+            <div class="bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-black">REKLAM REHBERİ • PAKET &amp; FİYAT YOK</span>
+                        <h3 class="text-base font-black mt-1">🗺️ Esnaftan Büyük Şirketlere Tüm Reklam Alanları</h3>
+                        <p class="text-xs text-[#1C1917]/70">ADZ: TERRA'da reklam vermek için alanını seç, görselini yükle ve konuma göre yayına al.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="rounded-2xl overflow-hidden border bg-[#FBF7F4]">
+                        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=500&q=70" onerror="this.style.display='none'" alt="Billboard" class="w-full h-24 object-cover" />
+                        <div class="p-3 space-y-1">
+                            <div class="font-black">🏙️ Dev Billboard &amp; LED Pano</div>
+                            <p class="text-[11px] text-[#1C1917]/70">3D meydan ve ana caddelerdeki yüksek görünürlüklü dijital panolar.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border bg-[#FBF7F4]">
+                        <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=500&q=70" onerror="this.style.display='none'" alt="Metro Reklam" class="w-full h-24 object-cover" />
+                        <div class="p-3 space-y-1">
+                            <div class="font-black">🚇 Metro &amp; İstasyon Alanları</div>
+                            <p class="text-[11px] text-[#1C1917]/70">Durak panoları, vagon içi giydirme ve yoğun saat görünürlüğü.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border bg-[#FBF7F4]">
+                        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=500&q=70" onerror="this.style.display='none'" alt="Araç Giydirme" class="w-full h-24 object-cover" />
+                        <div class="p-3 space-y-1">
+                            <div class="font-black">🚗 Araç Giydirme &amp; Filo</div>
+                            <p class="text-[11px] text-[#1C1917]/70">3D scooter, taksi, otobüs ve kurye araçları üzerinde hareketli marka alanı.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border bg-[#FBF7F4]">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=70" onerror="this.style.display='none'" alt="Afiş ve Esnaf" class="w-full h-24 object-cover" />
+                        <div class="p-3 space-y-1">
+                            <div class="font-black">🪧 Afiş, Raket &amp; Dükkân Camı</div>
+                            <p class="text-[11px] text-[#1C1917]/70">Mahalle içi yerel esnaf kampanyaları, QR kupon ve vitrin afişleri.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. SEKME: OYUNLAR -->
+        <!-- 3. SEKME: GERÇEK OYUNLAR (YEREL BİLARDO + REFLEKS) -->
         <section id="view-games" class="tab-view hidden space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="selectGame('billiards')" id="btn-game-billiards" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer">🎱 8-Top Bilardo</button>
-                    <button onclick="selectGame('chess')" id="btn-game-chess" class="px-4 py-2 rounded-xl bg-white border text-[#1C1917] text-xs font-black cursor-pointer">♟️ Satranç (AI)</button>
-                </div>
-                <span class="text-[11px] font-bold text-[#1C1917]/60">🎁 Her oyun açılışında +15 ADZ</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <a href="https://poki.com/tr" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-3.5 rounded-2xl bg-[#0B1120] text-white border border-emerald-400/35 hover:scale-[1.02] transition block">
+                    <div class="font-black text-emerald-300">🕹️ Poki (Hızlı Arcade)</div>
+                    <div class="text-[11px] text-white/70">Az reklamlı, anında açılan ücretsiz HTML5 oyunlar.</div>
+                    <div class="text-[10px] font-black text-amber-300 mt-1">Oyna ↗ (+15 ADZ)</div>
+                </a>
+                <a href="https://lichess.org/" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-3.5 rounded-2xl bg-[#0B1120] text-white border border-amber-400/35 hover:scale-[1.02] transition block">
+                    <div class="font-black text-amber-300">♟️ Lichess (Sıfır Reklam)</div>
+                    <div class="text-[11px] text-white/70">Çok hızlı, tamamen ücretsiz ve reklamsız satranç.</div>
+                    <div class="text-[10px] font-black text-amber-300 mt-1">Oyna ↗ (+15 ADZ)</div>
+                </a>
+                <a href="https://www.crazygames.com/" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-3.5 rounded-2xl bg-[#0B1120] text-white border border-cyan-400/35 hover:scale-[1.02] transition block">
+                    <div class="font-black text-cyan-300">🏎️ CrazyGames 3D</div>
+                    <div class="text-[11px] text-white/70">Yarış, bilardo ve 3D tarayıcı oyunları.</div>
+                    <div class="text-[10px] font-black text-amber-300 mt-1">Oyna ↗ (+15 ADZ)</div>
+                </a>
+                <a href="https://itch.io/games/free" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-3.5 rounded-2xl bg-[#0B1120] text-white border border-purple-400/35 hover:scale-[1.02] transition block">
+                    <div class="font-black text-purple-300">✨ itch.io Bağımsız</div>
+                    <div class="text-[11px] text-white/70">Ücretsiz, hızlı ve reklamsız indie oyun arşivi.</div>
+                    <div class="text-[10px] font-black text-amber-300 mt-1">Oyna ↗ (+15 ADZ)</div>
+                </a>
             </div>
-
-            <!-- Görsel Olarak Zengin Harici Oyun Portalları (Eski Sevdiğin Seçki) -->
-            <div class="bg-[#0B1120] text-white rounded-3xl p-4 border border-cyan-500/30 shadow-xl space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-black text-cyan-300">🕹️ ZENGİN OYUN PORTALLARI • YENİ SEKMEDE TAM EKRAN</span>
-                    <span class="text-[10px] text-amber-300 font-bold">Arcade • 3D Yarış • Zeka • Bağımsız</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                    <a href="https://poki.com/tr" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-900/70 to-teal-950/80 hover:scale-[1.02] border border-emerald-400/40 space-y-1 transition block">
-                        <div class="font-black text-emerald-300 text-sm">🕹️ Poki Arcade</div>
-                        <div class="text-[11px] text-white/75">Spor, yarış ve çok oyunculu popüler oyunlar.</div>
-                        <div class="text-[10px] font-black text-amber-300 pt-1">Aç &amp; Oyna ↗ (+15 ADZ)</div>
-                    </a>
-                    <a href="https://www.crazygames.com/" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-gradient-to-br from-cyan-900/70 to-blue-950/80 hover:scale-[1.02] border border-cyan-400/40 space-y-1 transition block">
-                        <div class="font-black text-cyan-300 text-sm">🏎️ CrazyGames 3D</div>
-                        <div class="text-[11px] text-white/75">Drift, bilardo, nişancı ve 3D simülasyonlar.</div>
-                        <div class="text-[10px] font-black text-amber-300 pt-1">Aç &amp; Oyna ↗ (+15 ADZ)</div>
-                    </a>
-                    <a href="https://lichess.org/" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-gradient-to-br from-amber-900/70 to-stone-900/80 hover:scale-[1.02] border border-amber-400/40 space-y-1 transition block">
-                        <div class="font-black text-amber-300 text-sm">♟️ Lichess Satranç</div>
-                        <div class="text-[11px] text-white/75">Reklamsız, gerçek zamanlı satranç &amp; bulmaca.</div>
-                        <div class="text-[10px] font-black text-amber-300 pt-1">Aç &amp; Oyna ↗ (+15 ADZ)</div>
-                    </a>
-                    <a href="https://itch.io/games/free" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-gradient-to-br from-purple-900/70 to-fuchsia-950/80 hover:scale-[1.02] border border-purple-400/40 space-y-1 transition block">
-                        <div class="font-black text-purple-300 text-sm">✨ itch.io Bağımsız</div>
-                        <div class="text-[11px] text-white/75">Ücretsiz indie oyunlar ve deneysel projeler.</div>
-                        <div class="text-[10px] font-black text-amber-300 pt-1">Aç &amp; Oyna ↗ (+15 ADZ)</div>
-                    </a>
-                </div>
-            </div>
-
             <div id="game-panel-billiards" class="bg-[#0B1120] text-white rounded-3xl p-4 border border-emerald-400/40 shadow-xl space-y-3">
                 <div class="flex flex-wrap justify-between items-center gap-2">
-                    <span class="text-xs font-black text-emerald-400">🎱 8-TOP BİLARDO</span>
-                    <a href="https://playpager.com/embed/billiards/index.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-xl bg-emerald-500 text-[#1C1917] text-xs font-black">↗ Tam Ekran Aç</a>
+                    <span class="text-xs font-black text-emerald-400">🎱 8-TOP BİLARDO — Bağlantı Hatası Yok (%100 Tarayıcı İçi Fizik Motoru)</span>
+                    <button onclick="resetBilliards()" class="px-3 py-1 rounded-xl bg-emerald-500 text-[#1C1917] text-xs font-black cursor-pointer">🔄 Yeni Oyun</button>
                 </div>
-                <div class="h-[440px] rounded-2xl overflow-hidden border-2 border-emerald-400/50 bg-black">
-                    <iframe src="https://playpager.com/embed/billiards/index.html" class="w-full h-full border-0" allowfullscreen></iframe>
+                <p class="text-[11px] text-white/70">Beyaz topa fareyle tıkla ve geriye doğru çekip bırakarak vuruş yap! Skor: <strong id="billiard-score" class="text-amber-300">0</strong></p>
+                <div class="flex justify-center bg-[#064e3b] rounded-2xl overflow-hidden border-4 border-amber-800 p-2">
+                    <canvas id="billiard-canvas" width="760" height="380" class="w-full max-w-[760px] h-auto rounded-xl cursor-crosshair bg-[#047857]"></canvas>
                 </div>
             </div>
             <div id="game-panel-chess" class="hidden bg-[#1C1917] text-white rounded-3xl p-4 border border-amber-400/40 shadow-xl space-y-3">
                 <div class="flex flex-wrap justify-between items-center gap-2">
-                    <span class="text-xs font-black text-amber-400">♟️ SATRANÇ (AI)</span>
-                    <a href="https://playpager.com/embed/chess/index.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-xl bg-amber-500 text-[#1C1917] text-xs font-black">↗ Tam Ekran Aç</a>
+                    <span class="text-xs font-black text-amber-400">🎯 OKÇULUK &amp; REFLEKS ARENASI</span>
+                    <span class="px-3 py-1 rounded-xl bg-amber-500 text-[#1C1917] text-xs font-black">Skor: <span id="dart-score">0</span></span>
                 </div>
-                <div class="h-[440px] rounded-2xl overflow-hidden border-2 border-amber-500/50 bg-black">
-                    <iframe src="https://playpager.com/embed/chess/index.html" class="w-full h-full border-0" allowfullscreen></iframe>
+                <p class="text-[11px] text-white/70">Hareket eden hedefi vurarak ADZ puanı kazan!</p>
+                <div class="relative h-[320px] rounded-2xl overflow-hidden border-2 border-amber-500/50 bg-[#0F172A]" id="dart-arena">
+                    <button id="dart-target" onclick="hitDartTarget()" class="absolute text-4xl cursor-pointer transition-all duration-300 select-none" style="top: 40%; left: 45%;">🎯</button>
                 </div>
             </div>
         </section>
 
-        <!-- 4. SEKME: MÜZİK KUTUSU (20 PARÇA + @ADZ-77-7 YOUTUBE LİSTESİ) -->
+        <!-- 4. SEKME: MÜZİK KUTUSU -->
         <section id="view-jukebox" class="tab-view hidden space-y-4">
             <div class="bg-[#0B1120] text-white rounded-3xl p-5 border border-amber-400/40 shadow-xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-base font-black text-amber-300">🎵 ADZ Müzik Kutusu (20 Parça • Sıfır Reklam)</h3>
-                        <p class="text-[11px] text-white/70">Tarz ve dil seç, temsili kapaklı reklamsız ritimleri çal veya kendi YouTube listeni aç!</p>
+                        <h3 class="text-base font-black text-amber-300">🎵 @ADZ-77-7 Gerçek Müzik Kutusu (Jukebox)</h3>
+                        <p class="text-[11px] text-white/70">Tarz ve dil seç; ücretsiz, telifsiz MP3/ses ve YouTube listesini tek tıkla çal!</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <select id="jukebox-genre-filter" onchange="renderJukeboxLibrary()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-white">
@@ -521,59 +453,22 @@
                             <option value="pop" class="text-black">🔥 Pop</option>
                             <option value="rap" class="text-black">🎤 Rap / Hip-Hop</option>
                             <option value="lofi" class="text-black">☕ Caz &amp; Lo-Fi</option>
-                            <option value="rock" class="text-black">🎸 Rock</option>
-                            <option value="anadolu" class="text-black">🇹🇷 Anadolu</option>
+                            <option value="rock" class="text-black">🎸 Rock / Alternatif</option>
+                            <option value="anadolu" class="text-black">🇹🇷 Anadolu / Akustik</option>
                         </select>
                         <select id="jukebox-lang-filter" onchange="renderJukeboxLibrary()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-white">
                             <option value="all" class="text-black">Tüm Diller</option>
-                            <option value="TR" class="text-black">🇹🇷 TR</option>
-                            <option value="EN" class="text-black">🇬🇧 EN</option>
-                            <option value="ES" class="text-black">🇪🇸 ES</option>
-                            <option value="INST" class="text-black">🎶 INST</option>
+                            <option value="TR" class="text-black">🇹🇷 Türkçe</option>
+                            <option value="EN" class="text-black">🇬🇧 İngilizce</option>
+                            <option value="ES" class="text-black">🇪🇸 İspanyolca</option>
+                            <option value="INST" class="text-black">🎶 Enstrümantal</option>
                         </select>
                     </div>
                 </div>
-
-                <!-- Oynatıcı Kontrol Paneli -->
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-[#111827] via-[#1E1B4B] to-[#31102F] border border-white/15 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-16 h-16 rounded-2xl overflow-hidden border border-amber-400/50 bg-[#0B1120] shrink-0 relative">
-                                <img id="jukebox-cover-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80" alt="Albüm Kapağı" class="w-full h-full object-cover" />
-                                <div id="jukebox-eq-overlay" class="hidden absolute inset-0 bg-black/45 flex items-end justify-center gap-1 pb-2">
-                                    <span class="w-1 h-4 bg-amber-300 rounded-full animate-pulse"></span>
-                                    <span class="w-1 h-6 bg-emerald-300 rounded-full animate-bounce"></span>
-                                    <span class="w-1 h-3 bg-cyan-300 rounded-full animate-pulse"></span>
-                                </div>
-                            </div>
-                            <div class="min-w-0">
-                                <div class="text-[10px] font-black uppercase text-emerald-300">● REKLAMSIZ ÇALICI • <span id="jukebox-total-count">20</span> PARÇA</div>
-                                <div id="jukebox-now-playing" class="text-sm font-black text-white truncate">Bir parça seç ve çalmaya başla</div>
-                                <div id="jukebox-now-sub" class="text-[10px] text-white/60 font-bold">WebAudio Ritim Motoru</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="playPrevTrack()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black cursor-pointer">⏮</button>
-                            <button type="button" onclick="toggleJukeboxPlay()" id="jukebox-play-btn" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#1C1917] text-xs font-black cursor-pointer">▶ Çal</button>
-                            <button type="button" onclick="playNextTrack()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black cursor-pointer">⏭</button>
-                            <button type="button" onclick="playRandomTrack()" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-black cursor-pointer">🔀</button>
-                        </div>
-                    </div>
-                    <!-- ADZ-77-7 Resmi YouTube Listesi -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
-                        <div class="text-[11px] font-bold text-amber-300">👑 Senin Şarkıların (@ADZ-77-7 Resmi YouTube Listesi)</div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="openOwnerYouTubePlaylist()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-black cursor-pointer">▶ Listemi Burada Aç</button>
-                            <a href="https://www.youtube.com/watch?v=4RvftORaOmg&list=PLR7ZEDeyaxAc" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-black">↗ YouTube'da Aç</a>
-                        </div>
-                    </div>
-                    <div id="jukebox-yt-wrapper" class="hidden pt-2">
-                        <div class="aspect-video w-full max-h-60 rounded-2xl overflow-hidden border border-amber-400/40 bg-black">
-                            <iframe id="jukebox-yt-iframe" class="w-full h-full border-0" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                        </div>
-                    </div>
+                <div class="aspect-video w-full max-h-64 rounded-2xl overflow-hidden border border-white/15 bg-black">
+                    <iframe id="jukebox-player" class="w-full h-full border-0" src="https://www.youtube.com/embed/4RvftORaOmg?list=PLR7ZEDeyaxAc" allowfullscreen></iframe>
                 </div>
-
+                <audio id="jukebox-mp3-audio" controls class="hidden w-full"></audio>
                 <div id="jukebox-library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
             </div>
         </section>
@@ -582,98 +477,201 @@
         <section id="view-feed" class="tab-view hidden space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-3 h-fit">
-                    <h3 class="text-sm font-black">🔥 Emek &amp; Anlık Yaşam Paylaş</h3>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-black">🔥 Emek &amp; Anlık Yaşam Paylaş</h3>
+                        <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">+35 ADZ</span>
+                    </div>
                     <select id="feed-category-select" class="w-full px-3 py-2 rounded-xl bg-[#FBF7F4] border text-xs font-bold">
                         <option value="💪 Spor / Antrenman">💪 Spor / Antrenman</option>
-                        <option value="🍳 Yemek &amp; Mutfak">🍳 Yemek &amp; Mutfak</option>
+                        <option value="🍳 Yemek & Mutfak">🍳 Yemek &amp; Mutfak</option>
                         <option value="🎸 Müzisyen / Sahne">🎸 Müzisyen / Sahne</option>
+                        <option value="✂️ Terzi & El Emeği">✂️ Terzi &amp; El Emeği</option>
+                        <option value="🛵 Kurye / Yolda">🛵 Kurye / Yolda</option>
                         <option value="🐾 Pati Dostları">🐾 Pati Dostları</option>
                     </select>
-                    <textarea id="feed-post-text" rows="3" placeholder="Şu an ne yapıyorsun? Paylaş (+35 ADZ)..." class="w-full px-3 py-2 rounded-xl bg-[#FBF7F4] border text-xs font-semibold"></textarea>
-                    <button onclick="publishFeedPost()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#E05A36] to-[#F59E0B] text-white text-xs font-black shadow-lg cursor-pointer">🚀 Akışta Yayınla (+35 ADZ)</button>
+                    <textarea id="feed-post-text" rows="3" placeholder="Şu an ne yapıyorsun? Paylaş..." class="w-full px-3 py-2 rounded-xl bg-[#FBF7F4] border text-xs font-semibold"></textarea>
+                    <button onclick="publishFeedPost()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#E05A36] to-[#F59E0B] text-white text-xs font-black shadow-lg cursor-pointer">
+                        🚀 Akışta Yayınla (+35 ADZ)
+                    </button>
                 </div>
                 <div id="social-feed-container" class="lg:col-span-7 space-y-3"></div>
             </div>
         </section>
 
-        <!-- 6. SEKME: GARAJ & VİRAL GÖREVLER -->
+        <!-- 6. SEKME: GARAJ & GÖREVLER -->
         <section id="view-garage" class="tab-view hidden space-y-5">
             <div class="bg-white rounded-3xl p-5 border border-[#1C1917]/10 shadow-sm space-y-4">
-                <h3 class="text-base font-black">🔓 Garaj Ödül &amp; 3D Araç Kilidi Görevleri</h3>
+                <h3 class="text-base font-black">🔓 Garaj Ödül &amp; 3D Araç Kilidi Rehberi</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                     <button onclick="copyInviteLink()" class="p-4 rounded-2xl bg-[#FBF7F4] hover:bg-amber-50 border text-left space-y-1 cursor-pointer">
                         <div class="font-black text-[#E05A36]">1. 📢 Arkadaşını Davet Et</div>
-                        <div class="text-[11px] text-[#1C1917]/70">+150 ADZ • Linki Kopyala</div>
+                        <div class="text-[10px] font-black text-emerald-700">+150 ADZ • Linki Kopyala</div>
                     </button>
                     <button onclick="shareWhatsAppStory()" class="p-4 rounded-2xl bg-[#FBF7F4] hover:bg-emerald-50 border text-left space-y-1 cursor-pointer">
                         <div class="font-black text-emerald-700">2. 📱 WhatsApp'ta Paylaş</div>
-                        <div class="text-[11px] text-[#1C1917]/70">+75 ADZ • Hemen Paylaş</div>
+                        <div class="text-[10px] font-black text-emerald-700">+75 ADZ • Hemen Paylaş</div>
                     </button>
-                    <button onclick="addPoints(50); showToast('Görev tamamlandı! (+50 ADZ)', '❤️')" class="p-4 rounded-2xl bg-[#FBF7F4] hover:bg-rose-50 border text-left space-y-1 cursor-pointer">
-                        <div class="font-black text-rose-700">3. ❤️ Akışı Destekle</div>
-                        <div class="text-[11px] text-[#1C1917]/70">+50 ADZ • Tamamla</div>
+                    <button onclick="addPoints(50); showToast('Akış destekleme görevi tamamlandı! (+50 ADZ)', '❤️')" class="p-4 rounded-2xl bg-[#FBF7F4] hover:bg-rose-50 border text-left space-y-1 cursor-pointer">
+                        <div class="font-black text-rose-700">3. ❤️ Paylaşım Destekle</div>
+                        <div class="text-[10px] font-black text-emerald-700">+50 ADZ • Tamamla</div>
                     </button>
                     <button onclick="addPoints(100); switchTab('street')" class="p-4 rounded-2xl bg-[#FBF7F4] hover:bg-cyan-50 border text-left space-y-1 cursor-pointer">
                         <div class="font-black text-cyan-700">4. 📸 Sokağını Paylaş</div>
-                        <div class="text-[11px] text-[#1C1917]/70">+100 ADZ • Başla</div>
+                        <div class="text-[10px] font-black text-emerald-700">+100 ADZ • Şimdi Başla</div>
                     </button>
                 </div>
             </div>
         </section>
-
     </main>
 
     <script>
-        let points = parseInt(localStorage.getItem('adz_points') || '450', 10), uploadedStreetDataUrl = null, threeScene, threeCamera, threeRenderer, streetGroup;
-        const savedStreets = [
-            { name: 'Kurtuluş Sefa Meydanı Sokağı', density: 8, color: 0xf59e0b }
-        ];
-        const garageDone = { invite: false, share: false, like: false, street: false };
-        document.getElementById('adz-points').textContent = points;
+        let points = 450;
+        let uploadedStreetDataUrl = null;
+        let threeScene, threeCamera, threeRenderer, threeBox;
 
         function addPoints(n) {
             points += n;
-            localStorage.setItem('adz_points', String(points));
-            document.getElementById('adz-points').textContent = points;
+            const el = document.getElementById('adz-points');
+            if (el) el.textContent = points;
         }
-        function enterWorld(tab) { document.getElementById('landing-page').classList.add('hidden'); if (tab) switchTab(tab); }
-        function showLandingPage() { document.getElementById('landing-page').classList.remove('hidden'); }
-        function openPitchModal() { document.getElementById('pitch-modal').classList.remove('hidden'); }
-        function closePitchModal() { document.getElementById('pitch-modal').classList.add('hidden'); }
-        function openUpdatesModal() { document.getElementById('updates-modal').classList.remove('hidden'); }
-        function closeUpdatesModal() { document.getElementById('updates-modal').classList.add('hidden'); }
-        function openHelpModal() { document.getElementById('help-modal').classList.remove('hidden'); }
-        function closeHelpModal() { document.getElementById('help-modal').classList.add('hidden'); }
-        function openOwnerPlaylist() {
-            document.getElementById('jukebox-player').src = 'https://www.youtube.com/embed/4RvftORaOmg?list=PLR7ZEDeyaxAc&autoplay=1';
-            document.getElementById('jukebox-now-playing').textContent = 'Şimdi Çalıyor: @ADZ-77-7 Resmi YouTube Listesi';
-            showToast('Kendi YouTube çalma listeniz açıldı!', '👑');
+
+        // Müzik Kutusu (Telifsiz MP3/Ses + YouTube Liste)
+        const jukeboxLibrary = [
+            { title: '@ADZ-77-7 Resmi Liste', genre: 'pop', lang: 'TR', badge: '👑 Resmi • 🇹🇷 TR', type: 'yt', embed: '4RvftORaOmg?list=PLR7ZEDeyaxAc' },
+            { title: 'SoundHelix Song 1 (Ücretsiz MP3)', genre: 'pop', lang: 'INST', badge: '🎵 MP3 • 🎶 INST', type: 'mp3', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+            { title: 'SoundHelix Song 2 (Enerjik MP3)', genre: 'rap', lang: 'INST', badge: '🎤 MP3 • 🎶 INST', type: 'mp3', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+            { title: 'SoundHelix Song 3 (Chill MP3)', genre: 'lofi', lang: 'INST', badge: '☕ MP3 • 🎶 INST', type: 'mp3', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+            { title: 'SoundHelix Song 4 (Rock MP3)', genre: 'rock', lang: 'INST', badge: '🎸 MP3 • 🎶 INST', type: 'mp3', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+            { title: 'SoundHelix Song 5 (Akustik MP3)', genre: 'anadolu', lang: 'INST', badge: '🇹🇷 MP3 • 🎶 INST', type: 'mp3', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+            { title: 'Lofi Hip Hop Radio', genre: 'lofi', lang: 'INST', badge: '☕ Lo-Fi • 🎶 INST', type: 'yt', embed: 'jfKfPfyJRdk' },
+            { title: 'Synthwave / Chill Mix', genre: 'pop', lang: 'INST', badge: '🔥 Pop/Synth • 🎶 INST', type: 'yt', embed: '4xDzrJKXOOY' },
+            { title: 'Acoustic Guitar Sessions', genre: 'anadolu', lang: 'INST', badge: '🇹🇷 Akustik • 🎶 INST', type: 'yt', embed: '5qap5aO4i9A' },
+            { title: 'Indie Rock Instrumental', genre: 'rock', lang: 'EN', badge: '🎸 Rock • 🇬🇧 EN', type: 'yt', embed: 'DWcJFNfaw9c' },
+            { title: 'Latin Urban Beats', genre: 'rap', lang: 'ES', badge: '🎤 Rap • 🇪🇸 ES', type: 'yt', embed: 'hHW1oY26kxQ' }
+        ];
+
+        function playJukeboxItem(idx) {
+            const s = jukeboxLibrary[idx];
+            if (!s) return;
+            const yt = document.getElementById('jukebox-player');
+            let audio = document.getElementById('jukebox-mp3-audio');
+            if (!audio && yt && yt.parentNode) {
+                audio = document.createElement('audio');
+                audio.id = 'jukebox-mp3-audio';
+                audio.controls = true;
+                audio.className = 'w-full mt-2';
+                yt.parentNode.after(audio);
+            }
+            if (s.type === 'mp3') {
+                if (audio) {
+                    audio.classList.remove('hidden');
+                    audio.src = s.url;
+                    audio.play().catch(() => {});
+                }
+                showToast('Çalıyor (MP3): ' + s.title, '🎵');
+            } else {
+                if (audio) { audio.pause(); audio.classList.add('hidden'); }
+                if (yt) yt.src = 'https://www.youtube.com/embed/' + s.embed + '?autoplay=1';
+                showToast('Çalıyor: ' + s.title, '🎬');
+            }
         }
+
+        function renderJukeboxLibrary() {
+            const g = document.getElementById('jukebox-genre-filter')?.value || 'all';
+            const l = document.getElementById('jukebox-lang-filter')?.value || 'all';
+            const grid = document.getElementById('jukebox-library-grid');
+            if (!grid) return;
+            grid.innerHTML = jukeboxLibrary
+                .map((s, idx) => ({ s, idx }))
+                .filter(({ s }) => (g === 'all' || s.genre === g) && (l === 'all' || s.lang === l))
+                .map(({ s, idx }) => `
+                    <button onclick="playJukeboxItem(${idx})" class="p-3 rounded-2xl bg-white/10 hover:bg-amber-500/20 border border-white/15 text-left cursor-pointer space-y-1">
+                        <div class="font-black text-white truncate">${s.title}</div>
+                        <div class="text-[10px] text-amber-300 font-bold">${s.badge}</div>
+                    </button>
+                `).join('');
+        }
+
+        // 3D Avatar Tasarım Stüdyosu (Three.js)
+        let avatarScene, avatarCamera, avatarRenderer, avatarGroup, avHead, avBody, avLegL, avLegR, avHair, avGlasses;
+        function initAvatar3D() {
+            const c = document.getElementById('avatar-three-container');
+            if (!c || !window.THREE) return;
+            avatarScene = new THREE.Scene();
+            avatarScene.background = new THREE.Color(0x0b1120);
+            avatarCamera = new THREE.PerspectiveCamera(45, (c.clientWidth || 600) / (c.clientHeight || 410), 0.1, 100);
+            avatarCamera.position.set(0, 1.5, 4.8);
+            avatarRenderer = new THREE.WebGLRenderer({ antialias: true });
+            avatarRenderer.setSize(c.clientWidth || 600, c.clientHeight || 410);
+            c.innerHTML = '';
+            c.appendChild(avatarRenderer.domElement);
+
+            const dl = new THREE.DirectionalLight(0xffffff, 1.3);
+            dl.position.set(4, 8, 6);
+            avatarScene.add(dl);
+            avatarScene.add(new THREE.AmbientLight(0xffffff, 0.7));
+            avatarScene.add(new THREE.GridHelper(8, 8, 0x38bdf8, 0x1e293b));
+
+            avatarGroup = new THREE.Group();
+            avHead = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 0.65), new THREE.MeshStandardMaterial({ color: 0xf1c27d }));
+            avHead.position.y = 2.05;
+            avHair = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.22, 0.7), new THREE.MeshStandardMaterial({ color: 0x1c1917 }));
+            avHair.position.y = 2.42;
+            avGlasses = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.16, 0.08), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+            avGlasses.position.set(0, 2.08, 0.34);
+            avGlasses.visible = false;
+            avBody = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.0, 0.45), new THREE.MeshStandardMaterial({ color: 0xe05a36 }));
+            avBody.position.y = 1.2;
+            avLegL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.75, 0.32), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+            avLegL.position.set(-0.22, 0.38, 0);
+            avLegR = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.75, 0.32), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+            avLegR.position.set(0.22, 0.38, 0);
+
+            avatarGroup.add(avHead, avHair, avGlasses, avBody, avLegL, avLegR);
+            avatarScene.add(avatarGroup);
+
+            (function anim() {
+                requestAnimationFrame(anim);
+                if (avatarGroup) avatarGroup.rotation.y += 0.01;
+                avatarRenderer.render(avatarScene, avatarCamera);
+            })();
+        }
+
+        function updateAvatar3D() {
+            if (!avHead) return;
+            avHead.material.color.set(document.getElementById('av-skin').value);
+            avHair.material.color.set(document.getElementById('av-hair').value);
+            avBody.material.color.set(document.getElementById('av-shirt').value);
+            const pants = document.getElementById('av-pants').value;
+            avLegL.material.color.set(pants);
+            avLegR.material.color.set(pants);
+            avGlasses.visible = document.getElementById('av-glasses').checked;
+        }
+
+        function saveAvatarDesign() {
+            addPoints(40);
+            showToast('3D Avatar tasarımın kaydedildi! (+40 ADZ)', '🧍');
+        }
+
+        function enterWorld(tab) {
+            document.getElementById('landing-page')?.classList.add('hidden');
+            if (tab) switchTab(tab);
+        }
+        function showLandingPage() {
+            document.getElementById('landing-page')?.classList.remove('hidden');
+        }
+        function openUpdatesModal() { enterWorld('street'); showToast('Tüm güncel modüller aktif!', '✨'); }
+        function openPitchModal() { enterWorld('ads'); showToast('Reklam & Ekonomi vitrini açıldı.', '💼'); }
 
         function showToast(msg, icon = '✅') {
             const box = document.getElementById('toast-box');
+            if (!box) return;
             document.getElementById('toast-msg').textContent = msg;
             document.getElementById('toast-icon').textContent = icon;
             box.classList.remove('hidden');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
         }
-
-        function enterWorld(tab = 'street') {
-            document.getElementById('landing-page').classList.add('hidden');
-            switchTab(tab);
-        }
-
-        function showLandingPage() {
-            document.getElementById('landing-page').classList.remove('hidden');
-        }
-
-        function openPitchModal() { document.getElementById('pitch-modal').classList.remove('hidden'); }
-        function closePitchModal() { document.getElementById('pitch-modal').classList.add('hidden'); }
-        function openUpdatesModal() { document.getElementById('updates-modal').classList.remove('hidden'); }
-        function closeUpdatesModal() { document.getElementById('updates-modal').classList.add('hidden'); }
-        function openHelpModal() { document.getElementById('help-modal').classList.remove('hidden'); }
-        function closeHelpModal() { document.getElementById('help-modal').classList.add('hidden'); }
 
         function switchTab(id) {
             document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
@@ -687,41 +685,186 @@
                 active.classList.add('tab-active');
                 active.classList.remove('bg-white/10', 'text-white');
             }
-            if (id === 'street' && !threeInitialized) {
-                setTimeout(initThreeScene, 60);
-            }
         }
 
         function selectGame(game) {
-            document.getElementById('game-panel-billiards').classList.toggle('hidden', game !== 'billiards');
-            document.getElementById('game-panel-chess').classList.toggle('hidden', game !== 'chess');
-            document.getElementById('btn-game-billiards').className = game === 'billiards'
+            document.getElementById('game-panel-billiards')?.classList.toggle('hidden', game !== 'billiards');
+            document.getElementById('game-panel-chess')?.classList.toggle('hidden', game !== 'chess');
+            const b1 = document.getElementById('btn-game-billiards');
+            const b2 = document.getElementById('btn-game-chess');
+            if (b1) b1.className = game === 'billiards'
                 ? 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer'
                 : 'px-4 py-2 rounded-xl bg-white border text-[#1C1917] text-xs font-black cursor-pointer';
-            document.getElementById('btn-game-chess').className = game === 'chess'
+            if (b2) b2.className = game === 'chess'
                 ? 'px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-black cursor-pointer'
                 : 'px-4 py-2 rounded-xl bg-white border text-[#1C1917] text-xs font-black cursor-pointer';
         }
 
-        function submitBizForm() {
-            const name = document.getElementById('biz-name').value.trim();
-            if (!name) return showToast('Lütfen işletme adını yaz.', '⚠️');
-            showToast(name + ' için pilot vitrin talebiniz alındı!', '🏪');
-            document.getElementById('biz-name').value = '';
-            document.getElementById('biz-city').value = '';
+        // Yerel HTML5 Fizik Motorlu Bilardo
+        let bBalls = [], bScore = 0, bDragging = false, bStartX = 0, bStartY = 0, bCurX = 0, bCurY = 0;
+
+        function resetBilliards() {
+            bScore = 0;
+            const scoreEl = document.getElementById('billiard-score');
+            if (scoreEl) scoreEl.textContent = bScore;
+            bBalls = [
+                { x: 180, y: 190, vx: 0, vy: 0, r: 11, color: '#ffffff', active: true, isCue: true },
+                { x: 520, y: 190, vx: 0, vy: 0, r: 11, color: '#f59e0b', active: true },
+                { x: 545, y: 175, vx: 0, vy: 0, r: 11, color: '#ef4444', active: true },
+                { x: 545, y: 205, vx: 0, vy: 0, r: 11, color: '#3b82f6', active: true },
+                { x: 570, y: 160, vx: 0, vy: 0, r: 11, color: '#a855f7', active: true },
+                { x: 570, y: 190, vx: 0, vy: 0, r: 11, color: '#111827', active: true },
+                { x: 570, y: 220, vx: 0, vy: 0, r: 11, color: '#ec4899', active: true }
+            ];
+        }
+
+        function initBilliards() {
+            const canvas = document.getElementById('billiard-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const pockets = [
+                { x: 0, y: 0 }, { x: 380, y: 0 }, { x: 760, y: 0 },
+                { x: 0, y: 380 }, { x: 380, y: 380 }, { x: 760, y: 380 }
+            ];
+            resetBilliards();
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+            }
+
+            canvas.addEventListener('mousedown', e => {
+                const p = getPos(e);
+                const cue = bBalls[0];
+                if (cue && Math.hypot(p.x - cue.x, p.y - cue.y) < 35) {
+                    bDragging = true; bStartX = cue.x; bStartY = cue.y; bCurX = p.x; bCurY = p.y;
+                }
+            });
+            canvas.addEventListener('mousemove', e => {
+                if (!bDragging) return;
+                const p = getPos(e);
+                bCurX = p.x; bCurY = p.y;
+            });
+            window.addEventListener('mouseup', () => {
+                if (!bDragging) return;
+                bDragging = false;
+                const cue = bBalls[0];
+                if (cue) {
+                    cue.vx = (bStartX - bCurX) * 0.16;
+                    cue.vy = (bStartY - bCurY) * 0.16;
+                }
+            });
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                pockets.forEach(pk => {
+                    ctx.beginPath();
+                    ctx.arc(pk.x, pk.y, 18, 0, Math.PI * 2);
+                    ctx.fillStyle = '#022c22';
+                    ctx.fill();
+                });
+
+                for (let i = 0; i < bBalls.length; i++) {
+                    const b = bBalls[i];
+                    if (!b.active) continue;
+                    b.x += b.vx;
+                    b.y += b.vy;
+                    b.vx *= 0.985;
+                    b.vy *= 0.985;
+                    if (Math.abs(b.vx) < 0.04) b.vx = 0;
+                    if (Math.abs(b.vy) < 0.04) b.vy = 0;
+
+                    if (b.x - b.r < 0 || b.x + b.r > canvas.width) { b.vx *= -0.88; b.x = Math.max(b.r, Math.min(canvas.width - b.r, b.x)); }
+                    if (b.y - b.r < 0 || b.y + b.r > canvas.height) { b.vy *= -0.88; b.y = Math.max(b.r, Math.min(canvas.height - b.r, b.y)); }
+
+                    for (let j = i + 1; j < bBalls.length; j++) {
+                        const o = bBalls[j];
+                        if (!o.active) continue;
+                        const dx = o.x - b.x, dy = o.y - b.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist > 0 && dist < b.r + o.r) {
+                            const nx = dx / dist, ny = dy / dist;
+                            const overlap = (b.r + o.r - dist) / 2;
+                            b.x -= nx * overlap; b.y -= ny * overlap;
+                            o.x += nx * overlap; o.y += ny * overlap;
+                            const dvx = b.vx - o.vx, dvy = b.vy - o.vy;
+                            const vn = dvx * nx + dvy * ny;
+                            if (vn > 0) {
+                                b.vx -= vn * nx; b.vy -= vn * ny;
+                                o.vx += vn * nx; o.vy += vn * ny;
+                            }
+                        }
+                    }
+
+                    for (const pk of pockets) {
+                        if (Math.hypot(b.x - pk.x, b.y - pk.y) < 20) {
+                            if (b.isCue) {
+                                b.x = 180; b.y = 190; b.vx = 0; b.vy = 0;
+                            } else {
+                                b.active = false;
+                                bScore += 25;
+                                addPoints(25);
+                                const scoreEl = document.getElementById('billiard-score');
+                                if (scoreEl) scoreEl.textContent = bScore;
+                                showToast('Harika atış! Top cebe girdi (+25 ADZ)', '🎱');
+                            }
+                        }
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fillStyle = b.color;
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+                    ctx.stroke();
+                }
+
+                if (bDragging && bBalls[0]) {
+                    const cue = bBalls[0];
+                    ctx.beginPath();
+                    ctx.moveTo(cue.x, cue.y);
+                    ctx.lineTo(cue.x + (bStartX - bCurX) * 1.4, cue.y + (bStartY - bCurY) * 1.4);
+                    ctx.strokeStyle = '#fde047';
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([6, 6]);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // Refleks Hedef Vurma
+        let dartScore = 0;
+        function hitDartTarget() {
+            dartScore += 10;
+            addPoints(10);
+            const el = document.getElementById('dart-score');
+            if (el) el.textContent = dartScore;
+            const target = document.getElementById('dart-target');
+            if (target) {
+                target.style.top = (10 + Math.random() * 70) + '%';
+                target.style.left = (10 + Math.random() * 75) + '%';
+            }
         }
 
         // Three.js 3D Sokak Sahnesi
         function initThreeScene() {
             const container = document.getElementById('three-container');
             if (!container || !window.THREE) return;
-            threeInitialized = true;
             threeScene = new THREE.Scene();
             threeScene.background = new THREE.Color(0x0b1120);
-            threeCamera = new THREE.PerspectiveCamera(55, (container.clientWidth || 600) / (container.clientHeight || 400), 0.1, 1000);
+            threeCamera = new THREE.PerspectiveCamera(55, (container.clientWidth || 600) / (container.clientHeight || 380), 0.1, 1000);
             threeCamera.position.set(0, 2.8, 7.5);
             threeRenderer = new THREE.WebGLRenderer({ antialias: true });
-            threeRenderer.setSize(container.clientWidth || 600, container.clientHeight || 400);
+            threeRenderer.setSize(container.clientWidth || 600, container.clientHeight || 380);
             container.innerHTML = '';
             container.appendChild(threeRenderer.domElement);
 
@@ -738,12 +881,11 @@
             threeBox.position.set(0, 1.8, -1.5);
             threeScene.add(threeBox);
 
-            function animate() {
+            (function animate() {
                 requestAnimationFrame(animate);
                 if (threeBox) threeBox.rotation.y += 0.004;
                 threeRenderer.render(threeScene, threeCamera);
-            }
-            animate();
+            })();
         }
 
         function handleStreetPhotoUpload(e) {
@@ -753,7 +895,7 @@
             reader.onload = ev => {
                 uploadedStreetDataUrl = ev.target.result;
                 addPoints(50);
-                showToast('Fotoğraf yüklendi! Şimdi "3D Sokağı İnşa Et" butonuna bas! (+50 ADZ)', '📸');
+                showToast('Fotoğraf yüklendi! Şimdi 3D Sokağı İnşa Et butonuna bas. (+50 ADZ)', '📸');
             };
             reader.readAsDataURL(file);
         }
@@ -784,110 +926,43 @@
             }, 2200);
         }
 
-        // Müzik Kutusu (20 Parça)
+        // Müzik Kutusu
         const jukeboxLibrary = [
-            { id: 't1', title: 'İstanbul Gece Pop', genre: 'pop', lang: 'TR', bpm: 120, freq: 261.6, img: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80' },
-            { id: 't2', title: 'Sokak Ritimleri Beat', genre: 'rap', lang: 'TR', bpm: 92, freq: 146.8, img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80' },
-            { id: 't3', title: 'Boğaz Sabah Cazı', genre: 'lofi', lang: 'INST', bpm: 78, freq: 220.0, img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80' },
-            { id: 't4', title: 'Anadolu Akustik', genre: 'anadolu', lang: 'TR', bpm: 96, freq: 246.9, img: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=300&q=80' },
-            { id: 't5', title: 'Neon Pop Pulse', genre: 'pop', lang: 'EN', bpm: 124, freq: 293.7, img: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80' },
-            { id: 't6', title: 'Midnight Lo-Fi Coffee', genre: 'lofi', lang: 'EN', bpm: 74, freq: 196.0, img: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=300&q=80' },
-            { id: 't7', title: 'Sahil Latin Pop', genre: 'pop', lang: 'ES', bpm: 110, freq: 329.6, img: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=300&q=80' },
-            { id: 't8', title: 'Alternatif Garaj Rock', genre: 'rock', lang: 'TR', bpm: 132, freq: 164.8, img: 'https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=300&q=80' },
-            { id: 't9', title: 'Boom Bap Freestyle', genre: 'rap', lang: 'EN', bpm: 90, freq: 130.8, img: 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=300&q=80' },
-            { id: 't10', title: 'Yağmurlu Piyano', genre: 'lofi', lang: 'INST', bpm: 70, freq: 261.6, img: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=300&q=80' },
-            { id: 't11', title: 'Ege Esintisi Mix', genre: 'anadolu', lang: 'TR', bpm: 102, freq: 277.2, img: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=300&q=80' },
-            { id: 't12', title: 'City Drive Synth', genre: 'pop', lang: 'INST', bpm: 118, freq: 233.1, img: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=300&q=80' },
-            { id: 't13', title: 'Madrid Sunset Rap', genre: 'rap', lang: 'ES', bpm: 95, freq: 155.6, img: 'https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?auto=format&fit=crop&w=300&q=80' },
-            { id: 't14', title: 'Electric Guitar Solo', genre: 'rock', lang: 'EN', bpm: 138, freq: 174.6, img: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=300&q=80' },
-            { id: 't15', title: 'Kapadokya Chill', genre: 'anadolu', lang: 'INST', bpm: 84, freq: 207.7, img: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=300&q=80' },
-            { id: 't16', title: 'Yaz Akşamı Pop', genre: 'pop', lang: 'TR', bpm: 122, freq: 311.1, img: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=300&q=80' },
-            { id: 't17', title: 'Deep Focus Lo-Fi', genre: 'lofi', lang: 'INST', bpm: 76, freq: 185.0, img: 'https://images.unsplash.com/photo-1445985543470-41fba5c3144a?auto=format&fit=crop&w=300&q=80' },
-            { id: 't18', title: 'Anadolu Rock Ruhu', genre: 'rock', lang: 'TR', bpm: 126, freq: 196.0, img: 'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=300&q=80' },
-            { id: 't19', title: 'Fiesta Urbana', genre: 'pop', lang: 'ES', bpm: 114, freq: 349.2, img: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=300&q=80' },
-            { id: 't20', title: 'Kadıköy Underground', genre: 'rap', lang: 'TR', bpm: 94, freq: 138.6, img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80' }
+            { title: '@ADZ-77-7 Resmi Liste', genre: 'pop', lang: 'TR', badge: '👑 Resmi • 🇹🇷 TR', embed: '4RvftORaOmg?list=PLR7ZEDeyaxAc' },
+            { title: 'Lofi Hip Hop Radio', genre: 'lofi', lang: 'INST', badge: '☕ Lo-Fi • 🎶 INST', embed: 'jfKfPfyJRdk' },
+            { title: 'Synthwave / Chill Mix', genre: 'pop', lang: 'INST', badge: '🔥 Pop/Synth • 🎶 INST', embed: '4xDzrJKXOOY' },
+            { title: 'Acoustic Guitar Sessions', genre: 'anadolu', lang: 'INST', badge: '🇹🇷 Akustik • 🎶 INST', embed: '5qap5aO4i9A' },
+            { title: 'Indie Rock Instrumental', genre: 'rock', lang: 'EN', badge: '🎸 Rock • 🇬🇧 EN', embed: 'DWcJFNfaw9c' },
+            { title: 'Latin Urban Beats', genre: 'rap', lang: 'ES', badge: '🎤 Rap • 🇪🇸 ES', embed: 'hHW1oY26kxQ' }
         ];
 
-        function stopSynth() {
-            clearInterval(synthTimer);
-            synthTimer = null;
-            isPlaying = false;
-            document.getElementById('jukebox-play-btn').textContent = '▶ Çal';
-            document.getElementById('jukebox-eq-overlay').classList.add('hidden');
-        }
-
-        function playTrackByIndex(idx) {
-            currentTrackIndex = (idx + jukeboxLibrary.length) % jukeboxLibrary.length;
-            const s = jukeboxLibrary[currentTrackIndex];
-            stopSynth();
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            isPlaying = true;
-            document.getElementById('jukebox-now-playing').textContent = s.title;
-            document.getElementById('jukebox-now-sub').textContent = `${s.genre.toUpperCase()} • ${s.lang} • ${s.bpm} BPM`;
-            document.getElementById('jukebox-cover-img').src = s.img;
-            document.getElementById('jukebox-play-btn').textContent = '⏸ Durdur';
-            document.getElementById('jukebox-eq-overlay').classList.remove('hidden');
-
-            const intervalMs = Math.round((60 / s.bpm) * 1000);
-            let step = 0;
-            const notes = [1, 1.25, 1.5, 1.125];
-            synthTimer = setInterval(() => {
-                if (!audioCtx) return;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = s.genre === 'rock' ? 'sawtooth' : (s.genre === 'lofi' ? 'sine' : 'triangle');
-                osc.frequency.value = s.freq * notes[step % notes.length];
-                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.36);
-                step++;
-            }, intervalMs);
-        }
-
-        function toggleJukeboxPlay() { isPlaying ? stopSynth() : playTrackByIndex(currentTrackIndex); }
-        function playNextTrack() { playTrackByIndex(currentTrackIndex + 1); }
-        function playPrevTrack() { playTrackByIndex(currentTrackIndex - 1); }
-        function playRandomTrack() { playTrackByIndex(Math.floor(Math.random() * jukeboxLibrary.length)); }
-
-        function openOwnerYouTubePlaylist() {
-            stopSynth();
-            const wrap = document.getElementById('jukebox-yt-wrapper');
-            const frame = document.getElementById('jukebox-yt-iframe');
-            wrap.classList.remove('hidden');
-            frame.src = 'https://www.youtube.com/embed/4RvftORaOmg?list=PLR7ZEDeyaxAc';
-            showToast('@ADZ-77-7 YouTube listeniz açıldı!', '👑');
-        }
-
         function renderJukeboxLibrary() {
-            const g = document.getElementById('jukebox-genre-filter').value;
-            const l = document.getElementById('jukebox-lang-filter').value;
-            const list = jukeboxLibrary.filter(x => (g === 'all' || x.genre === g) && (l === 'all' || x.lang === l));
-            document.getElementById('jukebox-library-grid').innerHTML = list.length
-                ? list.map(s => {
-                    const idx = jukeboxLibrary.indexOf(s);
-                    return `<button onclick="playTrackByIndex(${idx})" class="p-3 rounded-2xl bg-white/10 hover:bg-amber-500/20 border border-white/15 text-left flex items-center gap-3 cursor-pointer">
-                        <img src="${s.img}" class="w-10 h-10 rounded-xl object-cover shrink-0" alt="${s.title}" />
-                        <div class="min-w-0">
-                            <div class="font-black text-white truncate">${s.title}</div>
-                            <div class="text-[10px] text-amber-300 font-bold">${s.genre.toUpperCase()} • ${s.lang}</div>
-                        </div>
-                    </button>`;
-                }).join('')
-                : '<div class="col-span-full text-center text-white/60 py-4">Bu filtreye uygun parça bulunamadı.</div>';
+            const g = document.getElementById('jukebox-genre-filter')?.value || 'all';
+            const l = document.getElementById('jukebox-lang-filter')?.value || 'all';
+            const grid = document.getElementById('jukebox-library-grid');
+            if (!grid) return;
+            grid.innerHTML = jukeboxLibrary
+                .filter(s => (g === 'all' || s.genre === g) && (l === 'all' || s.lang === l))
+                .map(s => `
+                    <button onclick="document.getElementById('jukebox-player').src='https://www.youtube.com/embed/${s.embed}'" class="p-3 rounded-2xl bg-white/10 hover:bg-amber-500/20 border border-white/15 text-left cursor-pointer space-y-1">
+                        <div class="font-black text-white truncate">${s.title}</div>
+                        <div class="text-[10px] text-amber-300 font-bold">${s.badge}</div>
+                    </button>
+                `).join('');
         }
 
+        // Akış Paylaşımı
         function publishFeedPost() {
-            const txt = document.getElementById('feed-post-text').value.trim();
-            const cat = document.getElementById('feed-category-select').value;
-            if (!txt) return showToast('Önce bir şeyler yaz kanka!', '⚠️');
+            const txt = document.getElementById('feed-post-text')?.value.trim();
+            if (!txt) return showToast('Önce bir şeyler yaz!', '⚠️');
+            const cat = document.getElementById('feed-category-select')?.value || '🔥 Akış';
             const box = document.getElementById('social-feed-container');
-            const card = document.createElement('div');
-            card.className = 'bg-white rounded-3xl p-4 border border-[#1C1917]/10 shadow-sm space-y-2';
-            card.innerHTML = `<div class="flex items-center justify-between text-[11px] font-black"><span class="text-[#E05A36]">${cat}</span><span class="text-[#1C1917]/50">Az önce</span></div><p class="text-xs font-semibold text-[#1C1917]">${txt.replace(/</g, '&lt;')}</p>`;
-            box.prepend(card);
+            if (box) {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-4 border border-[#1C1917]/10 shadow-sm space-y-2';
+                card.innerHTML = `<div class="flex items-center justify-between text-[11px] font-black"><span class="text-[#E05A36]">${cat}</span><span class="text-[#1C1917]/50">Az önce</span></div><p class="text-xs font-semibold text-[#1C1917]">${txt.replace(/</g, '&lt;')}</p>`;
+                box.prepend(card);
+            }
             document.getElementById('feed-post-text').value = '';
             addPoints(35);
             showToast('Paylaşımın yayınlandı! (+35 ADZ)', '🚀');
@@ -901,10 +976,15 @@
 
         function shareWhatsAppStory() {
             addPoints(75);
-            window.open('https://wa.me/?text=' + encodeURIComponent('ADZ: TERRA dünyasına katıl! ' + window.location.href), '_blank');
+            window.open('https://wa.me/?text=' + encodeURIComponent('ADZ: TERRA 3D Dünyasına katıl! ' + window.location.href), '_blank');
         }
 
-        renderJukeboxLibrary();
+        window.addEventListener('load', () => {
+            initThreeScene();
+            initAvatar3D();
+            initBilliards();
+            renderJukeboxLibrary();
+        });
     </script>
 </body>
 </html>
