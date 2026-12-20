@@ -567,48 +567,57 @@
 
         <!-- 4. SEKME: MÜZİK KUTUSU -->
         <section id="view-jukebox" class="tab-view hidden space-y-4">
-            <div class="bg-[#0B1120] text-white rounded-3xl p-5 border border-amber-400/40 shadow-xl space-y-4">
+            <div class="bg-[#0B1120] text-white rounded-3xl p-5 border border-amber-400/40 shadow-xl space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-base font-black text-amber-300">🎵 @ADZ-77-7 Telifsiz MP3 Müzik Kutusu (16 Çeşit)</h3>
-                        <p class="text-[11px] text-white/70">Doğrudan tarayıcıda çalan telifsiz MP3 kütüphanesi: tarz seç, çal veya çalma sırasına ekle.</p>
+                        <h3 class="text-base font-black text-amber-300">🎵 @ADZ-77-7 Ücretsiz Müzik &amp; Video Merkezi</h3>
+                        <p class="text-[11px] text-white/75">ADZ: TERRA'yı kapatmadan dev ücretsiz/telifsiz müzik portallarını yeni sekmede aç veya aşağıdaki canlı yayınlardan birini doğrudan sitede izle/dinle.</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <select id="jukebox-genre-filter" onchange="renderJukeboxLibrary()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-white">
-                            <option value="all" class="text-black">Tüm Tarzlar (16)</option>
-                            <option value="pop" class="text-black">🔥 Pop / Elektronik</option>
-                            <option value="rap" class="text-black">🎤 Beat / Urban</option>
-                            <option value="lofi" class="text-black">☕ Chill / Lo-Fi</option>
-                            <option value="rock" class="text-black">🎸 Rock / Enerjik</option>
-                            <option value="anadolu" class="text-black">🎶 Akustik / Ambient</option>
-                        </select>
-                        <select id="jukebox-lang-filter" onchange="renderJukeboxLibrary()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-white">
-                            <option value="all" class="text-black">Tüm Kategoriler</option>
-                            <option value="INST" class="text-black">🎶 Enstrümantal (MP3)</option>
-                        </select>
-                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black">🎧 Sınırsız Seçenek • Telifsiz &amp; Canlı</span>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div class="lg:col-span-8 bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div id="jukebox-now-playing" class="text-xs sm:text-sm font-black text-cyan-300">Hazır: Bir MP3 parça seç ve çal</div>
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="prevJukeboxTrack()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-black cursor-pointer">⏮ Önceki</button>
-                                <button type="button" onclick="toggleJukeboxPlay()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-[#1C1917] text-xs font-black cursor-pointer">⏯ Oynat/Duraklat</button>
-                                <button type="button" onclick="nextJukeboxTrack()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-black cursor-pointer">⏭ Sonraki</button>
-                            </div>
+
+                <!-- DIŞ ÜCRETSİZ & TELİFSİZ MÜZİK PORTALLARI (YENİ SEKMEDE AÇILIR) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <a href="https://pixabay.com/music/" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 space-y-1 transition block">
+                        <div class="font-black text-emerald-300">🎼 Pixabay Music</div>
+                        <div class="text-[11px] text-white/70">On binlerce ücretsiz, telifsiz şarkı ve beat.</div>
+                        <div class="text-[10px] font-black text-amber-300">Yeni Sekmede Aç ↗ (+15 ADZ)</div>
+                    </a>
+                    <a href="https://www.jamendo.com/start" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 space-y-1 transition block">
+                        <div class="font-black text-cyan-300">📻 Jamendo Radio</div>
+                        <div class="text-[11px] text-white/70">Dünya çapında ücretsiz bağımsız sanatçı radyoları.</div>
+                        <div class="text-[10px] font-black text-amber-300">Yeni Sekmede Aç ↗ (+15 ADZ)</div>
+                    </a>
+                    <a href="https://www.youtube.com/results?search_query=no+copyright+music+live+radio" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 space-y-1 transition block">
+                        <div class="font-black text-rose-300">▶️ YouTube Telifsiz Canlı</div>
+                        <div class="text-[11px] text-white/70">Video klipler ve 7/24 canlı müzik yayınları.</div>
+                        <div class="text-[10px] font-black text-amber-300">Yeni Sekmede Aç ↗ (+15 ADZ)</div>
+                    </a>
+                    <a href="https://soundcloud.com/discover" target="_blank" rel="noopener" onclick="addPoints(15)" class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 space-y-1 transition block">
+                        <div class="font-black text-orange-300">🔥 SoundCloud Keşfet</div>
+                        <div class="text-[11px] text-white/70">Trend remixler, DJ setleri ve yeni parçalar.</div>
+                        <div class="text-[10px] font-black text-amber-300">Yeni Sekmede Aç ↗ (+15 ADZ)</div>
+                    </a>
+                </div>
+
+                <!-- SİTE İÇİ CANLI RADYO & VİDEO OYNATICI (ADZ: TERRA'DAN ÇIKMADAN) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+                    <div class="lg:col-span-8 space-y-2">
+                        <div class="aspect-video w-full max-h-64 rounded-2xl overflow-hidden border border-white/15 bg-black">
+                            <iframe id="jukebox-live-player" class="w-full h-full border-0" src="https://www.youtube.com/embed/jfKfPfyJRdk" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                         </div>
-                        <audio id="jukebox-audio" controls class="w-full rounded-xl" preload="none"></audio>
+                        <div id="jukebox-now-playing" class="text-xs font-bold text-cyan-300">Şimdi Çalıyor: ☕ Lofi Girl — 7/24 Chill &amp; Ders/Çalışma Radyosu</div>
                     </div>
                     <div class="lg:col-span-4 bg-white/5 rounded-2xl p-3 border border-white/10 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <div class="text-xs font-black text-amber-300">📃 Çalma Sırası</div>
-                            <button type="button" onclick="clearJukeboxQueue()" class="text-[10px] text-rose-300 hover:underline font-bold cursor-pointer">Temizle</button>
+                        <div class="text-xs font-black text-amber-300">📡 Hızlı Canlı Kanallar</div>
+                        <div class="space-y-1.5 text-[11px]">
+                            <button type="button" onclick="setLiveJukebox('jfKfPfyJRdk', '☕ Lofi Girl — 7/24 Chill Radyo')" class="w-full text-left px-3 py-2 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-[#1C1917] font-bold cursor-pointer transition">☕ Lofi Girl (7/24 Chill)</button>
+                            <button type="button" onclick="setLiveJukebox('4xDzrJKXOOY', '🌌 Synthwave Radio — Neon &amp; Gece')" class="w-full text-left px-3 py-2 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-[#1C1917] font-bold cursor-pointer transition">🌌 Synthwave / Elektronik</button>
+                            <button type="button" onclick="setLiveJukebox('Dx5qFachd3A', '🎹 Gece Caz &amp; Piyano Radyosu')" class="w-full text-left px-3 py-2 rounded-xl bg-white/10 hover:bg-emerald-400 hover:text-[#1C1917] font-bold cursor-pointer transition">🎹 Gece Caz &amp; Piyano</button>
+                            <button type="button" onclick="setLiveJukebox('5qap5aO4i9A', '🎸 Akustik &amp; Kafe Atmosferi')" class="w-full text-left px-3 py-2 rounded-xl bg-white/10 hover:bg-rose-400 hover:text-[#1C1917] font-bold cursor-pointer transition">🎸 Akustik &amp; Kafe</button>
                         </div>
-                        <div id="jukebox-queue" class="space-y-1.5 text-[11px] text-white/80 max-h-40 overflow-y-auto"></div>
                     </div>
                 </div>
-                <div id="jukebox-library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
             </div>
         </section>
 
@@ -1280,11 +1289,13 @@
             document.getElementById('jukebox-now-playing').textContent = `Şimdi Çalıyor: ${track.title} (${track.badge})`;
         }
 
-        function toggleJukeboxPlay() {
-            const audio = document.getElementById('jukebox-audio');
-            if (!audio) return;
-            if (!audio.src) return playTrack(jukeboxLibrary[0], 0);
-            audio.paused ? audio.play().catch(() => {}) : audio.pause();
+        function setLiveJukebox(videoId, label) {
+            const player = document.getElementById('jukebox-live-player');
+            const now = document.getElementById('jukebox-now-playing');
+            if (player) player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            if (now) now.textContent = `Şimdi Çalıyor: ${label}`;
+            addPoints(10);
+            showToast(`${label} açıldı! (+10 ADZ)`, '🎵');
         }
 
         function nextJukeboxTrack() {
@@ -1318,9 +1329,13 @@
         }
 
         function renderJukeboxLibrary() {
-            const g = document.getElementById('jukebox-genre-filter').value, l = document.getElementById('jukebox-lang-filter').value;
+            const genreEl = document.getElementById('jukebox-genre-filter');
+            const langEl = document.getElementById('jukebox-lang-filter');
+            const gridEl = document.getElementById('jukebox-library-grid');
+            if (!genreEl || !langEl || !gridEl) return;
+            const g = genreEl.value, l = langEl.value;
             renderQueue();
-            document.getElementById('jukebox-library-grid').innerHTML = jukeboxLibrary
+            gridEl.innerHTML = jukeboxLibrary
                 .map((s, idx) => ({ s, idx }))
                 .filter(({ s }) => (g === 'all' || s.genre === g) && (l === 'all' || s.lang === l))
                 .map(({ s, idx }) => `
@@ -1498,7 +1513,6 @@
             document.getElementById('adz-points').textContent = points;
             syncGarageUI();
             initThreeScene();
-            renderJukeboxLibrary();
             renderSocialFeed();
             renderSquareEvents();
         });
