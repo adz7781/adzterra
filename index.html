@@ -6,6 +6,7 @@
     <title>ADZ: TERRA — 3D Dünya, Yerel Esnaf &amp; Oyun Platformu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -321,6 +322,17 @@
                 <button type="button" onclick="runAI3DStreetBuild()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#1C1917] to-[#0F172A] text-amber-300 text-xs font-black shadow-lg cursor-pointer hover:scale-[1.02] transition">
                     🏗️ Sokağı İnşa Et &amp; Sahneye Oturt
                 </button>
+                <div class="pt-3 border-t border-stone-200 space-y-2">
+                    <div class="text-[11px] font-black text-cyan-800">🌐 Dış 3D Model (.GLB) Sokak Yükle</div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[10px] font-black">
+                        <a href="https://www.meshy.ai/" target="_blank" rel="noopener" class="py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-900 text-center">Meshy 3D Üret ↗</a>
+                        <a href="https://sketchfab.com/features/free-3d-models" target="_blank" rel="noopener" class="py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-center">Sketchfab Ücretsiz ↗</a>
+                    </div>
+                    <label class="block w-full py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-center text-[11px] font-black cursor-pointer">
+                        📦 .GLB Bina / Sokak Dosyası Yükle
+                        <input type="file" accept=".glb,.gltf" class="hidden" onchange="loadCustomStreetGLB(event)" />
+                    </label>
+                </div>
                 <div class="pt-2 border-t border-stone-200 space-y-1.5">
                     <div class="text-[11px] font-black text-stone-700">📌 İnşa Edilmiş Sokaklar</div>
                     <div id="saved-streets-list" class="flex flex-wrap gap-1.5 text-[11px]"></div>
@@ -373,6 +385,21 @@
                 <button type="button" onclick="saveAvatarToProfile()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 text-white text-xs font-black shadow-lg cursor-pointer">
                     💾 Karakterimi Kaydet (+35 ADZ)
                 </button>
+                <div class="pt-3 border-t border-stone-200 space-y-2">
+                    <div class="text-[11px] font-black text-cyan-800">🚀 Gerçekçi Tam Boy Avatar Üret &amp; Yükle (.GLB)</div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[10px] font-black">
+                        <a href="https://readyplayer.me/avatar" target="_blank" rel="noopener" onclick="addPoints(20)" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-center">Ready Player Me ↗</a>
+                        <a href="https://avaturn.me/" target="_blank" rel="noopener" onclick="addPoints(20)" class="py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-center">Avaturn 3D ↗</a>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <input id="av-glb-url" type="url" placeholder="Ready Player Me .glb linki..." class="flex-1 px-2.5 py-2 rounded-xl bg-[#FBF7F4] border text-[11px] font-bold" />
+                        <button type="button" onclick="loadAvatarGLBFromUrl()" class="px-3 py-2 rounded-xl bg-[#1C1917] text-amber-300 text-[11px] font-black cursor-pointer">Yükle</button>
+                    </div>
+                    <label class="block w-full py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-center text-[11px] font-black cursor-pointer">
+                        📦 Bilgisayardan .GLB Avatar Seç
+                        <input type="file" accept=".glb,.gltf" class="hidden" onchange="loadAvatarGLBFromFile(event)" />
+                    </label>
+                </div>
             </div>
             <div class="lg:col-span-8 relative bg-[#0B1120] rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-2xl min-h-[460px]">
                 <div id="avatar-three-container" class="w-full h-[460px] cursor-grab active:cursor-grabbing"></div>
@@ -1095,6 +1122,58 @@
         function saveAvatarToProfile() {
             addPoints(35);
             showToast('3D karakterin kaydedildi! (+35 ADZ)', '💾');
+        }
+
+        function applyGLBToAvatarScene(sourceUrl, label) {
+            if (typeof THREE.GLTFLoader === 'undefined' || !avatarScene) {
+                showToast('3D GLB yükleyici hazır değil, sayfayı yenile.', '⚠️');
+                return;
+            }
+            const loader = new THREE.GLTFLoader();
+            loader.load(sourceUrl, gltf => {
+                if (avatarGroup) avatarScene.remove(avatarGroup);
+                avatarGroup = gltf.scene;
+                avatarGroup.scale.set(1.65, 1.65, 1.65);
+                avatarGroup.position.set(0, -1.1, 0);
+                avatarScene.add(avatarGroup);
+                addPoints(50);
+                showToast(`${label} 3D stüdyoya yüklendi! (+50 ADZ)`, '🧬');
+            }, undefined, () => {
+                showToast('GLB dosyası yüklenemedi. Geçerli bir .glb linki/dosyası seç.', '⚠️');
+            });
+        }
+
+        function loadAvatarGLBFromUrl() {
+            const url = document.getElementById('av-glb-url')?.value.trim();
+            if (!url) return showToast('Önce bir .glb linki yapıştır!', '⚠️');
+            applyGLBToAvatarScene(url, 'Özel Avatar');
+        }
+
+        function loadAvatarGLBFromFile(e) {
+            const f = e?.target?.files?.[0];
+            if (!f) return;
+            const blobUrl = URL.createObjectURL(f);
+            applyGLBToAvatarScene(blobUrl, f.name);
+        }
+
+        function loadCustomStreetGLB(e) {
+            const f = e?.target?.files?.[0];
+            if (!f || !streetGroup) return;
+            if (typeof THREE.GLTFLoader === 'undefined') {
+                return showToast('3D GLB yükleyici hazır değil.', '⚠️');
+            }
+            const blobUrl = URL.createObjectURL(f);
+            const loader = new THREE.GLTFLoader();
+            loader.load(blobUrl, gltf => {
+                const model = gltf.scene;
+                model.scale.set(1.5, 1.5, 1.5);
+                model.position.set(0, 0, -2);
+                streetGroup.add(model);
+                addPoints(75);
+                showToast(`${f.name} 3D sokağına eklendi! (+75 ADZ)`, '🏗️');
+            }, undefined, () => {
+                showToast('Sokak GLB dosyası okunamadı.', '⚠️');
+            });
         }
 
         function resizeThreeScene() {
