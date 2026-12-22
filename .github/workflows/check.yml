@@ -1,4 +1,11 @@
- - name: Temel HTML ve JS kontrolu
+name: ADZ TERRA Check
+
+on: push: branches: \[ main \] pull_request: branches: \[ main \]
+
+jobs: validate: runs-on: ubuntu-latest steps: - name: Depoyu indir uses: actions/checkout@v4
+
+```
+  - name: Temel HTML ve JS kontrolu
     run: |
       if [ ! -f index.html ]; then
         echo "UYARI: Kök dizinde index.html bulunamadı, kontrol atlanıyor."
@@ -15,3 +22,4 @@
           console.log("Inline script OK:", i + 1);
         }
       '
+```
