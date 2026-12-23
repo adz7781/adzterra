@@ -693,31 +693,98 @@
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                 <div>
                     <h2 class="text-lg font-black text-orange-300">🔥 Emek &amp; Tanıtım Akışı</h2>
-                    <p class="text-xs text-white/70">Günün Kahramanı, mahalle görselleri ve topluluk tarafından eklenen esnaf vitrini.</p>
+                    <p class="text-xs text-white/70">Günün Kahramanı, canlı mahalle paylaşımları ve topluluk tarafından eklenen esnaf vitrini.</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="filterFeedPosts('all')" class="feed-filter-btn px-3 py-1.5 rounded-full bg-orange-400 text-[#1C1917] text-xs font-black cursor-pointer">Tümü</button>
+                    <button type="button" onclick="filterFeedPosts('pati')" class="feed-filter-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">🐾 Pati Fonu</button>
+                    <button type="button" onclick="filterFeedPosts('esnaf')" class="feed-filter-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">🏪 Esnaf</button>
                     <button type="button" onclick="switchTab('avatar')" class="px-3 py-1.5 rounded-full bg-cyan-400 text-[#052E16] text-xs font-black cursor-pointer">🧬 Avatarım</button>
                     <button type="button" onclick="switchTab('ads')" class="px-3 py-1.5 rounded-full bg-amber-400 text-[#1C1917] text-xs font-black cursor-pointer">+ Dükkan Ekle</button>
                 </div>
             </div>
+
+            <!-- Hızlı Sanal Paylaşım Formu -->
+            <form onsubmit="addQuickFeedPost(event)" class="p-3.5 rounded-2xl bg-[#0B1120] border border-white/10 flex flex-col sm:flex-row gap-2 text-xs">
+                <input id="feed-quick-input" type="text" required placeholder="Mahallede ne oluyor? Kısa bir paylaşım yaz (+15 ADZ)..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#141923] border border-white/15 text-white font-semibold" />
+                <select id="feed-quick-tag" class="px-3 py-2 rounded-xl bg-[#141923] border border-white/15 text-amber-200 font-bold">
+                    <option value="esnaf">🏪 Esnaf</option>
+                    <option value="pati">🐾 Pati Fonu</option>
+                </select>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-[#1C1917] font-black cursor-pointer shrink-0">Paylaş</button>
+            </form>
+
             <div id="feed-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-4 rounded-2xl bg-[#0B1120] border border-amber-400/40 flex items-center gap-3">
-                    <img src="watermarked_img_10327617768728277019.webp" onerror="this.onerror=null; this.src='Gemini_Generated_Image.jpeg';" alt="Aysun Tırnakcı" class="w-16 h-20 rounded-xl object-cover object-top border border-amber-300/60 shrink-0" />
-                    <div class="min-w-0 flex-1">
-                        <div class="text-[10px] font-black text-amber-300 uppercase">🏆 Günün Kahramanı</div>
-                        <div class="font-black text-sm">Aysun Tırnakcı</div>
-                        <div class="text-xs text-white/70">Sokak Dostları Yürüyüşü • Gelirlerin %10'u can dostlarımıza!</div>
+                <div data-feed-cat="pati" class="feed-post-card rounded-2xl overflow-hidden bg-[#0B1120] border border-amber-400/40 flex flex-col">
+                    <img src="watermarked_img_10327617768728277019.webp" onerror="this.onerror=null; this.src='Gemini_Generated_Image.jpeg';" alt="Aysun Tırnakcı" class="w-full h-40 object-cover object-top border-b border-amber-300/30" />
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-black text-amber-300 uppercase">🏆 Günün Kahramanı • 12 dk önce</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black">CANLI</span>
+                            </div>
+                            <div class="font-black text-sm mt-1">Aysun Tırnakcı</div>
+                            <p class="text-xs text-white/75 mt-0.5">Sokak Dostları Yürüyüşü başladı! Gelirlerin %10'u mama ve klinik desteğine gidiyor.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <button type="button" onclick="likeFeedPost(this, 128)" class="px-3 py-1.5 rounded-xl bg-amber-400 text-[#1C1917] font-black cursor-pointer">❤️ Beğen <span>128</span></button>
+                            <button type="button" onclick="addPoints(10, '🔗 Paylaşım gönderildi')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold cursor-pointer">📤 Paylaş</button>
+                        </div>
                     </div>
-                    <button type="button" onclick="addPoints(10, '❤️ Destek beğenisi')" class="px-3 py-2 rounded-xl bg-amber-400 text-[#1C1917] text-xs font-black shrink-0 cursor-pointer">❤️ Beğen</button>
                 </div>
-                <div class="p-4 rounded-2xl bg-[#0B1120] border border-cyan-400/35 flex items-center gap-3">
-                    <img src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="3D Sokak Vitrini" class="w-20 h-16 rounded-xl object-cover border border-cyan-300/50 shrink-0" />
-                    <div class="min-w-0 flex-1">
-                        <div class="text-[10px] font-black text-cyan-300 uppercase">🏗️ 3D Sokak Vitrini</div>
-                        <div class="font-black text-sm">Bizim Mahalle Çarşısı</div>
-                        <div class="text-xs text-white/70">Canlı tabela ve ışık düzenlemeleri aktif.</div>
+
+                <div data-feed-cat="esnaf" class="feed-post-card rounded-2xl overflow-hidden bg-[#0B1120] border border-cyan-400/35 flex flex-col">
+                    <img src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="3D Sokak Vitrini" class="w-full h-40 object-cover border-b border-cyan-300/30" />
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-black text-cyan-300 uppercase">🏗️ 3D Sokak Vitrini • 28 dk önce</span>
+                                <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 text-[10px] font-black">TEKİRDAĞ</span>
+                            </div>
+                            <div class="font-black text-sm mt-1">Bizim Mahalle Çarşısı</div>
+                            <p class="text-xs text-white/75 mt-0.5">Yeni tente rengi ve taze kahve tabelasıyla vitrinimiz açıldı. Sokakta uğrayın!</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <button type="button" onclick="likeFeedPost(this, 94)" class="px-3 py-1.5 rounded-xl bg-cyan-400 text-[#052E16] font-black cursor-pointer">❤️ Beğen <span>94</span></button>
+                            <button type="button" onclick="switchTab('street')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold cursor-pointer">3D Sokakta Gör →</button>
+                        </div>
                     </div>
-                    <button type="button" onclick="switchTab('street')" class="px-3 py-2 rounded-xl bg-cyan-400 text-[#052E16] text-xs font-black shrink-0 cursor-pointer">Git</button>
+                </div>
+
+                <div data-feed-cat="esnaf" class="feed-post-card rounded-2xl overflow-hidden bg-[#0B1120] border border-purple-400/35 flex flex-col">
+                    <img src="Gemini_Generated_Image (1).jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Avatar Stüdyosu Paylaşımı" class="w-full h-40 object-cover border-b border-purple-300/30" />
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-black text-purple-300 uppercase">🧬 Avatar Stüdyosu • 1 sa önce</span>
+                                <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 text-[10px] font-black">TREND</span>
+                            </div>
+                            <div class="font-black text-sm mt-1">Mert Kaya • Esnaf Elçisi</div>
+                            <p class="text-xs text-white/75 mt-0.5">Yeni karakter kombinimle mahalle meydanında selam! Boy, saç ve ışık ayarı tamam.</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <button type="button" onclick="likeFeedPost(this, 73)" class="px-3 py-1.5 rounded-xl bg-purple-400 text-[#1C1917] font-black cursor-pointer">❤️ Beğen <span>73</span></button>
+                            <button type="button" onclick="switchTab('avatar')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold cursor-pointer">Avatarı Dene →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-feed-cat="pati" class="feed-post-card rounded-2xl overflow-hidden bg-[#0B1120] border border-emerald-400/35 flex flex-col">
+                    <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Akşamüstü Radyo & Mama Turu" class="w-full h-40 object-cover border-b border-emerald-300/30" />
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-black text-emerald-300 uppercase">🎵 Radyo &amp; Pati • 2 sa önce</span>
+                                <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-black">+15 ADZ</span>
+                            </div>
+                            <div class="font-black text-sm mt-1">Mahalle FM Akşam Yayını</div>
+                            <p class="text-xs text-white/75 mt-0.5">Lo-Fi yayın eşliğinde sahil parkı mama noktaları güncellendi. Kulaklığını tak!</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <button type="button" onclick="likeFeedPost(this, 162)" class="px-3 py-1.5 rounded-xl bg-emerald-400 text-[#052E16] font-black cursor-pointer">❤️ Beğen <span>162</span></button>
+                            <button type="button" onclick="switchTab('jukebox')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold cursor-pointer">Müziğe Git →</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1134,13 +1201,52 @@
             switchTab('feed');
         }
 
-        function addPoints(n, reason) {
-            points += n;
-            localStorage.setItem('adz_points', String(points));
-            const el = document.getElementById('adz-points');
-            if (el) el.textContent = points;
-            updateGarageLocks();
-            if (reason) showStreetToast(`${reason} (+${n} ADZ)`);
+        function filterFeedPosts(cat) {
+            document.querySelectorAll('#feed-list .feed-post-card').forEach(card => {
+                const match = cat === 'all' || card.dataset.feedCat === cat;
+                card.classList.toggle('hidden', !match);
+            });
+        }
+
+        function likeFeedPost(btn, initialCount) {
+            const span = btn?.querySelector('span');
+            const current = Number(span?.textContent || initialCount || 0);
+            if (span) span.textContent = String(current + 1);
+            addPoints(10, '❤️ Destek beğenisi');
+        }
+
+        function addQuickFeedPost(event) {
+            event.preventDefault();
+            const inp = document.getElementById('feed-quick-input');
+            const tagSel = document.getElementById('feed-quick-tag');
+            const feedList = document.getElementById('feed-list');
+            const text = inp?.value.trim();
+            if (!text || !feedList) return;
+
+            const cat = tagSel?.value || 'esnaf';
+            const author = localStorage.getItem('adz_avatar_name') || 'SEN';
+            const card = document.createElement('div');
+            card.className = 'feed-post-card saved-shop-card rounded-2xl overflow-hidden bg-[#0B1120] border border-amber-400/45 flex flex-col';
+            card.dataset.feedCat = cat;
+            card.innerHTML = `
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-black text-amber-300 uppercase">${cat === 'pati' ? '🐾 Pati Fonu' : '🏪 Esnaf'} • Şimdi</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black">YENİ</span>
+                        </div>
+                        <div class="font-black text-sm mt-1">${author}</div>
+                        <p class="text-xs text-white/80 mt-0.5">${text}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                        <button type="button" onclick="likeFeedPost(this, 1)" class="px-3 py-1.5 rounded-xl bg-amber-400 text-[#1C1917] font-black cursor-pointer">❤️ Beğen <span>1</span></button>
+                        <span class="text-[11px] text-white/50">Mahalle Akışı</span>
+                    </div>
+                </div>
+            `;
+            feedList.prepend(card);
+            inp.value = '';
+            addPoints(15, '🔥 Akışta paylaşıldı');
         }
 
         function playAmbience(label, mode = 'cafe') {
