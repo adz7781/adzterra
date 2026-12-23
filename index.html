@@ -818,17 +818,60 @@
                 </div>
             </div>
 
-            <!-- Hızlı İl & Dünya Şehir Geçiş Çubuğu -->
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-                <button type="button" onclick="setChatLocation('Tekirdağ, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 Tekirdağ</button>
-                <button type="button" onclick="setChatLocation('İstanbul, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 İstanbul</button>
-                <button type="button" onclick="setChatLocation('İzmir, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 İzmir</button>
-                <button type="button" onclick="setChatLocation('Ankara, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 Ankara</button>
-                <button type="button" onclick="setChatLocation('Antalya, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 Antalya</button>
-                <button type="button" onclick="setChatLocation('Tokyo, JP')" class="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 cursor-pointer">🇯🇵 Tokyo</button>
-                <button type="button" onclick="setChatLocation('Paris, FR')" class="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 cursor-pointer">🇫🇷 Paris</button>
-                <button type="button" onclick="setChatLocation('New York, US')" class="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 cursor-pointer">🇺🇸 New York</button>
-                <button type="button" onclick="setChatLocation('Londra, GB')" class="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 cursor-pointer">🇬🇧 Londra</button>
+            <!-- Görsel Ülke & Şehir Geçiş Haritası / Işınlanma Bandı -->
+            <div class="p-3.5 rounded-2xl bg-[#0B1120] border border-cyan-400/30 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 font-black text-white">
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">✈️ Aktif Rota</span>
+                        <span id="chat-route-label" class="text-amber-300">Başlangıç → Tekirdağ, TR</span>
+                    </div>
+                    <span id="chat-online-badge" class="text-[11px] font-bold text-emerald-300">🟢 42 Kişi Çevrimiçi</span>
+                </div>
+
+                <!-- SVG Dünya & Türkiye Geçiş Hattı -->
+                <div class="relative rounded-xl overflow-hidden border border-white/10 bg-[#070B14]">
+                    <svg viewBox="0 0 900 110" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="50%" stop-color="#FBBF24"/>
+                                <stop offset="100%" stop-color="#34D399"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="900" height="110" fill="#070B14"/>
+                        <path d="M90 58 Q260 18 440 56 T795 54" stroke="url(#routeGrad)" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+                        <g id="chat-map-nodes">
+                            <circle cx="90" cy="58" r="8" fill="#38BDF8"/>
+                            <text x="90" y="88" text-anchor="middle" fill="#BAE6FD" font-size="11" font-weight="800">🇺🇸 NY</text>
+
+                            <circle cx="265" cy="36" r="8" fill="#FBBF24"/>
+                            <text x="265" y="66" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="800">🇫🇷 Paris</text>
+
+                            <circle cx="360" cy="48" r="8" fill="#A78BFA"/>
+                            <text x="360" y="78" text-anchor="middle" fill="#DDD6FE" font-size="11" font-weight="800">🇬🇧 Londra</text>
+
+                            <circle cx="485" cy="56" r="10" fill="#34D399"/>
+                            <text x="485" y="88" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="900">🇹🇷 TR İller</text>
+
+                            <circle cx="795" cy="54" r="8" fill="#FB7185"/>
+                            <text x="795" y="86" text-anchor="middle" fill="#FECDD3" font-size="11" font-weight="800">🇯🇵 Tokyo</text>
+                        </g>
+                        <circle id="chat-route-marker" cx="485" cy="56" r="14" fill="none" stroke="#FDE047" stroke-width="2.5"/>
+                    </svg>
+                </div>
+
+                <!-- Hızlı İl & Dünya Şehir Geçiş Kartları -->
+                <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-1.5 text-[11px] font-bold">
+                    <button type="button" data-city-btn="Tekirdağ, TR" onclick="setChatLocation('Tekirdağ, TR')" class="chat-city-btn px-2 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-cyan-100 cursor-pointer text-center">🇹🇷<br/>Tekirdağ</button>
+                    <button type="button" data-city-btn="İstanbul, TR" onclick="setChatLocation('İstanbul, TR')" class="chat-city-btn px-2 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 cursor-pointer text-center">🇹🇷<br/>İstanbul</button>
+                    <button type="button" data-city-btn="İzmir, TR" onclick="setChatLocation('İzmir, TR')" class="chat-city-btn px-2 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 cursor-pointer text-center">🇹🇷<br/>İzmir</button>
+                    <button type="button" data-city-btn="Ankara, TR" onclick="setChatLocation('Ankara, TR')" class="chat-city-btn px-2 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 cursor-pointer text-center">🇹🇷<br/>Ankara</button>
+                    <button type="button" data-city-btn="Antalya, TR" onclick="setChatLocation('Antalya, TR')" class="chat-city-btn px-2 py-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 cursor-pointer text-center">🇹🇷<br/>Antalya</button>
+                    <button type="button" data-city-btn="Tokyo, JP" onclick="setChatLocation('Tokyo, JP')" class="chat-city-btn px-2 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 cursor-pointer text-center">🇯🇵<br/>Tokyo</button>
+                    <button type="button" data-city-btn="Paris, FR" onclick="setChatLocation('Paris, FR')" class="chat-city-btn px-2 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 cursor-pointer text-center">🇫🇷<br/>Paris</button>
+                    <button type="button" data-city-btn="New York, US" onclick="setChatLocation('New York, US')" class="chat-city-btn px-2 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 cursor-pointer text-center">🇺🇸<br/>New York</button>
+                    <button type="button" data-city-btn="Londra, GB" onclick="setChatLocation('Londra, GB')" class="chat-city-btn px-2 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 cursor-pointer text-center">🇬🇧<br/>Londra</button>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
@@ -1701,25 +1744,42 @@
             if (sel) sel.value = city;
 
             const zones = {
-                'Tekirdağ, TR': { img: '1.jpeg', badge: '📍 Tekirdağ, TR • İl Meydanı', title: 'Tekirdağ Sahil & Çarşı', desc: 'Yerel esnafla tanış, sahil yürüyüşü planla ve baloncuk sohbete katıl.' },
-                'İstanbul, TR': { img: 'Gemini_Generated_Image (1).jpeg', badge: '📍 İstanbul, TR • Boğaz Hattı', title: 'İstanbul Mahalle Buluşması', desc: 'Karaköy, Kadıköy ve tarihi sokaklardan canlı sohbet baloncukları.' },
-                'Ankara, TR': { img: '1.jpeg', badge: '📍 Ankara, TR • Başkent', title: 'Ankara Kızılay & Park Odası', desc: 'Öğrenci, esnaf ve tasarımcılarla ortak mahalle projeleri.' },
-                'İzmir, TR': { img: 'Gemini_Generated_Image.jpeg', badge: '📍 İzmir, TR • Kordon', title: 'İzmir Alsancak Odası', desc: 'Ege esintisi, kafeler ve sokak dostları dayanışması.' },
-                'Antalya, TR': { img: '1.jpeg', badge: '📍 Antalya, TR • Sahil', title: 'Antalya Kaleiçi Odası', desc: 'Akdeniz rotası, gezginler ve yerel vitrinler.' },
-                'Tokyo, JP': { img: 'Gemini_Generated_Image (1).jpeg', badge: '🌏 Tokyo, JP • Japonya', title: 'Tokyo Neon Sokak Odası', desc: 'Gece ışıkları, 3D mimari ve global topluluk sohbeti.' },
-                'Paris, FR': { img: 'Gemini_Generated_Image.jpeg', badge: '🌏 Paris, FR • Fransa', title: 'Paris Kafe & Sanat Odası', desc: 'Sokak sanatı, vitrin tasarımı ve dünya arkadaşlığı.' },
-                'New York, US': { img: '1.jpeg', badge: '🌏 New York, US • ABD', title: 'New York Avenue Odası', desc: 'Global esnaf ağı ve hızlı şehir sohbeti.' },
-                'Londra, GB': { img: 'Gemini_Generated_Image (1).jpeg', badge: '🌏 Londra, GB • İngiltere', title: 'Londra Market Odası', desc: 'Çarşı kültürü, müzik ve çok dilli tanışma.' }
+                'Tekirdağ, TR': { img: '1.jpeg', badge: '📍 Tekirdağ, TR • İl Meydanı', title: 'Tekirdağ Sahil & Çarşı', desc: 'Yerel esnafla tanış, sahil yürüyüşü planla ve baloncuk sohbete katıl.', x: 485, y: 56, online: 42 },
+                'İstanbul, TR': { img: 'Gemini_Generated_Image (1).jpeg', badge: '📍 İstanbul, TR • Boğaz Hattı', title: 'İstanbul Mahalle Buluşması', desc: 'Karaköy, Kadıköy ve tarihi sokaklardan canlı sohbet baloncukları.', x: 505, y: 50, online: 128 },
+                'Ankara, TR': { img: '1.jpeg', badge: '📍 Ankara, TR • Başkent', title: 'Ankara Kızılay & Park Odası', desc: 'Öğrenci, esnaf ve tasarımcılarla ortak mahalle projeleri.', x: 525, y: 58, online: 64 },
+                'İzmir, TR': { img: 'Gemini_Generated_Image.jpeg', badge: '📍 İzmir, TR • Kordon', title: 'İzmir Alsancak Odası', desc: 'Ege esintisi, kafeler ve sokak dostları dayanışması.', x: 470, y: 66, online: 57 },
+                'Antalya, TR': { img: '1.jpeg', badge: '📍 Antalya, TR • Sahil', title: 'Antalya Kaleiçi Odası', desc: 'Akdeniz rotası, gezginler ve yerel vitrinler.', x: 510, y: 74, online: 49 },
+                'Tokyo, JP': { img: 'Gemini_Generated_Image (1).jpeg', badge: '🌏 Tokyo, JP • Japonya', title: 'Tokyo Neon Sokak Odası', desc: 'Gece ışıkları, 3D mimari ve global topluluk sohbeti.', x: 795, y: 54, online: 93 },
+                'Paris, FR': { img: 'Gemini_Generated_Image.jpeg', badge: '🌏 Paris, FR • Fransa', title: 'Paris Kafe & Sanat Odası', desc: 'Sokak sanatı, vitrin tasarımı ve dünya arkadaşlığı.', x: 265, y: 36, online: 71 },
+                'New York, US': { img: '1.jpeg', badge: '🌏 New York, US • ABD', title: 'New York Avenue Odası', desc: 'Global esnaf ağı ve hızlı şehir sohbeti.', x: 90, y: 58, online: 84 },
+                'Londra, GB': { img: 'Gemini_Generated_Image (1).jpeg', badge: '🌏 Londra, GB • İngiltere', title: 'Londra Market Odası', desc: 'Çarşı kültürü, müzik ve çok dilli tanışma.', x: 360, y: 48, online: 66 }
             };
             const z = zones[city] || zones['Tekirdağ, TR'];
             const zImg = document.getElementById('chat-zone-img');
             const zBadge = document.getElementById('chat-zone-badge');
             const zTitle = document.getElementById('chat-zone-title');
             const zDesc = document.getElementById('chat-zone-desc');
+            const routeLbl = document.getElementById('chat-route-label');
+            const onlineBadge = document.getElementById('chat-online-badge');
+            const marker = document.getElementById('chat-route-marker');
+
             if (zImg) zImg.src = z.img;
             if (zBadge) zBadge.textContent = z.badge;
             if (zTitle) zTitle.textContent = z.title;
             if (zDesc) zDesc.textContent = z.desc;
+            if (routeLbl) routeLbl.textContent = `Işınlanma → ${city}`;
+            if (onlineBadge) onlineBadge.textContent = `🟢 ${z.online} Kişi Çevrimiçi`;
+            if (marker) {
+                marker.setAttribute('cx', String(z.x));
+                marker.setAttribute('cy', String(z.y));
+            }
+
+            document.querySelectorAll('.chat-city-btn').forEach(btn => {
+                const active = btn.dataset.cityBtn === city;
+                btn.classList.toggle('bg-cyan-500/25', active);
+                btn.classList.toggle('border-cyan-400/70', active);
+                btn.classList.toggle('text-cyan-100', active);
+            });
 
             const tabBox = document.getElementById('tab-chat-bubbles');
             if (tabBox) {
