@@ -536,38 +536,78 @@
                     <h2 class="text-lg font-black text-emerald-300">🎮 Oyun Merkezi</h2>
                     <p class="text-xs text-white/70">Sayfa içi oyunlar ve harici arcade/fizik portalları ile ADZ Puanı kazan!</p>
                 </div>
-                <div class="px-3 py-1 rounded-full bg-amber-400 text-[#1C1917] text-xs font-black">Skor: <span id="pati-score">0</span></div>
+                <div class="flex items-center gap-2 text-xs font-black">
+                    <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">⏱️ Süre: <span id="pati-timer">30</span>s</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-400 text-[#1C1917]">Skor: <span id="pati-score">0</span></span>
+                </div>
             </div>
 
-            <!-- Oyun Kartları (Görseller + Harici Portallar) -->
+            <!-- Oyun Kartları (Oyun Temalı Görseller + Aktif Butonlar) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-emerald-400/35">
-                    <img src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="Mahalle Refleks" class="w-full h-24 object-cover" />
+                    <svg viewBox="0 0 400 150" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="patiBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#064E3B"/>
+                                <stop offset="100%" stop-color="#0F172A"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="150" fill="url(#patiBg)"/>
+                        <circle cx="80" cy="40" r="34" fill="#34D399" opacity="0.16"/>
+                        <circle cx="330" cy="115" r="46" fill="#FBBF24" opacity="0.14"/>
+                        <text x="200" y="68" text-anchor="middle" font-size="36">🐾🍖</text>
+                        <text x="200" y="102" text-anchor="middle" fill="#A7F3D0" font-family="sans-serif" font-weight="800" font-size="14" letter-spacing="2">PATİ MAMA AVI</text>
+                        <text x="200" y="124" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-weight="700" font-size="11">REFLEKS &amp; KOMBO ARENASI</text>
+                    </svg>
                     <div class="p-3 space-y-1.5">
                         <div class="font-black text-sm">🐾 Pati Mama Avı</div>
                         <p class="text-white/65">Aşağıdaki sahnede kaçan patiyi yakala (+5 ADZ).</p>
-                        <button type="button" onclick="showStreetToast('🎮 Pati Mama Avı aktif!')" class="px-3 py-1.5 rounded-lg bg-emerald-400 text-[#052E16] font-black cursor-pointer">Oyna</button>
+                        <button type="button" onclick="startPatiHuntGame()" class="px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-[#052E16] font-black cursor-pointer">▶ Oyna</button>
                     </div>
                 </div>
                 <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-cyan-400/35">
-                    <img src="Gemini_Generated_Image (1).jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="3D Sokak Yarışı" class="w-full h-24 object-cover" />
+                    <svg viewBox="0 0 400 150" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="driftBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#0C4A6E"/>
+                                <stop offset="100%" stop-color="#111827"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="150" fill="url(#driftBg)"/>
+                        <path d="M0 118 Q200 72 400 124" stroke="#38BDF8" stroke-width="5" fill="none" stroke-dasharray="14 10"/>
+                        <text x="200" y="64" text-anchor="middle" font-size="36">🏎️💨</text>
+                        <text x="200" y="98" text-anchor="middle" fill="#BAE6FD" font-family="sans-serif" font-weight="800" font-size="14" letter-spacing="2">SOKAK DRIFT ARCADE</text>
+                    </svg>
                     <div class="p-3 space-y-1.5">
                         <div class="font-black text-sm">🏎️ Sokak Drift Arcade</div>
                         <p class="text-white/65">Harici WebGL oyun portalında yarış (+20 ADZ).</p>
-                        <a href="https://poki.com/" target="_blank" rel="noopener" onclick="addPoints(20, '🎮 Arcade açıldı')" class="inline-block px-3 py-1.5 rounded-lg bg-cyan-400 text-[#052E16] font-black">Portalı Aç ↗</a>
+                        <button type="button" onclick="launchGamePortal('https://poki.com/', '🎮 Sokak Drift Portalı')" class="px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-[#052E16] font-black cursor-pointer">Portalı Aç ↗</button>
                     </div>
                 </div>
                 <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-amber-400/35">
-                    <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Zeka & Refleks" class="w-full h-24 object-cover" />
+                    <svg viewBox="0 0 400 150" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="puzzleBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#78350F"/>
+                                <stop offset="100%" stop-color="#1E1B4B"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="150" fill="url(#puzzleBg)"/>
+                        <text x="200" y="64" text-anchor="middle" font-size="36">🧩⚡</text>
+                        <text x="200" y="98" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-weight="800" font-size="14" letter-spacing="2">MAHALLE BULMACA</text>
+                    </svg>
                     <div class="p-3 space-y-1.5">
                         <div class="font-black text-sm">🧩 Mahalle Bulmaca</div>
                         <p class="text-white/65">Günlük refleks &amp; bulmaca görevi (+20 ADZ).</p>
-                        <a href="https://yandex.com.tr/games/" target="_blank" rel="noopener" onclick="addPoints(20, '🧩 Oyun açıldı')" class="inline-block px-3 py-1.5 rounded-lg bg-amber-400 text-[#1C1917] font-black">Oyna ↗</a>
+                        <button type="button" onclick="launchGamePortal('https://yandex.com.tr/games/', '🧩 Mahalle Bulmaca Portalı')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#1C1917] font-black cursor-pointer">Oyna ↗</button>
                     </div>
                 </div>
             </div>
 
             <div class="relative h-64 rounded-2xl bg-gradient-to-b from-sky-900/60 to-emerald-950/80 border-2 border-emerald-400/40 overflow-hidden select-none">
+                <div id="pati-arena-status" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/80 border border-emerald-400/40 text-[11px] font-bold text-emerald-200">
+                    Hazır — Başlamak için "Oyna" veya patiye tıkla
+                </div>
                 <button id="pati-target-btn" type="button" onclick="catchPatiTreat()" style="left:45%; top:40%;" class="absolute px-3 py-2 rounded-2xl bg-white shadow-lg border-2 border-amber-400 text-2xl cursor-pointer transition-all duration-150 hover:scale-110">
                     🐾
                 </button>
@@ -947,15 +987,45 @@
         }
 
         function catchPatiTreat() {
+            if (!patiGameActive) startPatiHuntGame();
             patiScore++;
             const sEl = document.getElementById('pati-score');
             if (sEl) sEl.textContent = patiScore;
             const btn = document.getElementById('pati-target-btn');
             if (btn) {
                 btn.style.left = Math.floor(8 + Math.random() * 78) + '%';
-                btn.style.top = Math.floor(8 + Math.random() * 68) + '%';
+                btn.style.top = Math.floor(18 + Math.random() * 58) + '%';
             }
             addPoints(5, '🐾 Mama toplandı');
+        }
+
+        let patiGameActive = false;
+        let patiTimerId = null;
+        let patiTimeLeft = 30;
+
+        function startPatiHuntGame() {
+            patiGameActive = true;
+            patiTimeLeft = 30;
+            const tEl = document.getElementById('pati-timer');
+            const stEl = document.getElementById('pati-arena-status');
+            if (tEl) tEl.textContent = String(patiTimeLeft);
+            if (stEl) stEl.textContent = '🔥 Tur başladı! Kaçan patiyi yakala';
+            clearInterval(patiTimerId);
+            patiTimerId = setInterval(() => {
+                patiTimeLeft--;
+                if (tEl) tEl.textContent = String(Math.max(0, patiTimeLeft));
+                if (patiTimeLeft <= 0) {
+                    clearInterval(patiTimerId);
+                    patiGameActive = false;
+                    if (stEl) stEl.textContent = `🏁 Tur bitti! Toplam skor: ${patiScore} — Tekrar oynamak için Oyna'ya bas`;
+                    showStreetToast(`🏁 Tur tamamlandı! Skor: ${patiScore}`);
+                }
+            }, 1000);
+        }
+
+        function launchGamePortal(url, label) {
+            addPoints(20, label);
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
 
         function playAmbience(label) {
