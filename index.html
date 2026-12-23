@@ -408,6 +408,66 @@
                 <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-black">🐾 %10 Pati Fonu Aktif</span>
             </div>
 
+            <!-- Küçük İşletmelerden Büyük Şirketlere Sokak Reklamları Görsel Sunumu -->
+            <div class="p-4 rounded-2xl bg-[#0B1120] border border-amber-400/35 space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] font-black text-amber-300 uppercase">🏙️ Sokak Reklamları Görsel Sunumu</div>
+                        <div class="font-black text-sm">Küçük İşletmelerden Büyük Şirketlere Yaratıcı Örnekler</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="filterStreetAds('all')" class="ads-filter-btn px-2.5 py-1 rounded-lg bg-amber-400 text-[#1C1917] font-black cursor-pointer">Tümü</button>
+                        <button type="button" onclick="filterStreetAds('small')" class="ads-filter-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold cursor-pointer">Küçük İşletme</button>
+                        <button type="button" onclick="filterStreetAds('mid')" class="ads-filter-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold cursor-pointer">Orta Marka</button>
+                        <button type="button" onclick="filterStreetAds('enterprise')" class="ads-filter-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold cursor-pointer">Büyük Şirket</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                    <div class="lg:col-span-5 relative rounded-2xl overflow-hidden border border-white/15 bg-[#141923]">
+                        <img id="street-ad-slide-img" src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="Sokak Reklamı Sunum Görseli" class="w-full h-44 object-cover transition-all duration-300" />
+                        <span id="street-ad-slide-badge" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-950/85 border border-amber-400/50 text-amber-300 text-[10px] font-black">🏪 Küçük İşletme</span>
+                    </div>
+                    <div class="lg:col-span-7 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div id="street-ad-slide-title" class="text-base font-black text-white">Kaldırım Tebeşiri &amp; Kahve Oku</div>
+                            <span id="street-ad-slide-scale" class="text-[11px] font-bold text-cyan-300">1 / 4</span>
+                        </div>
+                        <p id="street-ad-slide-desc" class="text-white/75 leading-relaxed">
+                            Mahalle kafeleri, yaya yoluna çizilen basit yön okları ve "30 adım sonra taze kruvasan" notuyla düşük bütçeyle yüksek yaya dönüşümü sağlar.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <button type="button" onclick="prevStreetAdSlide()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-black cursor-pointer">← Önceki</button>
+                            <button type="button" onclick="nextStreetAdSlide()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-[#1C1917] font-black cursor-pointer">Sonraki →</button>
+                            <button type="button" onclick="addPoints(10, '💡 Sokak reklamı ilhamı')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-black cursor-pointer">İlham Al (+10 ADZ)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="street-ad-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+                    <button type="button" data-tier="small" onclick="selectStreetAdSlide(0)" class="street-ad-card text-left p-3 rounded-xl bg-[#141923] border border-amber-400/50 space-y-1 cursor-pointer">
+                        <div class="text-[10px] font-black text-amber-300">KÜÇÜK İŞLETME</div>
+                        <div class="font-black text-white">Kaldırım Tebeşiri</div>
+                        <div class="text-[11px] text-white/65">Düşük maliyetli yaya yönlendirmesi.</div>
+                    </button>
+                    <button type="button" data-tier="small" onclick="selectStreetAdSlide(1)" class="street-ad-card text-left p-3 rounded-xl bg-[#141923] border border-white/10 space-y-1 cursor-pointer">
+                        <div class="text-[10px] font-black text-emerald-300">YEREL ATÖLYE</div>
+                        <div class="font-black text-white">Vitrin Yansıma Sürprizi</div>
+                        <div class="text-[11px] text-white/65">Cam ve tente bütünlüklü tasarım.</div>
+                    </button>
+                    <button type="button" data-tier="mid" onclick="selectStreetAdSlide(2)" class="street-ad-card text-left p-3 rounded-xl bg-[#141923] border border-white/10 space-y-1 cursor-pointer">
+                        <div class="text-[10px] font-black text-cyan-300">ORTA ÖLÇEKLİ MARKA</div>
+                        <div class="font-black text-white">Durak Bankı Deneyimi</div>
+                        <div class="text-[11px] text-white/65">Bekleme süresini etkileşime çevirir.</div>
+                    </button>
+                    <button type="button" data-tier="enterprise" onclick="selectStreetAdSlide(3)" class="street-ad-card text-left p-3 rounded-xl bg-[#141923] border border-white/10 space-y-1 cursor-pointer">
+                        <div class="text-[10px] font-black text-purple-300">BÜYÜK ŞİRKET</div>
+                        <div class="font-black text-white">3D Anamorfik Bina Cephesi</div>
+                        <div class="text-[11px] text-white/65">Şehir meydanında ikonik görünürlük.</div>
+                    </button>
+                </div>
+            </div>
+
             <!-- Görsel Reklam Vitrini -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                 <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-amber-400/35">
@@ -1120,6 +1180,83 @@
             r.readAsDataURL(f);
         }
         function saveAvatarDesign() { addPoints(50, '💾 Avatar kaydedildi'); }
+
+        const streetAdSlides = [
+            {
+                tier: 'small',
+                badge: '🏪 Küçük İşletme',
+                title: 'Kaldırım Tebeşiri & Kahve Oku',
+                desc: 'Mahalle kafeleri, yaya yoluna çizilen basit yön okları ve "30 adım sonra taze kruvasan" notuyla düşük bütçeyle yüksek yaya dönüşümü sağlar.',
+                img: '1.jpeg'
+            },
+            {
+                tier: 'small',
+                badge: '✂️ Yerel Esnaf',
+                title: 'Vitrin Yansıma & Tente Hikayesi',
+                desc: 'Berber, terzi veya fırınlarda tente rengiyle uyumlu kısa sloganlar ve QR menü panoları sokaktan geçenleri içeri davet eder.',
+                img: 'Gemini_Generated_Image (1).jpeg'
+            },
+            {
+                tier: 'mid',
+                badge: '🚌 Orta Ölçekli Marka',
+                title: 'Otobüs Durağı & Bank Konsepti',
+                desc: 'Bölgesel markalar durak banklarını ürün formuna dönüştürerek bekleme süresini akılda kalıcı bir marka deneyimine çevirir.',
+                img: 'Gemini_Generated_Image.jpeg'
+            },
+            {
+                tier: 'enterprise',
+                badge: '🏙️ Büyük Şirket',
+                title: '3D Anamorfik Cephe & Meydan Ekranı',
+                desc: 'Küresel markalar bina köşelerine yerleştirilen derinlik illüzyonlu LED panolar ve gece ışık koreografileriyle tüm şehri tek karede toplar.',
+                img: 'watermarked_img_10327617768728277019.webp'
+            }
+        ];
+        let streetAdIndex = 0;
+
+        function renderStreetAdSlide() {
+            const item = streetAdSlides[streetAdIndex] || streetAdSlides[0];
+            const img = document.getElementById('street-ad-slide-img');
+            const badge = document.getElementById('street-ad-slide-badge');
+            const title = document.getElementById('street-ad-slide-title');
+            const desc = document.getElementById('street-ad-slide-desc');
+            const scale = document.getElementById('street-ad-slide-scale');
+            if (img) img.src = item.img;
+            if (badge) badge.textContent = item.badge;
+            if (title) title.textContent = item.title;
+            if (desc) desc.textContent = item.desc;
+            if (scale) scale.textContent = `${streetAdIndex + 1} / ${streetAdSlides.length}`;
+
+            document.querySelectorAll('.street-ad-card').forEach((card, idx) => {
+                const active = idx === streetAdIndex;
+                card.classList.toggle('border-amber-400/70', active);
+                card.classList.toggle('bg-amber-400/10', active);
+                card.classList.toggle('border-white/10', !active);
+            });
+        }
+
+        function selectStreetAdSlide(idx) {
+            streetAdIndex = (idx + streetAdSlides.length) % streetAdSlides.length;
+            renderStreetAdSlide();
+        }
+
+        function nextStreetAdSlide() {
+            selectStreetAdSlide(streetAdIndex + 1);
+        }
+
+        function prevStreetAdSlide() {
+            selectStreetAdSlide(streetAdIndex - 1);
+        }
+
+        function filterStreetAds(tier) {
+            const cards = document.querySelectorAll('.street-ad-card');
+            let firstMatching = -1;
+            cards.forEach((card, idx) => {
+                const match = tier === 'all' || card.dataset.tier === tier;
+                card.classList.toggle('hidden', !match);
+                if (match && firstMatching === -1) firstMatching = idx;
+            });
+            if (firstMatching !== -1) selectStreetAdSlide(firstMatching);
+        }
 
         function updateGarageLocks() {
             const tiers = [
