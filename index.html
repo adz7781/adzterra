@@ -190,6 +190,7 @@
                 <button type="button" onclick="showLandingPage()" class="px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">🏠 Giriş</button>
                 <button type="button" onclick="openUpdatesModal()" class="px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 cursor-pointer">✨ Yenilikler</button>
                 <button id="tab-street" type="button" onclick="switchTab('street')" class="tab-btn tab-active px-3 py-1.5 rounded-full cursor-pointer">🏗️ 3D Sokak</button>
+                <button id="tab-avatar" type="button" onclick="switchTab('avatar')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">🧬 Avatar</button>
                 <button id="tab-ads" type="button" onclick="switchTab('ads')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">📺 Reklam</button>
                 <button id="tab-games" type="button" onclick="switchTab('games')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">🎮 Oyunlar</button>
                 <button id="tab-jukebox" type="button" onclick="switchTab('jukebox')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">🎵 Müzik</button>
@@ -214,71 +215,124 @@
                         <div class="pl-3 space-y-0.5 text-[11px] text-white/75">
                             <button type="button" onclick="selectStreetShopType('market')" class="block w-full text-left py-1 hover:text-amber-300 cursor-pointer">🛒 Market</button>
                             <button type="button" onclick="selectStreetShopType('cafe')" class="block w-full text-left py-1 hover:text-amber-300 cursor-pointer">☕ Cafe</button>
-                            <button type="button" onclick="selectStreetShopType('barber')" class="block w-full text-left py-1 hover:text-amber-300 cursor-pointer">✂️ Berber</button>
-                            <button type="button" onclick="selectStreetShopType('tailor')" class="block w-full text-left py-1 hover:text-amber-300 cursor-pointer">🧵 Terzi</button>
-                        </div>
-                        <button type="button" onclick="document.getElementById('street-sign-input')?.focus()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-white/85 font-semibold cursor-pointer">🪧 Dış Cephe &amp; Tabela</button>
-                        <button type="button" onclick="showStreetToast('🧺 Vitrin & Dekor aktif')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-white/85 font-semibold cursor-pointer">🧺 Vitrin &amp; Dekor</button>
-                        <div class="px-3 pt-1.5 text-[10px] font-black text-white/45">SOKAK DETAYLARI</div>
-                        <button type="button" onclick="showStreetToast('🌳 Ağaçlar eklendi')" class="w-full text-left px-3 py-1 pl-5 hover:text-emerald-300 text-white/75 cursor-pointer">🌳 Trees</button>
-                        <button type="button" onclick="showStreetToast('🪑 Banklar eklendi')" class="w-full text-left px-3 py-1 pl-5 hover:text-amber-300 text-white/75 cursor-pointer">🪑 Benches</button>
-                        <button type="button" onclick="showStreetToast('💡 Işıklar açıldı')" class="w-full text-left px-3 py-1 pl-5 hover:text-yellow-300 text-white/75 cursor-pointer">💡 Lights</button>
-                        <div class="px-3 pt-1.5 text-[10px] font-black text-white/45">MAHALLE TEMASI</div>
-                        <button type="button" onclick="applyStreetTheme('tarihi')" class="w-full text-left px-3 py-1 pl-5 hover:text-amber-300 text-white/75 cursor-pointer">🏛️ Tarihi</button>
-                        <button type="button" onclick="applyStreetTheme('modern')" class="w-full text-left px-3 py-1 pl-5 hover:text-cyan-300 text-white/75 cursor-pointer">🏢 Modern</button>
-                        <button type="button" onclick="applyStreetTheme('sahil')" class="w-full text-left px-3 py-1 pl-5 hover:text-sky-300 text-white/75 cursor-pointer">🏖️ Sahil</button>
+        <!-- 2. SEKME: AI 3D AVATAR STÜDYOSU (3D SOKAK İLE AYNI 3 PANELLİ DÜZEN) -->
+        <section id="view-avatar" class="tab-view hidden space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+                <!-- SOL PANEL -->
+                <aside class="lg:col-span-2 bg-[#141923] text-white rounded-3xl p-3 border border-white/10 space-y-1.5 text-xs flex flex-col justify-between shadow-xl">
+                    <div class="space-y-1">
+                        <div class="px-2.5 py-1.5 text-[10px] font-black text-cyan-300 uppercase tracking-wider">🧬 Avatar Stüdyosu</div>
+                        <button type="button" onclick="selectAvatarStyle('esnaf')" class="w-full text-left px-3 py-2 rounded-xl bg-cyan-600/25 border border-cyan-400/50 text-white font-bold cursor-pointer">🧑‍🍳 Esnaf Stili</button>
+                        <button type="button" onclick="selectAvatarStyle('modern')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-white/85 font-semibold cursor-pointer">🧥 Modern Şehirli</button>
+                        <button type="button" onclick="selectAvatarStyle('spor')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-white/85 font-semibold cursor-pointer">🏃 Spor / Sokak</button>
+                        <button type="button" onclick="selectAvatarStyle('pati')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-white/85 font-semibold cursor-pointer">🐾 Pati Dostu</button>
+                        <div class="px-3 pt-2 text-[10px] font-black text-white/45">POZ &amp; İFADE</div>
+                        <button type="button" onclick="showStreetToast('👋 Karşılama pozu aktif')" class="w-full text-left px-3 py-1 pl-5 hover:text-cyan-300 text-white/75 cursor-pointer">👋 Karşılama</button>
+                        <button type="button" onclick="showStreetToast('😎 Özgüvenli duruş')" class="w-full text-left px-3 py-1 pl-5 hover:text-amber-300 text-white/75 cursor-pointer">😎 Özgüvenli</button>
+                        <button type="button" onclick="showStreetToast('🎉 Kutlama pozu')" class="w-full text-left px-3 py-1 pl-5 hover:text-emerald-300 text-white/75 cursor-pointer">🎉 Kutlama</button>
                     </div>
                     <label class="block w-full mt-2 py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-[11px] font-bold text-center cursor-pointer">
-                        🖼️ Görsel Yükle
-                        <input type="file" accept="image/*" onchange="handleStreetPhotoUpload(event)" class="hidden" />
+                        🖼️ Avatar Yükle
+                        <input type="file" accept="image/*" onchange="handleAvatarPhotoUpload(event)" class="hidden" />
                     </label>
                 </aside>
 
-                <!-- ORTA ALAN: 1.JPEG SAHNESİ -->
-                <div class="lg:col-span-7 relative h-[520px] rounded-3xl overflow-hidden border-2 border-amber-400/50 shadow-2xl bg-[#0B1018]">
-                    <img id="street-ref-img"
-                         src="1.jpeg"
-                         onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';"
-                         alt="3D Sokak Referans Görseli"
+                <!-- ORTA ALAN: AVATAR VİTRİN SAHNESİ -->
+                <div class="lg:col-span-7 relative h-[520px] rounded-3xl overflow-hidden border-2 border-cyan-400/50 shadow-2xl bg-[#090D16]">
+                    <img id="avatar-ref-img"
+                         src="Gemini_Generated_Image.jpeg"
+                         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=85';"
+                         alt="3D Avatar Referans Görseli"
                          class="w-full h-full object-cover transition-all duration-300" />
-                    <div id="street-tint-layer" class="pointer-events-none absolute inset-0 transition-all duration-300"></div>
-                    <div class="pointer-events-none absolute top-[24%] left-[44%] -translate-x-1/2 z-20 px-4 py-1.5 rounded-md bg-[#F4EFE6]/95 border-2 border-[#3B332C] shadow-lg text-center">
-                        <div id="street-live-sign" class="text-[11px] sm:text-sm font-black tracking-wider text-[#26211D]">BİZİM MAHALLE</div>
-                        <div id="street-live-sub" class="text-[8px] font-bold tracking-widest text-[#5C5346]">MANAV &amp; KAHVE</div>
+                    <div id="avatar-tint-layer" class="pointer-events-none absolute inset-0 transition-all duration-300"></div>
+                    <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cyan-400 text-[#052E16] text-[10px] font-black shadow">
+                        🧬 3D AVATAR VİTRİNİ • <span id="avatar-live-name">ADZ KULLANICISI</span>
                     </div>
-                    <div class="absolute bottom-3 left-3 z-30 flex flex-col gap-1.5 text-[11px] font-bold">
-                        <button type="button" onclick="resetStreetRef()" class="px-3 py-1.5 rounded-lg bg-slate-900/85 border border-white/20 text-white text-left cursor-pointer hover:bg-slate-800">🚶 Yaya Gözü / Sokak Görünümü</button>
-                        <button type="button" onclick="toggleStreetDayNight()" class="px-3 py-1.5 rounded-lg bg-slate-900/85 border border-amber-400/35 text-amber-200 text-left cursor-pointer hover:bg-slate-800">☀️🌙 Gündüz / Gece</button>
+                    <!-- Canlı Fiziksel Özellik Özeti -->
+                    <div id="avatar-traits-badge" class="absolute top-12 left-3 z-20 max-w-[260px] px-3 py-2 rounded-2xl bg-slate-950/80 border border-cyan-400/35 text-[10px] text-white/90 font-semibold backdrop-blur space-y-0.5">
+                        <div>📏 Boy/Kilo: <span id="av-sum-body" class="text-cyan-300 font-black">175 cm • 72 kg</span></div>
+                        <div>💇 Saç/Kaş: <span id="av-sum-hair" class="text-amber-300 font-black">Kısa • Doğal Kaş</span></div>
+                        <div>👁️ Göz/Burun/Dudak: <span id="av-sum-face" class="text-emerald-300 font-black">Kahve • Düz • Normal</span></div>
                     </div>
-                    <button type="button" onclick="zoomStreetRef(1.12)" class="absolute bottom-3 right-3 z-30 w-12 h-12 rounded-full bg-slate-900/85 border border-white/25 text-white text-xs font-black cursor-pointer hover:border-amber-400">360°</button>
-                    <div id="street-ref-toast" class="hidden absolute top-3 left-3 z-30 px-3 py-1.5 rounded-lg bg-slate-950/90 border border-amber-400/50 text-amber-200 text-xs font-bold"></div>
+                    <div class="absolute bottom-3 left-3 z-30 flex flex-wrap gap-2 text-[11px] font-bold">
+                        <button type="button" onclick="resetAvatarRef()" class="px-3 py-1.5 rounded-lg bg-slate-900/85 border border-white/20 text-white cursor-pointer hover:bg-slate-800">🔄 Görünümü Sıfırla</button>
+                        <button type="button" onclick="toggleAvatarLight()" class="px-3 py-1.5 rounded-lg bg-slate-900/85 border border-cyan-400/35 text-cyan-200 cursor-pointer hover:bg-slate-800">💡 Stüdyo Işığı</button>
+                    </div>
+                    <button type="button" onclick="zoomAvatarRef(1.12)" class="absolute bottom-3 right-3 z-30 w-12 h-12 rounded-full bg-slate-900/85 border border-white/25 text-white text-xs font-black cursor-pointer hover:border-cyan-400">360°</button>
                 </div>
 
-                <!-- SAĞ PANEL (DÜZELTİLDİ: Eksik renk ve saat kontrolleri eklendi) -->
-                <aside class="lg:col-span-3 bg-[#141923] text-white rounded-3xl p-4 border border-white/10 space-y-3.5 text-xs shadow-xl">
-                    <h2 class="text-sm font-black text-white tracking-wide">MAHALLE &amp; DÜKKAN ÖZELLEŞTİRME</h2>
+                <!-- SAĞ PANEL: AVATAR ÖZELLEŞTİRME -->
+                <aside class="lg:col-span-3 bg-[#141923] text-white rounded-3xl p-4 border border-white/10 space-y-2.5 text-xs shadow-xl overflow-y-auto max-h-[520px]">
+                    <h2 class="text-sm font-black text-white tracking-wide">AVATAR &amp; GÖRÜNÜM ÖZELLEŞTİRME</h2>
                     <div class="space-y-1">
-                        <label for="street-sign-input" class="text-[11px] font-bold text-white/65">Tabela Yazısı</label>
-                        <input id="street-sign-input" type="text" value="BİZİM MAHALLE" oninput="updateStreetSignText(this.value)" class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-white/15 text-xs font-black text-amber-200" />
+                        <label for="avatar-name-input" class="text-[11px] font-bold text-white/65">Avatar Adı</label>
+                        <input id="avatar-name-input" type="text" value="ADZ KULLANICISI" oninput="updateAvatarName(this.value)" class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-white/15 text-xs font-black text-cyan-200" />
                     </div>
+
+                    <!-- Boy & Kilo -->
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="space-y-0.5">
+                            <div class="flex justify-between text-[10px] font-bold text-white/65"><span>Boy</span><span id="av-height-val" class="text-cyan-300">175 cm</span></div>
+                            <input id="av-height" type="range" min="150" max="205" value="175" oninput="updateAvatarTraits()" class="w-full accent-cyan-400 cursor-pointer" />
+                        </div>
+                        <div class="space-y-0.5">
+                            <div class="flex justify-between text-[10px] font-bold text-white/65"><span>Kilo</span><span id="av-weight-val" class="text-cyan-300">72 kg</span></div>
+                            <input id="av-weight" type="range" min="45" max="130" value="72" oninput="updateAvatarTraits()" class="w-full accent-cyan-400 cursor-pointer" />
+                        </div>
+                    </div>
+
+                    <!-- Saç, Kaş, Göz, Burun, Dudak -->
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <div class="space-y-0.5">
+                            <label for="av-hair" class="text-[10px] font-bold text-white/65">Saç</label>
+                            <select id="av-hair" onchange="updateAvatarTraits()" class="w-full px-2 py-1.5 rounded-lg bg-[#0B1120] border border-white/15 text-white font-semibold">
+                                <option>Kısa</option><option>Uzun</option><option>Dalgalı</option><option>Kıvırcık</option><option>Topuz</option><option>Kel</option>
+                            </select>
+                        </div>
+                        <div class="space-y-0.5">
+                            <label for="av-brow" class="text-[10px] font-bold text-white/65">Kaş</label>
+                            <select id="av-brow" onchange="updateAvatarTraits()" class="w-full px-2 py-1.5 rounded-lg bg-[#0B1120] border border-white/15 text-white font-semibold">
+                                <option>Doğal Kaş</option><option>Kalın Kaş</option><option>İnce Kaş</option><option>Kavisli Kaş</option><option>Düz Kaş</option>
+                            </select>
+                        </div>
+                        <div class="space-y-0.5">
+                            <label for="av-eye" class="text-[10px] font-bold text-white/65">Göz</label>
+                            <select id="av-eye" onchange="updateAvatarTraits()" class="w-full px-2 py-1.5 rounded-lg bg-[#0B1120] border border-white/15 text-white font-semibold">
+                                <option>Kahve</option><option>Siyah</option><option>Ela</option><option>Yeşil</option><option>Mavi</option>
+                            </select>
+                        </div>
+                        <div class="space-y-0.5">
+                            <label for="av-nose" class="text-[10px] font-bold text-white/65">Burun</label>
+                            <select id="av-nose" onchange="updateAvatarTraits()" class="w-full px-2 py-1.5 rounded-lg bg-[#0B1120] border border-white/15 text-white font-semibold">
+                                <option>Düz</option><option>Küçük</option><option>Kemerli</option><option>Geniş</option><option>Kalkık</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-0.5 text-[11px]">
+                        <label for="av-lip" class="text-[10px] font-bold text-white/65">Dudak</label>
+                        <select id="av-lip" onchange="updateAvatarTraits()" class="w-full px-2 py-1.5 rounded-lg bg-[#0B1120] border border-white/15 text-white font-semibold">
+                            <option>Normal</option><option>Dolgun</option><option>İnce</option><option>Kavisli</option>
+                        </select>
+                    </div>
+
                     <div class="space-y-1.5">
-                        <div class="text-[11px] font-bold text-white/65">Tente &amp; Cephe Rengi</div>
+                        <div class="text-[11px] font-bold text-white/65">Atmosfer &amp; Işık Rengi</div>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="setStreetTint('rgba(220,38,38,0.16)')" class="w-7 h-7 rounded-lg bg-red-600 cursor-pointer border border-white/30"></button>
-                            <button type="button" onclick="setStreetTint('rgba(30,58,138,0.22)')" class="w-7 h-7 rounded-lg bg-blue-900 cursor-pointer border border-white/30"></button>
-                            <button type="button" onclick="setStreetTint('rgba(21,128,61,0.22)')" class="w-7 h-7 rounded-lg bg-green-700 cursor-pointer border border-white/30"></button>
-                            <button type="button" onclick="setStreetTint('rgba(234,88,12,0.22)')" class="w-7 h-7 rounded-lg bg-orange-600 cursor-pointer border border-white/30"></button>
-                            <button type="button" onclick="setStreetTint('transparent')" class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-bold cursor-pointer">Temizle</button>
+                            <button type="button" onclick="setAvatarTint('rgba(6,182,212,0.18)')" class="w-7 h-7 rounded-lg bg-cyan-500 cursor-pointer border border-white/30"></button>
+                            <button type="button" onclick="setAvatarTint('rgba(245,158,11,0.18)')" class="w-7 h-7 rounded-lg bg-amber-500 cursor-pointer border border-white/30"></button>
+                            <button type="button" onclick="setAvatarTint('rgba(168,85,247,0.20)')" class="w-7 h-7 rounded-lg bg-purple-600 cursor-pointer border border-white/30"></button>
+                            <button type="button" onclick="setAvatarTint('rgba(16,185,129,0.18)')" class="w-7 h-7 rounded-lg bg-emerald-500 cursor-pointer border border-white/30"></button>
+                            <button type="button" onclick="setAvatarTint('transparent')" class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-bold cursor-pointer">Temizle</button>
                         </div>
                     </div>
                     <div class="space-y-1">
                         <div class="flex justify-between text-[11px] font-bold text-white/65">
-                            <span>Günün Saati</span>
-                            <span id="street-time-label" class="text-amber-300">Öğle</span>
+                            <span>Yakınlaştırma</span>
+                            <span id="avatar-zoom-label" class="text-cyan-300">1.0x</span>
                         </div>
-                        <input id="street-time-slider" type="range" min="0" max="3" value="1" oninput="setStreetTimeOfDay(Number(this.value))" class="w-full accent-amber-400 cursor-pointer" />
+                        <input id="avatar-zoom-slider" type="range" min="1" max="1.35" step="0.05" value="1" oninput="setAvatarZoom(Number(this.value))" class="w-full accent-cyan-400 cursor-pointer" />
                     </div>
-                    <button type="button" onclick="saveStreetDesign()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-[#1C1917] font-black cursor-pointer shadow-lg">💾 Mahallede Yaşat (+50 ADZ)</button>
+                    <button type="button" onclick="saveAvatarDesign()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-[#052E16] font-black cursor-pointer shadow-lg">💾 Avatarı Kaydet (+50 ADZ)</button>
                 </aside>
             </div>
         </section>
@@ -410,6 +464,7 @@
     <script>
         let points = Number(localStorage.getItem('adz_points')) || 450;
         let sScale = 1, sTime = 1, patiScore = 0;
+        let aScale = 1, aBright = true;
 
         function initSavedState() {
             const el = document.getElementById('adz-points');
@@ -421,6 +476,21 @@
                 if (inp) inp.value = savedSign;
                 if (live) live.textContent = savedSign;
             }
+            const savedAvatarName = localStorage.getItem('adz_avatar_name');
+            if (savedAvatarName) {
+                const aInp = document.getElementById('avatar-name-input');
+                const aLive = document.getElementById('avatar-live-name');
+                if (aInp) aInp.value = savedAvatarName;
+                if (aLive) aLive.textContent = savedAvatarName;
+            }
+            const savedTraits = JSON.parse(localStorage.getItem('adz_avatar_traits') || 'null');
+            if (savedTraits) {
+                ['height', 'weight', 'hair', 'brow', 'eye', 'nose', 'lip'].forEach(k => {
+                    const el = document.getElementById('av-' + k);
+                    if (el && savedTraits[k]) el.value = savedTraits[k];
+                });
+            }
+            updateAvatarTraits();
             renderSavedShops();
             updateGarageLocks();
         }
@@ -608,6 +678,96 @@
             r.readAsDataURL(f);
         }
         function saveStreetDesign() { addPoints(50, '💾 Mahallede yaşatıldı'); }
+        function updateAvatarName(v) {
+            const name = (v || 'ADZ KULLANICISI').toUpperCase().slice(0, 24);
+            localStorage.setItem('adz_avatar_name', name);
+            const el = document.getElementById('avatar-live-name');
+            if (el) el.textContent = name;
+        }
+        function updateAvatarTraits() {
+            const traits = {
+                height: document.getElementById('av-height')?.value || '175',
+                weight: document.getElementById('av-weight')?.value || '72',
+                hair: document.getElementById('av-hair')?.value || 'Kısa',
+                brow: document.getElementById('av-brow')?.value || 'Doğal Kaş',
+                eye: document.getElementById('av-eye')?.value || 'Kahve',
+                nose: document.getElementById('av-nose')?.value || 'Düz',
+                lip: document.getElementById('av-lip')?.value || 'Normal'
+            };
+            localStorage.setItem('adz_avatar_traits', JSON.stringify(traits));
+            const hVal = document.getElementById('av-height-val');
+            const wVal = document.getElementById('av-weight-val');
+            const sBody = document.getElementById('av-sum-body');
+            const sHair = document.getElementById('av-sum-hair');
+            const sFace = document.getElementById('av-sum-face');
+            if (hVal) hVal.textContent = traits.height + ' cm';
+            if (wVal) wVal.textContent = traits.weight + ' kg';
+            if (sBody) sBody.textContent = `${traits.height} cm • ${traits.weight} kg`;
+            if (sHair) sHair.textContent = `${traits.hair} • ${traits.brow}`;
+            if (sFace) sFace.textContent = `${traits.eye} • ${traits.nose} • ${traits.lip}`;
+            const img = document.getElementById('avatar-ref-img');
+            if (img) {
+                const scaleY = (Number(traits.height) / 175).toFixed(2);
+                const scaleX = (0.88 + (Number(traits.weight) / 130) * 0.28).toFixed(2);
+                img.style.transform = `scale(${(aScale * scaleX).toFixed(2)}, ${(aScale * scaleY).toFixed(2)})`;
+            }
+        }
+        function selectAvatarStyle(style) {
+            const map = {
+                esnaf: 'ESNAF AVATARI',
+                modern: 'MODERN ŞEHİRLİ',
+                spor: 'SOKAK STİLİ',
+                pati: 'PATİ DOSTU'
+            };
+            const label = map[style] || map.esnaf;
+            updateAvatarName(label);
+            const inp = document.getElementById('avatar-name-input');
+            if (inp) inp.value = label;
+            showStreetToast('🧬 ' + label);
+        }
+        function setAvatarTint(color) {
+            const layer = document.getElementById('avatar-tint-layer');
+            if (layer) layer.style.background = color;
+            showStreetToast(color === 'transparent' ? '🎨 Atmosfer temizlendi' : '🎨 Stüdyo ışığı güncellendi');
+        }
+        function setAvatarZoom(val) {
+            aScale = val;
+            const img = document.getElementById('avatar-ref-img');
+            const lbl = document.getElementById('avatar-zoom-label');
+            if (img) img.style.transform = `scale(${val})`;
+            if (lbl) lbl.textContent = val.toFixed(2) + 'x';
+        }
+        function zoomAvatarRef(f) {
+            const next = aScale >= 1.25 ? 1 : Math.min(1.35, aScale * f);
+            const sl = document.getElementById('avatar-zoom-slider');
+            if (sl) sl.value = next;
+            setAvatarZoom(next);
+        }
+        function resetAvatarRef() {
+            const sl = document.getElementById('avatar-zoom-slider');
+            if (sl) sl.value = 1;
+            setAvatarZoom(1);
+            setAvatarTint('transparent');
+            showStreetToast('🔄 Avatar görünümü sıfırlandı');
+        }
+        function toggleAvatarLight() {
+            aBright = !aBright;
+            const img = document.getElementById('avatar-ref-img');
+            if (img) img.style.filter = aBright ? 'brightness(1.0)' : 'brightness(0.62) contrast(1.15)';
+            showStreetToast(aBright ? '☀️ Normal Stüdyo Işığı' : '🌙 Sinematik Gece Işığı');
+        }
+        function handleAvatarPhotoUpload(e) {
+            const f = e?.target?.files?.[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                const img = document.getElementById('avatar-ref-img');
+                if (img && ev.target?.result) img.src = ev.target.result;
+                showStreetToast('🖼️ Avatar görseli yüklendi');
+            };
+            r.readAsDataURL(f);
+        }
+        function saveAvatarDesign() { addPoints(50, '💾 Avatar kaydedildi'); }
         function showStreetToast(msg) {
             const el = document.getElementById('street-ref-toast');
             if (!el) return;
