@@ -394,124 +394,235 @@
         </section>
 
         <!-- DİĞER SEKMELER -->
-        <section id="view-ads" class="tab-view hidden bg-white rounded-3xl p-6 border border-[#1C1917]/10 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+        <section id="view-ads" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-5 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                 <div>
-                    <h2 class="text-lg font-black">📺 Reklam &amp; Ekonomi Vitrini</h2>
-                    <p class="text-xs text-stone-600">Yerel esnaf vitrini ve sponsorluk alanları. Gelirlerin %10'u Pati Fonu'na aktarılır.</p>
+                    <h2 class="text-lg font-black text-amber-300">📺 Reklam &amp; Ekonomi Vitrini</h2>
+                    <p class="text-xs text-white/70">Yerel esnaf vitrini, sponsorlu görseller ve kampanya alanları. Gelirlerin %10'u Pati Fonu'na aktarılır.</p>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-black">🐾 %10 Pati Fonu Aktif</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-black">🐾 %10 Pati Fonu Aktif</span>
             </div>
+
+            <!-- Görsel Reklam Vitrini -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-amber-400/35">
+                    <img src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="Sokak Vitrini Reklamı" class="w-full h-32 object-cover" />
+                    <div class="p-3 space-y-1">
+                        <div class="text-[10px] font-black text-amber-300 uppercase">SPONSORLU SOKAK</div>
+                        <div class="font-black text-sm">Kurtuluş Çarşı Vitrini</div>
+                        <div class="text-white/65">3D Sokak'ta öne çıkan esnaf cephesi.</div>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-cyan-400/35">
+                    <img src="watermarked_img_10327617768728277019.webp" onerror="this.onerror=null; this.src='Gemini_Generated_Image.jpeg';" alt="Günün Kahramanı Kampanyası" class="w-full h-32 object-cover object-top" />
+                    <div class="p-3 space-y-1">
+                        <div class="text-[10px] font-black text-cyan-300 uppercase">SOSYAL SORUMLULUK</div>
+                        <div class="font-black text-sm">Aysun Tırnakcı • Pati Fonu</div>
+                        <div class="text-white/65">Sokak dostları yürüyüşü ve mama desteği.</div>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-emerald-400/35">
+                    <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Avatar Stüdyosu Vitrin" class="w-full h-32 object-cover" />
+                    <div class="p-3 space-y-1">
+                        <div class="text-[10px] font-black text-emerald-300 uppercase">MARKA ELÇİSİ</div>
+                        <div class="font-black text-sm">Özel Avatar &amp; Tabela Paketi</div>
+                        <div class="text-white/65">Kendi yüzün ve markanla mahallede yer al.</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <form onsubmit="addLocalShop(event)" class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3 text-xs">
-                    <div class="font-black text-sm">🏪 Dükkanını Ücretsiz Ekle (+40 ADZ)</div>
-                    <input id="shop-form-name" type="text" required placeholder="Dükkan Adı (ör. Çınar Kafe)" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white font-semibold" />
+                <form onsubmit="addLocalShop(event)" class="p-4 rounded-2xl bg-[#0B1120] border border-white/15 space-y-3 text-xs">
+                    <div class="font-black text-sm text-amber-300">🏪 Dükkanını Ücretsiz Ekle (+40 ADZ)</div>
+                    <input id="shop-form-name" type="text" required placeholder="Dükkan Adı (ör. Çınar Kafe)" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-[#141923] text-white font-semibold" />
                     <div class="grid grid-cols-2 gap-2">
-                        <input id="shop-form-city" type="text" required placeholder="Şehir (ör. Tekirdağ)" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white font-semibold" />
-                        <select id="shop-form-cat" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white font-semibold">
+                        <input id="shop-form-city" type="text" required placeholder="Şehir (ör. Tekirdağ)" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-[#141923] text-white font-semibold" />
+                        <select id="shop-form-cat" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-[#141923] text-white font-semibold">
                             <option value="Kafe &amp; Fırın">☕ Kafe &amp; Fırın</option>
                             <option value="Market &amp; Manav">🛒 Market &amp; Manav</option>
                             <option value="Berber &amp; Kuaför">✂️ Berber &amp; Kuaför</option>
                             <option value="Terzi &amp; Atölye">🧵 Terzi &amp; Atölye</option>
                         </select>
                     </div>
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1C1917] text-amber-300 font-black cursor-pointer hover:bg-stone-800">🚀 Vitrinde &amp; Akışta Yayınla</button>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#1C1917] font-black cursor-pointer hover:bg-amber-300">🚀 Vitrinde &amp; Akışta Yayınla</button>
                 </form>
-                <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 space-y-2 text-xs">
-                    <div class="font-black text-sm text-amber-900">💼 Sponsorluk &amp; Yatırımcı Özeti</div>
-                    <p class="text-stone-700 leading-relaxed">Eklediğin her işletme anında <b>Emek &amp; Tanıtım Akışı</b> sekmesinde kart olarak görünür ve tarayıcında kalıcı olarak saklanır.</p>
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-400/30 space-y-2 text-xs">
+                    <div class="font-black text-sm text-amber-300">💼 Sponsorluk &amp; Yatırımcı Özeti</div>
+                    <p class="text-white/80 leading-relaxed">Eklediğin her işletme anında <b>Emek &amp; Tanıtım Akışı</b> sekmesinde kart olarak görünür ve tarayıcında kalıcı olarak saklanır.</p>
                     <div class="pt-2 flex flex-wrap gap-2">
                         <button type="button" onclick="switchTab('feed')" class="px-3 py-1.5 rounded-lg bg-amber-400 text-[#1C1917] font-black cursor-pointer">🔥 Akışı Gör</button>
-                        <a href="mailto:adzemr7@gmail.com" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 font-bold">✉️ İletişim</a>
+                        <a href="mailto:adzemr7@gmail.com" class="px-3 py-1.5 rounded-lg bg-[#0B1120] border border-amber-400/40 text-amber-200 font-bold">✉️ İletişim</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="view-games" class="tab-view hidden bg-white rounded-3xl p-6 border border-[#1C1917]/10 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+        <section id="view-games" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-5 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                 <div>
-                    <h2 class="text-lg font-black">🎮 Oyun Merkezi</h2>
-                    <p class="text-xs text-stone-600">Sayfa içi hızlı mini oyunla anında ADZ Puanı kazan!</p>
+                    <h2 class="text-lg font-black text-emerald-300">🎮 Oyun Merkezi</h2>
+                    <p class="text-xs text-white/70">Sayfa içi oyunlar ve harici arcade/fizik portalları ile ADZ Puanı kazan!</p>
                 </div>
-                <div class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">Skor: <span id="pati-score">0</span></div>
+                <div class="px-3 py-1 rounded-full bg-amber-400 text-[#1C1917] text-xs font-black">Skor: <span id="pati-score">0</span></div>
             </div>
-            <div class="relative h-64 rounded-2xl bg-gradient-to-b from-sky-100 to-emerald-100 border-2 border-emerald-300 overflow-hidden select-none">
+
+            <!-- Oyun Kartları (Görseller + Harici Portallar) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-emerald-400/35">
+                    <img src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="Mahalle Refleks" class="w-full h-24 object-cover" />
+                    <div class="p-3 space-y-1.5">
+                        <div class="font-black text-sm">🐾 Pati Mama Avı</div>
+                        <p class="text-white/65">Aşağıdaki sahnede kaçan patiyi yakala (+5 ADZ).</p>
+                        <button type="button" onclick="showStreetToast('🎮 Pati Mama Avı aktif!')" class="px-3 py-1.5 rounded-lg bg-emerald-400 text-[#052E16] font-black cursor-pointer">Oyna</button>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-cyan-400/35">
+                    <img src="Gemini_Generated_Image (1).jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="3D Sokak Yarışı" class="w-full h-24 object-cover" />
+                    <div class="p-3 space-y-1.5">
+                        <div class="font-black text-sm">🏎️ Sokak Drift Arcade</div>
+                        <p class="text-white/65">Harici WebGL oyun portalında yarış (+20 ADZ).</p>
+                        <a href="https://poki.com/" target="_blank" rel="noopener" onclick="addPoints(20, '🎮 Arcade açıldı')" class="inline-block px-3 py-1.5 rounded-lg bg-cyan-400 text-[#052E16] font-black">Portalı Aç ↗</a>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-amber-400/35">
+                    <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Zeka & Refleks" class="w-full h-24 object-cover" />
+                    <div class="p-3 space-y-1.5">
+                        <div class="font-black text-sm">🧩 Mahalle Bulmaca</div>
+                        <p class="text-white/65">Günlük refleks &amp; bulmaca görevi (+20 ADZ).</p>
+                        <a href="https://yandex.com.tr/games/" target="_blank" rel="noopener" onclick="addPoints(20, '🧩 Oyun açıldı')" class="inline-block px-3 py-1.5 rounded-lg bg-amber-400 text-[#1C1917] font-black">Oyna ↗</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative h-64 rounded-2xl bg-gradient-to-b from-sky-900/60 to-emerald-950/80 border-2 border-emerald-400/40 overflow-hidden select-none">
                 <button id="pati-target-btn" type="button" onclick="catchPatiTreat()" style="left:45%; top:40%;" class="absolute px-3 py-2 rounded-2xl bg-white shadow-lg border-2 border-amber-400 text-2xl cursor-pointer transition-all duration-150 hover:scale-110">
                     🐾
                 </button>
-                <div class="absolute bottom-2 left-3 text-[11px] font-bold text-emerald-900/80">Pati simgesine tıkla, mama topla ve her tıkta +5 ADZ kazan!</div>
+                <div class="absolute bottom-2 left-3 text-[11px] font-bold text-emerald-200">Pati simgesine tıkla, mama topla ve her tıkta +5 ADZ kazan!</div>
             </div>
         </section>
 
-        <section id="view-jukebox" class="tab-view hidden bg-white rounded-3xl p-6 border border-[#1C1917]/10 space-y-4">
-            <div>
-                <h2 class="text-lg font-black">🎵 Müzik Kutusu &amp; Ambiyans</h2>
-                <p class="text-xs text-stone-600">3D Sokak tasarlarken dinleyebileceğin hafif sokak ambiyansları.</p>
+        <section id="view-jukebox" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-5 shadow-xl">
+            <div class="border-b border-white/10 pb-3">
+                <h2 class="text-lg font-black text-pink-300">🎵 Müzik Kutusu, Radyolar &amp; Şarkılar</h2>
+                <p class="text-xs text-white/70">Canlı radyo kanalları, şarkı listesi ve 3D Sokak ambiyansları.</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <button type="button" onclick="playAmbience('☕ Kafe Ambiyansı')" class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left space-y-1 cursor-pointer">
-                    <div class="text-2xl">☕</div>
-                    <div class="font-black">Kafe Lo-Fi</div>
-                    <div class="text-stone-600">Sakin mahalle kahvesi havası (+15 ADZ)</div>
-                </button>
-                <button type="button" onclick="playAmbience('🌧️ Yağmur Sesi')" class="p-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-left space-y-1 cursor-pointer">
-                    <div class="text-2xl">🌧️</div>
-                    <div class="font-black">Hafif Yağmur</div>
-                    <div class="text-stone-600">Akşamüstü dinlendirici yağmur (+15 ADZ)</div>
-                </button>
-                <button type="button" onclick="playAmbience('🌊 Sahil &amp; Martı')" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-left space-y-1 cursor-pointer">
-                    <div class="text-2xl">🌊</div>
-                    <div class="font-black">Sahil Esintisi</div>
-                    <div class="text-stone-600">Deniz kenarı esnaf sokağı (+15 ADZ)</div>
-                </button>
-            </div>
-            <div id="jukebox-status" class="p-3 rounded-xl bg-stone-100 text-xs font-bold text-stone-700">Şu an çalan: Yok (Bir ambiyans seç)</div>
-        </section>
 
-        <section id="view-feed" class="tab-view hidden bg-white rounded-3xl p-6 border border-[#1C1917]/10 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-lg font-black">🔥 Emek &amp; Tanıtım Akışı</h2>
-                    <p class="text-xs text-stone-600">Günün Kahramanı ve topluluk tarafından eklenen yerel esnaf vitrini.</p>
+            <!-- Canlı Radyolar -->
+            <div class="space-y-2">
+                <div class="text-xs font-black text-amber-300 uppercase">📻 Canlı Radyo İstasyonları</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <button type="button" onclick="tuneRadio('📻 Radyo Mahalle FM', 'https://streams.ilovemusic.de/iloveradio17.mp3')" class="p-4 rounded-2xl bg-[#0B1120] hover:bg-indigo-950 border border-indigo-400/35 text-left space-y-1 cursor-pointer">
+                        <div class="font-black text-sm text-indigo-300">📻 Radyo Mahalle FM</div>
+                        <div class="text-white/65">Lo-Fi &amp; Akustik Yayın (+15 ADZ)</div>
+                    </button>
+                    <button type="button" onclick="tuneRadio('📻 Retro Sokak Radyo', 'https://streams.ilovemusic.de/iloveradio109.mp3')" class="p-4 rounded-2xl bg-[#0B1120] hover:bg-rose-950 border border-rose-400/35 text-left space-y-1 cursor-pointer">
+                        <div class="font-black text-sm text-rose-300">📻 Retro Sokak Radyo</div>
+                        <div class="text-white/65">80s/90s Ritmler (+15 ADZ)</div>
+                    </button>
+                    <button type="button" onclick="tuneRadio('📻 Chill Lounge 3D', 'https://streams.ilovemusic.de/iloveradio14.mp3')" class="p-4 rounded-2xl bg-[#0B1120] hover:bg-cyan-950 border border-cyan-400/35 text-left space-y-1 cursor-pointer">
+                        <div class="font-black text-sm text-cyan-300">📻 Chill Lounge 3D</div>
+                        <div class="text-white/65">Sakin Şehir Akışı (+15 ADZ)</div>
+                    </button>
                 </div>
-                <button type="button" onclick="switchTab('ads')" class="px-3 py-1.5 rounded-full bg-[#1C1917] text-amber-300 text-xs font-black cursor-pointer">+ Dükkan Ekle</button>
             </div>
-            <div id="feed-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-300 flex items-center justify-between gap-3">
-                    <div>
-                        <div class="text-[10px] font-black text-amber-700 uppercase">🏆 Günün Kahramanı</div>
+
+            <!-- Şarkı Listesi & Ambiyans -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+                <div class="p-4 rounded-2xl bg-[#0B1120] border border-white/10 space-y-2">
+                    <div class="font-black text-amber-300">🎶 Öne Çıkan Şarkılar</div>
+                    <div class="flex items-center justify-between py-1.5 border-b border-white/10">
+                        <span>1. Gün Doğarken Kurtuluş</span>
+                        <button type="button" onclick="playAmbience('🎶 Gün Doğarken Kurtuluş')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#1C1917] font-black cursor-pointer">▶ Çal</button>
+                    </div>
+                    <div class="flex items-center justify-between py-1.5 border-b border-white/10">
+                        <span>2. Sahilde Kahve &amp; Martı</span>
+                        <button type="button" onclick="playAmbience('🎶 Sahilde Kahve & Martı')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#1C1917] font-black cursor-pointer">▶ Çal</button>
+                    </div>
+                    <div class="flex items-center justify-between py-1.5">
+                        <span>3. Gece Lambaları (ADZ Mix)</span>
+                        <button type="button" onclick="playAmbience('🎶 Gece Lambaları (ADZ Mix)')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#1C1917] font-black cursor-pointer">▶ Çal</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button type="button" onclick="playAmbience('☕ Kafe Ambiyansı')" class="p-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-left space-y-1 cursor-pointer">
+                        <div class="text-xl">☕</div>
+                        <div class="font-black">Kafe Lo-Fi</div>
+                        <div class="text-white/65">+15 ADZ</div>
+                    </button>
+                    <button type="button" onclick="playAmbience('🌧️ Yağmur Sesi')" class="p-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-left space-y-1 cursor-pointer">
+                        <div class="text-xl">🌧️</div>
+                        <div class="font-black">Hafif Yağmur</div>
+                        <div class="text-white/65">+15 ADZ</div>
+                    </button>
+                    <button type="button" onclick="playAmbience('🌊 Sahil &amp; Martı')" class="p-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-left space-y-1 cursor-pointer">
+                        <div class="text-xl">🌊</div>
+                        <div class="font-black">Sahil Esintisi</div>
+                        <div class="text-white/65">+15 ADZ</div>
+                    </button>
+                </div>
+            </div>
+
+            <audio id="adz-radio-audio" controls class="w-full rounded-xl"></audio>
+            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#0B1120] border border-white/10 text-xs font-bold text-amber-200">
+                <span id="jukebox-status">Şu an çalan: Yok (Bir radyo veya şarkı seç)</span>
+                <button type="button" onclick="stopRadio()" class="px-3 py-1 rounded-lg bg-rose-500/25 text-rose-200 border border-rose-400/40 cursor-pointer">⏹ Durdur</button>
+            </div>
+        </section>
+
+        <section id="view-feed" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-4 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div>
+                    <h2 class="text-lg font-black text-orange-300">🔥 Emek &amp; Tanıtım Akışı</h2>
+                    <p class="text-xs text-white/70">Günün Kahramanı, mahalle görselleri ve topluluk tarafından eklenen esnaf vitrini.</p>
+                </div>
+                <button type="button" onclick="switchTab('ads')" class="px-3 py-1.5 rounded-full bg-amber-400 text-[#1C1917] text-xs font-black cursor-pointer">+ Dükkan Ekle</button>
+            </div>
+            <div id="feed-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-[#0B1120] border border-amber-400/40 flex items-center gap-3">
+                    <img src="watermarked_img_10327617768728277019.webp" onerror="this.onerror=null; this.src='Gemini_Generated_Image.jpeg';" alt="Aysun Tırnakcı" class="w-16 h-20 rounded-xl object-cover object-top border border-amber-300/60 shrink-0" />
+                    <div class="min-w-0 flex-1">
+                        <div class="text-[10px] font-black text-amber-300 uppercase">🏆 Günün Kahramanı</div>
                         <div class="font-black text-sm">Aysun Tırnakcı</div>
-                        <div class="text-xs text-stone-600">Sokak Dostları Yürüyüşü • Gelirlerin %10'u can dostlarımıza!</div>
+                        <div class="text-xs text-white/70">Sokak Dostları Yürüyüşü • Gelirlerin %10'u can dostlarımıza!</div>
                     </div>
                     <button type="button" onclick="addPoints(10, '❤️ Destek beğenisi')" class="px-3 py-2 rounded-xl bg-amber-400 text-[#1C1917] text-xs font-black shrink-0 cursor-pointer">❤️ Beğen</button>
                 </div>
+                <div class="p-4 rounded-2xl bg-[#0B1120] border border-cyan-400/35 flex items-center gap-3">
+                    <img src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="3D Sokak Vitrini" class="w-20 h-16 rounded-xl object-cover border border-cyan-300/50 shrink-0" />
+                    <div class="min-w-0 flex-1">
+                        <div class="text-[10px] font-black text-cyan-300 uppercase">🏗️ 3D Sokak Vitrini</div>
+                        <div class="font-black text-sm">Bizim Mahalle Çarşısı</div>
+                        <div class="text-xs text-white/70">Canlı tabela ve ışık düzenlemeleri aktif.</div>
+                    </div>
+                    <button type="button" onclick="switchTab('street')" class="px-3 py-2 rounded-xl bg-cyan-400 text-[#052E16] text-xs font-black shrink-0 cursor-pointer">Git</button>
+                </div>
             </div>
         </section>
 
-        <section id="view-garage" class="tab-view hidden bg-white rounded-3xl p-6 border border-[#1C1917]/10 space-y-4">
-            <div>
-                <h2 class="text-lg font-black">🏎️ Garaj &amp; Görevler</h2>
-                <p class="text-xs text-stone-600">ADZ Puanın arttıkça araç kilitlerin otomatik olarak açılır!</p>
+        <section id="view-garage" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-4 shadow-xl">
+            <div class="border-b border-white/10 pb-3">
+                <h2 class="text-lg font-black text-amber-300">🏎️ Garaj &amp; Görevler</h2>
+                <p class="text-xs text-white/70">ADZ Puanın arttıkça araç kilitlerin otomatik olarak açılır!</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div id="garage-scooter" class="p-4 rounded-2xl border-2 border-stone-200 bg-stone-50 space-y-1">
-                    <div class="text-3xl">🛴</div>
-                    <div class="font-black text-sm">Elektrikli Scooter</div>
-                    <div class="text-stone-600">Gereken: 300 ADZ</div>
-                    <div class="garage-badge inline-block px-2 py-0.5 rounded-full bg-stone-200 font-black text-[10px]">Kontrol ediliyor...</div>
+                <div id="garage-scooter" class="p-4 rounded-2xl border-2 border-white/15 bg-[#0B1120] space-y-2">
+                    <img src="Gemini_Generated_Image (1).jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Scooter" class="w-full h-24 object-cover rounded-xl" />
+                    <div class="font-black text-sm">🛴 Elektrikli Scooter</div>
+                    <div class="text-white/65">Gereken: 300 ADZ</div>
+                    <div class="garage-badge inline-block px-2 py-0.5 rounded-full bg-white/10 font-black text-[10px]">Kontrol ediliyor...</div>
                 </div>
-                <div id="garage-motor" class="p-4 rounded-2xl border-2 border-stone-200 bg-stone-50 space-y-1">
-                    <div class="text-3xl">🏍️</div>
-                    <div class="font-black text-sm">Klasik Motor</div>
-                    <div class="text-stone-600">Gereken: 600 ADZ</div>
-                    <div class="garage-badge inline-block px-2 py-0.5 rounded-full bg-stone-200 font-black text-[10px]">Kontrol ediliyor...</div>
+                <div id="garage-motor" class="p-4 rounded-2xl border-2 border-white/15 bg-[#0B1120] space-y-2">
+                    <img src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="Motor" class="w-full h-24 object-cover rounded-xl" />
+                    <div class="font-black text-sm">🏍️ Klasik Motor</div>
+                    <div class="text-white/65">Gereken: 600 ADZ</div>
+                    <div class="garage-badge inline-block px-2 py-0.5 rounded-full bg-white/10 font-black text-[10px]">Kontrol ediliyor...</div>
                 </div>
-                <div id="garage-car" class="p-4 rounded-2xl border-2 border-stone-200 bg-stone-50 space-y-1">
-                    <div class="text-3xl">🏎️</div>
-                    <div class="font-black text-sm">Spor Araba</div>
-                    <div class="text-stone-600">Gereken: 1000 ADZ</div>
-                    <div class="garage-badge inline-block px-2 py-0.5 rounded-full bg-stone-200 font-black text-[10px]">Kontrol ediliyor...</div>
+                <div id="garage-car" class="p-4 rounded-2xl border-2 border-white/15 bg-[#0B1120] space-y-2">
+                    <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Spor Araba" class="w-full h-24 object-cover rounded-xl" />
+                    <div class="font-black text-sm">🏎️ Spor Araba</div>
+                    <div class="text-white/65">Gereken: 1000 ADZ</div>
+                    <div class="garage-badge inline-block px-2 py-0.5 rounded-full bg-white/10 font-black text-[10px]">Kontrol ediliyor...</div>
                 </div>
             </div>
         </section>
@@ -614,26 +725,25 @@
             addPoints(15, `🎵 ${label}`);
         }
 
-        function updateGarageLocks() {
-            const items = [
-                ['garage-scooter', 300],
-                ['garage-motor', 600],
-                ['garage-car', 1000]
-            ];
-            items.forEach(([id, req]) => {
-                const card = document.getElementById(id);
-                if (!card) return;
-                const badge = card.querySelector('.garage-badge');
-                const unlocked = points >= req;
-                card.classList.toggle('border-emerald-400', unlocked);
-                card.classList.toggle('bg-emerald-50', unlocked);
-                if (badge) {
-                    badge.textContent = unlocked ? '✅ Kilit Açıldı' : `🔒 ${req - points} ADZ daha lazım`;
-                    badge.className = unlocked
-                        ? 'garage-badge inline-block px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 font-black text-[10px]'
-                        : 'garage-badge inline-block px-2 py-0.5 rounded-full bg-stone-200 text-stone-700 font-black text-[10px]';
-                }
-            });
+        function tuneRadio(label, streamUrl) {
+            const audio = document.getElementById('adz-radio-audio');
+            const el = document.getElementById('jukebox-status');
+            if (audio) {
+                audio.src = streamUrl;
+                audio.play().catch(() => {});
+            }
+            if (el) el.textContent = `Şu an yayında: ${label}`;
+            addPoints(15, `📻 ${label}`);
+        }
+
+        function stopRadio() {
+            const audio = document.getElementById('adz-radio-audio');
+            const el = document.getElementById('jukebox-status');
+            if (audio) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+            if (el) el.textContent = 'Şu an çalan: Durduruldu';
         }
 
         function showLandingPage() { document.getElementById('landing-page')?.classList.remove('hidden'); }
@@ -824,6 +934,29 @@
             r.readAsDataURL(f);
         }
         function saveAvatarDesign() { addPoints(50, '💾 Avatar kaydedildi'); }
+
+        function updateGarageLocks() {
+            const tiers = [
+                { id: 'garage-scooter', min: 300, label: '🛴 Açık (Scooter)' },
+                { id: 'garage-motor', min: 600, label: '🏍️ Açık (Motor)' },
+                { id: 'garage-car', min: 1000, label: '🏎️ Açık (Spor Araba)' }
+            ];
+            tiers.forEach(t => {
+                const card = document.getElementById(t.id);
+                if (!card) return;
+                const badge = card.querySelector('.garage-badge');
+                const unlocked = points >= t.min;
+                card.classList.toggle('border-emerald-400/60', unlocked);
+                card.classList.toggle('border-white/15', !unlocked);
+                if (badge) {
+                    badge.textContent = unlocked ? t.label : `🔒 Kilitli (${t.min - points} ADZ kaldı)`;
+                    badge.className = unlocked
+                        ? 'garage-badge inline-block px-2 py-0.5 rounded-full bg-emerald-400 text-[#052E16] font-black text-[10px]'
+                        : 'garage-badge inline-block px-2 py-0.5 rounded-full bg-white/10 text-white/70 font-black text-[10px]';
+                }
+            });
+        }
+
         function showStreetToast(msg) {
             const el = document.getElementById('street-ref-toast');
             if (!el) return;
