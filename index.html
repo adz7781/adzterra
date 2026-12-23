@@ -947,119 +947,87 @@
                     <div class="garage-badge inline-block px-2 py-0.5 rounded-full bg-white/10 font-black text-[10px]">Kontrol ediliyor...</div>
                 </div>
             </div>
-        </section>
-        <section id="view-jukebox" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-5 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-                <div class="flex items-center gap-3">
-                    <!-- Müzik temalı SVG kapak görseli -->
-                    <svg viewBox="0 0 96 96" class="w-14 h-14 rounded-xl border border-pink-400/50 shrink-0 shadow-lg" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="jbCover" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#EC4899"/>
-                                <stop offset="55%" stop-color="#8B5CF6"/>
-                                <stop offset="100%" stop-color="#06B6D4"/>
-                            </linearGradient>
-                        </defs>
-                        <rect width="96" height="96" fill="url(#jbCover)"/>
-                        <circle cx="48" cy="48" r="30" fill="#0B1120" opacity="0.72"/>
-                        <circle cx="48" cy="48" r="10" fill="#FDE047"/>
-                        <text x="48" y="86" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="10" letter-spacing="1.5">ADZ FM</text>
-                    </svg>
+
+            <!-- Site Ödülleri: Paylaş, Beğen, Tavsiye Et -->
+            <div class="p-4 rounded-2xl bg-[#0B1120] border border-amber-400/35 space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-lg font-black text-pink-300">🎵 Müzik Kutusu, Radyolar &amp; Şarkılar</h2>
-                        <p class="text-xs text-white/70">Canlı radyo kanalları, şarkı listesi ve 3D Sokak ambiyansları (Web Audio + Stream).</p>
+                        <div class="text-[10px] font-black text-amber-300 uppercase">🏆 Site Ödülleri &amp; Sosyal Görevler</div>
+                        <div class="font-black text-sm">Paylaş, Beğen, Tavsiye Et — Anında ADZ Kazan!</div>
                     </div>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black">🐾 %10 Pati Fonu Destekli</span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span id="jukebox-eq-badge" class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-black text-pink-200">⏸ Beklemede</span>
-                    <button type="button" onclick="switchTab('street')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">🏗️ Sokakta Dinle</button>
-                </div>
-            </div>
 
-            <!-- Canlı Radyolar (Müzik görselli kartlar) -->
-            <div class="space-y-2">
-                <div class="text-xs font-black text-amber-300 uppercase">📻 Canlı Radyo İstasyonları</div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <button type="button" onclick="tuneRadio('📻 Radyo Mahalle FM', 'https://streams.ilovemusic.de/iloveradio17.mp3', 'lofi')" class="rounded-2xl overflow-hidden bg-[#0B1120] hover:bg-indigo-950 border border-indigo-400/35 text-left cursor-pointer transition">
-                        <svg viewBox="0 0 360 90" class="w-full h-16 block" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="360" height="90" fill="#1E1B4B"/>
-                            <rect x="24" y="42" width="12" height="32" rx="4" fill="#818CF8"/>
-                            <rect x="44" y="24" width="12" height="50" rx="4" fill="#A5B4FC"/>
-                            <rect x="64" y="34" width="12" height="40" rx="4" fill="#38BDF8"/>
-                            <rect x="84" y="18" width="12" height="56" rx="4" fill="#FDE047"/>
-                            <text x="120" y="52" fill="#E0E7FF" font-family="sans-serif" font-weight="900" font-size="18">MAHALLE FM</text>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="rounded-2xl overflow-hidden bg-[#141923] border border-cyan-400/35 flex flex-col justify-between">
+                        <svg viewBox="0 0 360 110" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="rewardShareBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#0C4A6E"/>
+                                    <stop offset="100%" stop-color="#0F172A"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="360" height="110" fill="url(#rewardShareBg)"/>
+                            <circle cx="62" cy="55" r="26" fill="#38BDF8" opacity="0.22"/>
+                            <text x="62" y="66" text-anchor="middle" font-size="28">🔗</text>
+                            <text x="115" y="48" fill="#E0F2FE" font-family="sans-serif" font-weight="900" font-size="16">PAYLAŞ &amp; KAZAN</text>
+                            <text x="115" y="72" fill="#7DD3FC" font-family="sans-serif" font-weight="800" font-size="13">+75 ADZ ÖDÜL</text>
                         </svg>
-                        <div class="p-3 space-y-0.5">
-                            <div class="font-black text-sm text-indigo-300">📻 Radyo Mahalle FM</div>
-                            <div class="text-white/65">Lo-Fi &amp; Akustik Yayın (+15 ADZ)</div>
+                        <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="font-black text-sm text-white">Davet Linkini Paylaş</div>
+                                <p class="text-white/70 leading-relaxed mt-0.5">ADZ: TERRA bağlantısını kopyala veya arkadaş grubunda paylaş; garaj kilitlerini hızla aç.</p>
+                            </div>
+                            <button type="button" onclick="claimGarageReward('share')" class="w-full py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#052E16] font-black cursor-pointer transition">🔗 Paylaş &amp; +75 ADZ Kazan</button>
                         </div>
-                    </button>
-                    <button type="button" onclick="tuneRadio('📻 Retro Sokak Radyo', 'https://streams.ilovemusic.de/iloveradio109.mp3', 'retro')" class="rounded-2xl overflow-hidden bg-[#0B1120] hover:bg-rose-950 border border-rose-400/35 text-left cursor-pointer transition">
-                        <svg viewBox="0 0 360 90" class="w-full h-16 block" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="360" height="90" fill="#4C0519"/>
-                            <circle cx="62" cy="45" r="26" fill="none" stroke="#FB7185" stroke-width="5"/>
-                            <circle cx="62" cy="45" r="8" fill="#FDE047"/>
-                            <text x="110" y="52" fill="#FFE4E6" font-family="sans-serif" font-weight="900" font-size="18">RETRO 80s/90s</text>
-                        </svg>
-                        <div class="p-3 space-y-0.5">
-                            <div class="font-black text-sm text-rose-300">📻 Retro Sokak Radyo</div>
-                            <div class="text-white/65">80s/90s Ritmler (+15 ADZ)</div>
-                        </div>
-                    </button>
-                    <button type="button" onclick="tuneRadio('📻 Chill Lounge 3D', 'https://streams.ilovemusic.de/iloveradio14.mp3', 'chill')" class="rounded-2xl overflow-hidden bg-[#0B1120] hover:bg-cyan-950 border border-cyan-400/35 text-left cursor-pointer transition">
-                        <svg viewBox="0 0 360 90" class="w-full h-16 block" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="360" height="90" fill="#083344"/>
-                            <path d="M20 55 Q65 20 110 55 T200 55 T290 55 T340 55" stroke="#22D3EE" stroke-width="5" fill="none"/>
-                            <text x="120" y="34" fill="#CFFAFE" font-family="sans-serif" font-weight="900" font-size="16">CHILL LOUNGE</text>
-                        </svg>
-                        <div class="p-3 space-y-0.5">
-                            <div class="font-black text-sm text-cyan-300">📻 Chill Lounge 3D</div>
-                            <div class="text-white/65">Sakin Şehir Akışı (+15 ADZ)</div>
-                        </div>
-                    </button>
-                </div>
-            </div>
+                    </div>
 
-            <!-- Şarkı Listesi & Ambiyans -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-                <div class="p-4 rounded-2xl bg-[#0B1120] border border-white/10 space-y-2">
-                    <div class="font-black text-amber-300">🎶 Öne Çıkan Şarkılar</div>
-                    <div class="flex items-center justify-between py-1.5 border-b border-white/10">
-                        <span class="flex items-center gap-2"><span>🎸</span><span>1. Gün Doğarken Kurtuluş</span></span>
-                        <button type="button" onclick="playSongTrack('🎶 Gün Doğarken Kurtuluş', 'dawn')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#1C1917] font-black cursor-pointer">▶ Çal</button>
+                    <div class="rounded-2xl overflow-hidden bg-[#141923] border border-rose-400/35 flex flex-col justify-between">
+                        <svg viewBox="0 0 360 110" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="rewardLikeBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#881337"/>
+                                    <stop offset="100%" stop-color="#1E1B4B"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="360" height="110" fill="url(#rewardLikeBg)"/>
+                            <circle cx="62" cy="55" r="26" fill="#FB7185" opacity="0.24"/>
+                            <text x="62" y="66" text-anchor="middle" font-size="28">❤️</text>
+                            <text x="115" y="48" fill="#FFE4E6" font-family="sans-serif" font-weight="900" font-size="16">BEĞEN &amp; DESTEKLE</text>
+                            <text x="115" y="72" fill="#FDA4AF" font-family="sans-serif" font-weight="800" font-size="13">+25 ADZ ÖDÜL</text>
+                        </svg>
+                        <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="font-black text-sm text-white">Mahalle &amp; Pati Beğenisi</div>
+                                <p class="text-white/70 leading-relaxed mt-0.5">Günün Kahramanı ve yerel esnaf vitrinlerini beğenerek topluluk puanı ve bonus ADZ topla.</p>
+                            </div>
+                            <button type="button" onclick="claimGarageReward('like')" class="w-full py-2 rounded-xl bg-rose-400 hover:bg-rose-300 text-[#1C1917] font-black cursor-pointer transition">❤️ Beğen &amp; +25 ADZ Kazan</button>
+                        </div>
                     </div>
-                    <div class="flex items-center justify-between py-1.5 border-b border-white/10">
-                        <span class="flex items-center gap-2"><span>🎹</span><span>2. Sahilde Kahve &amp; Martı</span></span>
-                        <button type="button" onclick="playSongTrack('🎶 Sahilde Kahve & Martı', 'cafe')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#1C1917] font-black cursor-pointer">▶ Çal</button>
-                    </div>
-                    <div class="flex items-center justify-between py-1.5">
-                        <span class="flex items-center gap-2"><span>🎧</span><span>3. Gece Lambaları (ADZ Mix)</span></span>
-                        <button type="button" onclick="playSongTrack('🎶 Gece Lambaları (ADZ Mix)', 'night')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#1C1917] font-black cursor-pointer">▶ Çal</button>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <button type="button" onclick="playAmbience('☕ Kafe Ambiyansı', 'cafe')" class="p-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-left space-y-1 cursor-pointer">
-                        <div class="text-xl">☕</div>
-                        <div class="font-black">Kafe Lo-Fi</div>
-                        <div class="text-white/65">+15 ADZ</div>
-                    </button>
-                    <button type="button" onclick="playAmbience('🌧️ Yağmur Sesi', 'rain')" class="p-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-left space-y-1 cursor-pointer">
-                        <div class="text-xl">🌧️</div>
-                        <div class="font-black">Hafif Yağmur</div>
-                        <div class="text-white/65">+15 ADZ</div>
-                    </button>
-                    <button type="button" onclick="playAmbience('🌊 Sahil &amp; Martı', 'sea')" class="p-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-left space-y-1 cursor-pointer">
-                        <div class="text-xl">🌊</div>
-                        <div class="font-black">Sahil Esintisi</div>
-                        <div class="text-white/65">+15 ADZ</div>
-                    </button>
-                </div>
-            </div>
 
-            <audio id="adz-radio-audio" controls class="w-full rounded-xl"></audio>
-            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#0B1120] border border-white/10 text-xs font-bold text-amber-200">
-                <span id="jukebox-status">Şu an çalan: Yok (Bir radyo veya şarkı seç)</span>
-                <button type="button" onclick="stopRadio()" class="px-3 py-1 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 border border-rose-400/40 cursor-pointer">⏹ Durdur</button>
+                    <div class="rounded-2xl overflow-hidden bg-[#141923] border border-amber-400/35 flex flex-col justify-between">
+                        <svg viewBox="0 0 360 110" class="w-full h-24 block" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="rewardRefBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#78350F"/>
+                                    <stop offset="100%" stop-color="#064E3B"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="360" height="110" fill="url(#rewardRefBg)"/>
+                            <circle cx="62" cy="55" r="26" fill="#FBBF24" opacity="0.24"/>
+                            <text x="62" y="66" text-anchor="middle" font-size="28">🌟</text>
+                            <text x="115" y="48" fill="#FEF3C7" font-family="sans-serif" font-weight="900" font-size="16">TAVSİYE ET &amp; YÜKSEL</text>
+                            <text x="115" y="72" fill="#FDE68A" font-family="sans-serif" font-weight="800" font-size="13">+100 ADZ ÖDÜL</text>
+                        </svg>
+                        <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="font-black text-sm text-white">Esnafa &amp; Dosta Tavsiye Et</div>
+                                <p class="text-white/70 leading-relaxed mt-0.5">Bir esnafı veya komşunu ADZ: TERRA'ya davet et; Spor Araba kilidine bir adım daha yaklaş.</p>
+                            </div>
+                            <button type="button" onclick="claimGarageReward('recommend')" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#1C1917] font-black cursor-pointer transition">🌟 Tavsiye Et &amp; +100 ADZ Kazan</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1694,100 +1662,25 @@
             });
         }
 
-        function showStreetToast(msg) {
-            const el = document.getElementById('street-ref-toast');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            clearTimeout(window._sToast);
-            window._sToast = setTimeout(() => el.classList.add('hidden'), 2200);
+        function addPoints(amount, reason = 'ADZ ödülü') {
+            points += Number(amount) || 0;
+            localStorage.setItem('adz_points', String(points));
+            const el = document.getElementById('adz-points');
+            if (el) el.textContent = String(points);
+            updateGarageLocks();
+            showStreetToast(`${reason} (+${amount} ADZ)`);
         }
 
-        function toggleWorldChat() {
-            document.getElementById('world-chat-panel')?.classList.toggle('hidden');
-        }
-
-        function changeChatCity() {
-            const city = document.getElementById('chat-city-select')?.value || 'Tekirdağ, TR';
-            const box = document.getElementById('chat-bubbles');
-            if (!box) return;
-            const info = document.createElement('div');
-            info.className = 'text-center text-[10px] text-amber-300/90 font-bold py-1';
-            info.textContent = `✈️ ${city} konumuna ışınlandın`;
-            box.appendChild(info);
-            box.scrollTop = box.scrollHeight;
-        }
-
-        function sendWorldChat(e) {
-            e.preventDefault();
-            const inp = document.getElementById('chat-message-input');
-            const box = document.getElementById('chat-bubbles');
-            const city = document.getElementById('chat-city-select')?.value || 'Tekirdağ, TR';
-            const sender = localStorage.getItem('adz_avatar_name') || 'SEN';
-            const text = inp?.value.trim();
-            if (!text || !box) return;
-
-            const row = document.createElement('div');
-            row.className = 'flex flex-col items-end';
-            row.innerHTML = `
-                <span class="text-[10px] text-emerald-300 font-bold mb-0.5">${sender} • ${city}</span>
-                <div class="px-3 py-2 rounded-2xl rounded-tr-sm bg-cyan-500 text-[#052E16] font-semibold max-w-[85%]">${text}</div>
-            `;
-            box.appendChild(row);
-            box.scrollTop = box.scrollHeight;
-            inp.value = '';
-            addPoints(10, '💬 Sohbet balonu');
-        }
-
-        function syncChatCity(city) {
-            const sel = document.getElementById('chat-city-select');
-            if (sel) sel.value = city;
-
-            const zones = {
-                'Tekirdağ, TR': { img: '1.jpeg', badge: '📍 Tekirdağ, TR • İl Meydanı', title: 'Tekirdağ Sahil & Çarşı', desc: 'Yerel esnafla tanış, sahil yürüyüşü planla ve baloncuk sohbete katıl.', x: 485, y: 56, online: 42 },
-                'İstanbul, TR': { img: 'Gemini_Generated_Image (1).jpeg', badge: '📍 İstanbul, TR • Boğaz Hattı', title: 'İstanbul Mahalle Buluşması', desc: 'Karaköy, Kadıköy ve tarihi sokaklardan canlı sohbet baloncukları.', x: 505, y: 50, online: 128 },
-                'Ankara, TR': { img: '1.jpeg', badge: '📍 Ankara, TR • Başkent', title: 'Ankara Kızılay & Park Odası', desc: 'Öğrenci, esnaf ve tasarımcılarla ortak mahalle projeleri.', x: 525, y: 58, online: 64 },
-                'İzmir, TR': { img: 'Gemini_Generated_Image.jpeg', badge: '📍 İzmir, TR • Kordon', title: 'İzmir Alsancak Odası', desc: 'Ege esintisi, kafeler ve sokak dostları dayanışması.', x: 470, y: 66, online: 57 },
-                'Antalya, TR': { img: '1.jpeg', badge: '📍 Antalya, TR • Sahil', title: 'Antalya Kaleiçi Odası', desc: 'Akdeniz rotası, gezginler ve yerel vitrinler.', x: 510, y: 74, online: 49 },
-                'Tokyo, JP': { img: 'Gemini_Generated_Image (1).jpeg', badge: '🌏 Tokyo, JP • Japonya', title: 'Tokyo Neon Sokak Odası', desc: 'Gece ışıkları, 3D mimari ve global topluluk sohbeti.', x: 795, y: 54, online: 93 },
-                'Paris, FR': { img: 'Gemini_Generated_Image.jpeg', badge: '🌏 Paris, FR • Fransa', title: 'Paris Kafe & Sanat Odası', desc: 'Sokak sanatı, vitrin tasarımı ve dünya arkadaşlığı.', x: 265, y: 36, online: 71 },
-                'New York, US': { img: '1.jpeg', badge: '🌏 New York, US • ABD', title: 'New York Avenue Odası', desc: 'Global esnaf ağı ve hızlı şehir sohbeti.', x: 90, y: 58, online: 84 },
-                'Londra, GB': { img: 'Gemini_Generated_Image (1).jpeg', badge: '🌏 Londra, GB • İngiltere', title: 'Londra Market Odası', desc: 'Çarşı kültürü, müzik ve çok dilli tanışma.', x: 360, y: 48, online: 66 }
-            };
-            const z = zones[city] || zones['Tekirdağ, TR'];
-            const zImg = document.getElementById('chat-zone-img');
-            const zBadge = document.getElementById('chat-zone-badge');
-            const zTitle = document.getElementById('chat-zone-title');
-            const zDesc = document.getElementById('chat-zone-desc');
-            const routeLbl = document.getElementById('chat-route-label');
-            const onlineBadge = document.getElementById('chat-online-badge');
-            const marker = document.getElementById('chat-route-marker');
-
-            if (zImg) zImg.src = z.img;
-            if (zBadge) zBadge.textContent = z.badge;
-            if (zTitle) zTitle.textContent = z.title;
-            if (zDesc) zDesc.textContent = z.desc;
-            if (routeLbl) routeLbl.textContent = `Işınlanma → ${city}`;
-            if (onlineBadge) onlineBadge.textContent = `🟢 ${z.online} Kişi Çevrimiçi`;
-            if (marker) {
-                marker.setAttribute('cx', String(z.x));
-                marker.setAttribute('cy', String(z.y));
-            }
-
-            document.querySelectorAll('.chat-city-btn').forEach(btn => {
-                const active = btn.dataset.cityBtn === city;
-                btn.classList.toggle('bg-cyan-500/25', active);
-                btn.classList.toggle('border-cyan-400/70', active);
-                btn.classList.toggle('text-cyan-100', active);
-            });
-
-            const tabBox = document.getElementById('tab-chat-bubbles');
-            if (tabBox) {
-                const info = document.createElement('div');
-                info.className = 'text-center text-[10px] text-amber-300/90 font-bold py-1';
-                info.textContent = `✈️ ${city} odasına geçtin`;
-                tabBox.appendChild(info);
-                tabBox.scrollTop = tabBox.scrollHeight;
+        function claimGarageReward(type) {
+            const url = window.location.href || 'https://adz7781.github.io/adzterra/';
+            if (type === 'share') {
+                navigator.clipboard?.writeText(url).catch(() => {});
+                addPoints(75, '🔗 Link paylaşıldı');
+            } else if (type === 'like') {
+                addPoints(25, '❤️ Site beğenildi');
+            } else {
+                navigator.clipboard?.writeText(`ADZ: TERRA 3D Sokak & Esnaf Platformu — ${url}`).catch(() => {});
+                addPoints(100, '🌟 Tavsiye ödülü');
             }
         }
 
