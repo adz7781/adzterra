@@ -109,10 +109,7 @@
                 </div>
 
                 <!-- 3 Ana Giriş Butonu -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <button type="button" onclick="enterWorld('street')" class="py-3.5 px-3 rounded-2xl bg-gradient-to-r from-[#E05A36] to-[#F59E0B] text-white font-extrabold text-xs shadow-xl hover:opacity-95 transition cursor-pointer">
-                        🏗️ 3D Dünyaya Gir &amp; İnşa Et
-                    </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <button type="button" onclick="enterWorld('ads')" class="py-3.5 px-3 rounded-2xl bg-[#26201D] hover:bg-[#322A26] text-amber-300 font-extrabold text-xs shadow-xl transition cursor-pointer border border-white/10">
                         📺 Reklam &amp; Ekonomi Vitrini
                     </button>
@@ -122,17 +119,42 @@
                 </div>
             </div>
 
-            <!-- Sağ Taraf: 4 Aktif Sahne Vitrini -->
+            <!-- Sağ Taraf: Canlı Yayın Akışı (Sanal Görseller, Haberler & Paylaşımlar) -->
             <div class="lg:col-span-5 bg-[#1E1916] rounded-3xl p-5 text-white space-y-3 shadow-2xl border border-white/10">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase">
-                        🎬 HIZLI ERİŞİM • 6 CANLI MODÜL
+                    <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-black uppercase">
+                        🔴 CANLI YAYIN AKIŞI • SOKAK &amp; HABERLER
                     </span>
-                    <span class="text-[11px] font-bold text-emerald-400">Tıkla Gir ↗</span>
+                    <button type="button" onclick="enterWorld('feed')" class="text-[11px] font-bold text-amber-300 hover:underline cursor-pointer">Akışa Git ↗</button>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button type="button" onclick="enterWorld('street')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#9A3412] to-[#B45309] hover:scale-[1.02] border border-amber-300/40 space-y-1 transition cursor-pointer">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <button type="button" onclick="enterWorld('feed')" class="text-left rounded-2xl overflow-hidden bg-[#120F0D] border border-amber-400/35 hover:border-amber-300 transition cursor-pointer group">
+                        <img src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image (1).jpeg';" alt="Canlı Sokak Yayını" class="w-full h-24 object-cover group-hover:scale-105 transition" />
+                        <div class="p-2.5 space-y-0.5">
+                            <div class="text-[9px] font-black text-emerald-400 uppercase">● CANLI • TEKİRDAĞ</div>
+                            <div class="font-black text-white leading-tight">Sahil Çarşı Yayını</div>
+                            <div class="text-[10px] text-white/65">Yeni tente &amp; kahve köşesi açıldı.</div>
+                        </div>
                     </button>
+
+                    <button type="button" onclick="enterWorld('feed')" class="text-left rounded-2xl overflow-hidden bg-[#120F0D] border border-cyan-400/35 hover:border-cyan-300 transition cursor-pointer group">
+                        <img src="watermarked_img_10327617768728277019.webp" onerror="this.onerror=null; this.src='Gemini_Generated_Image.jpeg';" alt="Pati Fonu Haberi" class="w-full h-24 object-cover object-top group-hover:scale-105 transition" />
+                        <div class="p-2.5 space-y-0.5">
+                            <div class="text-[9px] font-black text-amber-300 uppercase">📰 HABER • %10 FON</div>
+                            <div class="font-black text-white leading-tight">Sokak Dostları Turu</div>
+                            <div class="text-[10px] text-white/65">Mama noktaları canlı güncelleniyor.</div>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-[#120F0D] border border-white/10 space-y-1.5 text-[11px]">
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-cyan-300">🗞️ Son Dakika Paylaşımları</span>
+                        <span class="text-emerald-400 font-bold">Canlı</span>
+                    </div>
+                    <div class="text-white/80">• <b>Esnaf Bülteni:</b> 3D Sokak'ta 12 yeni vitrin yayına girdi.</div>
+                    <div class="text-white/80">• <b>Dünya Odası:</b> Tokyo &amp; İstanbul baloncuk sohbeti aktif.</div>
                 </div>
             </div>
         </div>
@@ -154,11 +176,14 @@
                     </div>
                 </div>
                 <div class="space-y-1.5 md:text-right">
-                    <div class="font-black text-emerald-300">🧭 Hızlı Yönlendirme</div>
-                    <div class="flex md:justify-end flex-wrap gap-3 text-[11px] font-bold">
-                        <button type="button" onclick="enterWorld('ads')" class="underline text-amber-300 cursor-pointer">Reklam &amp; Kartlar</button>
-                        <button type="button" onclick="enterWorld('feed')" class="underline text-orange-300 cursor-pointer">Akış</button>
-                        <button type="button" onclick="enterWorld('garage')" class="underline text-cyan-300 cursor-pointer">Garaj</button>
+                    <div class="font-black text-emerald-300">🧭 3D Dünya &amp; Yönlendirme</div>
+                    <div class="flex md:justify-end flex-col gap-1.5 text-[11px] font-bold">
+                        <button type="button" onclick="enterWorld('street')" class="underline text-orange-300 hover:text-amber-200 cursor-pointer md:text-right">🏗️ 3D Dünyaya Gir &amp; İnşa Et</button>
+                        <div class="flex md:justify-end flex-wrap gap-3">
+                            <button type="button" onclick="enterWorld('ads')" class="underline text-amber-300 cursor-pointer">Reklam &amp; Kartlar</button>
+                            <button type="button" onclick="enterWorld('feed')" class="underline text-orange-300 cursor-pointer">Akış</button>
+                            <button type="button" onclick="enterWorld('garage')" class="underline text-cyan-300 cursor-pointer">Garaj</button>
+                        </div>
                     </div>
                 </div>
             </div>
