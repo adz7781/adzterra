@@ -144,9 +144,7 @@
                     <div class="font-black text-cyan-300">📞 Bize Ulaş • İletişim &amp; Yardım</div>
                     <div class="text-white/80">E-posta: <a href="mailto:adzemr7@gmail.com" class="text-amber-300 underline">adzemr7@gmail.com</a></div>
                     <div class="flex flex-wrap gap-2 pt-1 font-bold">
-                        <button type="button" onclick="copyInviteLink()" class="px-2.5 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white cursor-pointer">💬 WhatsApp İrtibat</button>
-                        <a href="https://t.me/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-600/80 hover:bg-sky-500 text-white">✈️ Telegram Hattı</a>
-                        <button type="button" onclick="openUpdatesModal()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 cursor-pointer">❓ Yardım</button>
+                        <button type="button" onclick="openUpdatesModal()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 cursor-pointer">❓ Yardım &amp; Güncellemeler</button>
                     </div>
                 </div>
                 <div class="space-y-1 md:text-right">
@@ -622,25 +620,52 @@
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
                 <div>
                     <h2 class="text-lg font-black text-cyan-300">💬 Dünya Sohbet &amp; Tanışma Meydanı</h2>
-                    <p class="text-xs text-white/70">İstediğin şehre geç, insanlarla baloncuk mesajlarla tanış ve +10 ADZ kazan.</p>
+                    <p class="text-xs text-white/70">Türkiye illeri ve dünya ülke/şehirleri arasında anında geçiş yap, baloncuk mesajlarla tanış (+10 ADZ).</p>
                 </div>
-                <select id="tab-chat-city" onchange="syncChatCity(this.value)" class="px-3 py-2 rounded-xl bg-[#0B1120] border border-cyan-400/40 text-xs font-black text-cyan-200">
-                    <option value="Tekirdağ, TR">🇹🇷 Tekirdağ</option>
-                    <option value="İstanbul, TR">🇹🇷 İstanbul</option>
-                    <option value="Tokyo, JP">🇯🇵 Tokyo</option>
-                    <option value="Paris, FR">🇫🇷 Paris</option>
-                    <option value="New York, US">🇺🇸 New York</option>
-                </select>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="tab-chat-country" onchange="filterChatCitiesByCountry(this.value)" class="px-3 py-2 rounded-xl bg-[#0B1120] border border-amber-400/40 text-xs font-black text-amber-200">
+                        <option value="all">🌍 Tüm Dünya &amp; TR</option>
+                        <option value="TR">🇹🇷 Türkiye (İller)</option>
+                        <option value="JP">🇯🇵 Japonya</option>
+                        <option value="FR">🇫🇷 Fransa</option>
+                        <option value="US">🇺🇸 ABD</option>
+                        <option value="GB">🇬🇧 İngiltere</option>
+                    </select>
+                    <select id="tab-chat-city" onchange="syncChatCity(this.value)" class="px-3 py-2 rounded-xl bg-[#0B1120] border border-cyan-400/40 text-xs font-black text-cyan-200">
+                        <option value="Tekirdağ, TR">🇹🇷 Tekirdağ (İl)</option>
+                        <option value="İstanbul, TR">🇹🇷 İstanbul (İl)</option>
+                        <option value="Ankara, TR">🇹🇷 Ankara (İl)</option>
+                        <option value="İzmir, TR">🇹🇷 İzmir (İl)</option>
+                        <option value="Antalya, TR">🇹🇷 Antalya (İl)</option>
+                        <option value="Tokyo, JP">🇯🇵 Tokyo • Japonya</option>
+                        <option value="Paris, FR">🇫🇷 Paris • Fransa</option>
+                        <option value="New York, US">🇺🇸 New York • ABD</option>
+                        <option value="Londra, GB">🇬🇧 Londra • İngiltere</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Hızlı İl & Dünya Şehir Geçiş Çubuğu -->
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <button type="button" onclick="setChatLocation('Tekirdağ, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 Tekirdağ</button>
+                <button type="button" onclick="setChatLocation('İstanbul, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 İstanbul</button>
+                <button type="button" onclick="setChatLocation('İzmir, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 İzmir</button>
+                <button type="button" onclick="setChatLocation('Ankara, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 Ankara</button>
+                <button type="button" onclick="setChatLocation('Antalya, TR')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cyan-500/25 border border-white/15 cursor-pointer">🇹🇷 Antalya</button>
+                <button type="button" onclick="setChatLocation('Tokyo, JP')" class="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 cursor-pointer">🇯🇵 Tokyo</button>
+                <button type="button" onclick="setChatLocation('Paris, FR')" class="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 cursor-pointer">🇫🇷 Paris</button>
+                <button type="button" onclick="setChatLocation('New York, US')" class="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 cursor-pointer">🇺🇸 New York</button>
+                <button type="button" onclick="setChatLocation('Londra, GB')" class="px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 cursor-pointer">🇬🇧 Londra</button>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
                 <div class="lg:col-span-4 space-y-3">
                     <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-cyan-400/35">
-                        <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Sohbet Meydanı" class="w-full h-32 object-cover" />
+                        <img id="chat-zone-img" src="1.jpeg" onerror="this.onerror=null; this.src='Gemini_Generated_Image.jpeg';" alt="Seçili Şehir Görseli" class="w-full h-36 object-cover transition-all duration-300" />
                         <div class="p-3 space-y-1">
-                            <div class="text-[10px] font-black text-cyan-300 uppercase">🌍 Canlı Buluşma</div>
-                            <div class="font-black text-sm">Mahalle &amp; Global Odalar</div>
-                            <div class="text-white/65">Avatarınla tanış, etkinlik ve pati desteği paylaş.</div>
+                            <div id="chat-zone-badge" class="text-[10px] font-black text-cyan-300 uppercase">📍 Tekirdağ, TR • Sahil &amp; Çarşı</div>
+                            <div id="chat-zone-title" class="font-black text-sm">Tekirdağ Meydan Odası</div>
+                            <div id="chat-zone-desc" class="text-white/65 leading-relaxed">Yerel esnafla tanış, sahil yürüyüşü planla ve baloncuk sohbete katıl.</div>
                         </div>
                     </div>
                     <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-amber-400/35">
@@ -655,13 +680,19 @@
 
                 <div class="lg:col-span-8 rounded-2xl bg-[#0B1018] border border-white/10 flex flex-col overflow-hidden">
                     <div id="tab-chat-bubbles" class="p-4 h-72 overflow-y-auto space-y-2.5">
-                        <div class="flex flex-col items-start">
-                            <span class="text-[10px] text-cyan-300 font-bold mb-0.5">Elif • Tekirdağ, TR</span>
-                            <div class="px-3.5 py-2 rounded-2xl rounded-tl-sm bg-white/10 text-white/95 max-w-[80%]">Hoş geldin! Bugün hangi şehirde kahve içiyoruz? ☕</div>
+                        <div class="flex items-start gap-2.5">
+                            <img src="watermarked_img_10327617768728277019.webp" onerror="this.onerror=null; this.src='Gemini_Generated_Image.jpeg';" alt="Elif" class="w-8 h-8 rounded-full object-cover object-top border border-cyan-400/50 shrink-0" />
+                            <div class="flex flex-col items-start">
+                                <span class="text-[10px] text-cyan-300 font-bold mb-0.5">Elif • Tekirdağ, TR</span>
+                                <div class="px-3.5 py-2 rounded-2xl rounded-tl-sm bg-white/10 text-white/95 max-w-[85%]">Hoş geldin! Bugün hangi şehirde kahve içiyoruz? ☕</div>
+                            </div>
                         </div>
-                        <div class="flex flex-col items-start">
-                            <span class="text-[10px] text-amber-300 font-bold mb-0.5">Kenji • Tokyo, JP</span>
-                            <div class="px-3.5 py-2 rounded-2xl rounded-tl-sm bg-white/10 text-white/95 max-w-[80%]">Tokyo odasından selam! 3D Sokak vitrinin çok iyi.</div>
+                        <div class="flex items-start gap-2.5">
+                            <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Kenji" class="w-8 h-8 rounded-full object-cover border border-amber-400/50 shrink-0" />
+                            <div class="flex flex-col items-start">
+                                <span class="text-[10px] text-amber-300 font-bold mb-0.5">Kenji • Tokyo, JP</span>
+                                <div class="px-3.5 py-2 rounded-2xl rounded-tl-sm bg-white/10 text-white/95 max-w-[85%]">Tokyo odasından selam! 3D Sokak vitrinin çok iyi.</div>
+                            </div>
                         </div>
                     </div>
                     <form onsubmit="sendTabWorldChat(event)" class="p-3 bg-[#0B1120] border-t border-white/10 flex items-center gap-2">
@@ -703,8 +734,8 @@
         </section>
     </main>
 
-    <!-- SİTE GENELİ ALT BİLGİ (KLASİK FOOTER) -->
-    <footer class="bg-[#0B0908] text-white border-t border-white/10 px-4 py-6 text-xs">
+    <!-- SİTE GENELİ ALT BİLGİ (YALNIZCA GİRİŞ SAYFASINDA GÖRÜNÜR) -->
+    <footer id="site-footer" class="hidden bg-[#0B0908] text-white border-t border-white/10 px-4 py-6 text-xs">
         <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="space-y-1.5">
                 <div class="font-black text-amber-400 text-sm">ADZ: TERRA</div>
@@ -883,19 +914,26 @@
             const el = document.getElementById('jukebox-status');
             if (audio) {
                 audio.pause();
-                audio.currentTime = 0;
+                audio.removeAttribute('src');
+                audio.load();
             }
-            if (el) el.textContent = 'Şu an çalan: Durduruldu';
+            if (el) el.textContent = 'Şu an çalan: Yok (Bir radyo veya şarkı seç)';
+            showStreetToast('⏹ Yayın durduruldu');
         }
 
-        function showLandingPage() { document.getElementById('landing-page')?.classList.remove('hidden'); }
+        function showLandingPage() {
+            document.getElementById('landing-page')?.classList.remove('hidden');
+            document.getElementById('site-footer')?.classList.remove('hidden');
+        }
         function enterWorld(tab) {
             document.getElementById('landing-page')?.classList.add('hidden');
+            document.getElementById('site-footer')?.classList.add('hidden');
             switchTab(tab || 'street');
         }
         function openUpdatesModal() { document.getElementById('updates-modal')?.classList.remove('hidden'); }
         function closeUpdatesModal() { document.getElementById('updates-modal')?.classList.add('hidden'); }
         function switchTab(tab) {
+            document.getElementById('site-footer')?.classList.add('hidden');
             document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
             document.getElementById('view-' + tab)?.classList.remove('hidden');
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
@@ -1147,6 +1185,28 @@
         function syncChatCity(city) {
             const sel = document.getElementById('chat-city-select');
             if (sel) sel.value = city;
+
+            const zones = {
+                'Tekirdağ, TR': { img: '1.jpeg', badge: '📍 Tekirdağ, TR • İl Meydanı', title: 'Tekirdağ Sahil & Çarşı', desc: 'Yerel esnafla tanış, sahil yürüyüşü planla ve baloncuk sohbete katıl.' },
+                'İstanbul, TR': { img: 'Gemini_Generated_Image (1).jpeg', badge: '📍 İstanbul, TR • Boğaz Hattı', title: 'İstanbul Mahalle Buluşması', desc: 'Karaköy, Kadıköy ve tarihi sokaklardan canlı sohbet baloncukları.' },
+                'Ankara, TR': { img: '1.jpeg', badge: '📍 Ankara, TR • Başkent', title: 'Ankara Kızılay & Park Odası', desc: 'Öğrenci, esnaf ve tasarımcılarla ortak mahalle projeleri.' },
+                'İzmir, TR': { img: 'Gemini_Generated_Image.jpeg', badge: '📍 İzmir, TR • Kordon', title: 'İzmir Alsancak Odası', desc: 'Ege esintisi, kafeler ve sokak dostları dayanışması.' },
+                'Antalya, TR': { img: '1.jpeg', badge: '📍 Antalya, TR • Sahil', title: 'Antalya Kaleiçi Odası', desc: 'Akdeniz rotası, gezginler ve yerel vitrinler.' },
+                'Tokyo, JP': { img: 'Gemini_Generated_Image (1).jpeg', badge: '🌏 Tokyo, JP • Japonya', title: 'Tokyo Neon Sokak Odası', desc: 'Gece ışıkları, 3D mimari ve global topluluk sohbeti.' },
+                'Paris, FR': { img: 'Gemini_Generated_Image.jpeg', badge: '🌏 Paris, FR • Fransa', title: 'Paris Kafe & Sanat Odası', desc: 'Sokak sanatı, vitrin tasarımı ve dünya arkadaşlığı.' },
+                'New York, US': { img: '1.jpeg', badge: '🌏 New York, US • ABD', title: 'New York Avenue Odası', desc: 'Global esnaf ağı ve hızlı şehir sohbeti.' },
+                'Londra, GB': { img: 'Gemini_Generated_Image (1).jpeg', badge: '🌏 Londra, GB • İngiltere', title: 'Londra Market Odası', desc: 'Çarşı kültürü, müzik ve çok dilli tanışma.' }
+            };
+            const z = zones[city] || zones['Tekirdağ, TR'];
+            const zImg = document.getElementById('chat-zone-img');
+            const zBadge = document.getElementById('chat-zone-badge');
+            const zTitle = document.getElementById('chat-zone-title');
+            const zDesc = document.getElementById('chat-zone-desc');
+            if (zImg) zImg.src = z.img;
+            if (zBadge) zBadge.textContent = z.badge;
+            if (zTitle) zTitle.textContent = z.title;
+            if (zDesc) zDesc.textContent = z.desc;
+
             const tabBox = document.getElementById('tab-chat-bubbles');
             if (tabBox) {
                 const info = document.createElement('div');
@@ -1157,16 +1217,44 @@
             }
         }
 
+        function setChatLocation(city) {
+            const tabSel = document.getElementById('tab-chat-city');
+            if (tabSel) tabSel.value = city;
+            syncChatCity(city);
+        }
+
+        function filterChatCitiesByCountry(code) {
+            const sel = document.getElementById('tab-chat-city');
+            if (!sel) return;
+            const options = [
+                { val: 'Tekirdağ, TR', label: '🇹🇷 Tekirdağ (İl)', code: 'TR' },
+                { val: 'İstanbul, TR', label: '🇹🇷 İstanbul (İl)', code: 'TR' },
+                { val: 'Ankara, TR', label: '🇹🇷 Ankara (İl)', code: 'TR' },
+                { val: 'İzmir, TR', label: '🇹🇷 İzmir (İl)', code: 'TR' },
+                { val: 'Antalya, TR', label: '🇹🇷 Antalya (İl)', code: 'TR' },
+                { val: 'Tokyo, JP', label: '🇯🇵 Tokyo • Japonya', code: 'JP' },
+                { val: 'Paris, FR', label: '🇫🇷 Paris • Fransa', code: 'FR' },
+                { val: 'New York, US', label: '🇺🇸 New York • ABD', code: 'US' },
+                { val: 'Londra, GB', label: '🇬🇧 Londra • İngiltere', code: 'GB' }
+            ];
+            const filtered = code === 'all' ? options : options.filter(o => o.code === code);
+            sel.innerHTML = filtered.map(o => `<option value="${o.val}">${o.label}</option>`).join('');
+            if (filtered[0]) syncChatCity(filtered[0].val);
+        }
+
         function quickChatBubble(text) {
             const city = document.getElementById('tab-chat-city')?.value || 'Tekirdağ, TR';
             const sender = localStorage.getItem('adz_avatar_name') || 'SEN';
             const tabBox = document.getElementById('tab-chat-bubbles');
             if (!tabBox) return;
             const row = document.createElement('div');
-            row.className = 'flex flex-col items-end';
+            row.className = 'flex items-end justify-end gap-2';
             row.innerHTML = `
-                <span class="text-[10px] text-emerald-300 font-bold mb-0.5">${sender} • ${city}</span>
-                <div class="px-3.5 py-2 rounded-2xl rounded-tr-sm bg-cyan-500 text-[#052E16] font-semibold max-w-[80%]">${text}</div>
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] text-emerald-300 font-bold mb-0.5">${sender} • ${city}</span>
+                    <div class="px-3.5 py-2 rounded-2xl rounded-tr-sm bg-cyan-500 text-[#052E16] font-semibold max-w-[80%]">${text}</div>
+                </div>
+                <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="${sender}" class="w-8 h-8 rounded-full object-cover border border-emerald-300/60 shrink-0" />
             `;
             tabBox.appendChild(row);
             tabBox.scrollTop = tabBox.scrollHeight;
