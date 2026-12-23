@@ -132,32 +132,32 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <button type="button" onclick="enterWorld('street')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#9A3412] to-[#B45309] hover:scale-[1.02] border border-amber-300/40 space-y-1 transition cursor-pointer">
-                        <div class="text-lg">🏗️🌍</div>
-                        <div class="text-xs font-extrabold">3D Sokak İnşa</div>
-                        <p class="text-[10px] text-white/85">1.jpeg referanslı vitrin, tabela ve ışık kontrolü.</p>
-                    </button>
-                    <button type="button" onclick="enterWorld('games')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#1E293B] hover:scale-[1.02] border border-white/15 space-y-1 transition cursor-pointer">
-                        <div class="text-lg">🎮🎯</div>
-                        <div class="text-xs font-extrabold">Oyun Merkezi</div>
-                        <p class="text-[10px] text-white/80">Harici oyun portalı + fizik/refleks modları.</p>
-                    </button>
-                    <button type="button" onclick="enterWorld('jukebox')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#1E1B4B] to-[#831843] hover:scale-[1.02] border border-white/15 space-y-1 transition cursor-pointer">
-                        <div class="text-lg">🎵📻</div>
-                        <div class="text-xs font-extrabold">Müzik Kutusu</div>
-                        <p class="text-[10px] text-white/80">Tarz &amp; dil filtreli telifsiz katalog + sıra.</p>
-                    </button>
-                    <button type="button" onclick="enterWorld('garage')" class="text-left p-3.5 rounded-2xl bg-gradient-to-br from-[#31102F] to-[#7C2D12] hover:scale-[1.02] border border-white/15 space-y-1 transition cursor-pointer">
-                        <div class="text-lg">🏎️🎁</div>
-                        <div class="text-xs font-extrabold">Garaj &amp; Görevler</div>
-                        <p class="text-[10px] text-white/80">Davet et, paylaş, beğen; kilitleri aç.</p>
-                    </button>
+        <footer class="bg-[#0B0908] text-white border-t border-white/10 px-4 sm:px-8 py-5 text-xs space-y-3">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                <div class="space-y-1">
+                    <div class="font-black text-amber-400 text-sm">ADZ: TERRA</div>
+                    <p class="text-white/75 leading-relaxed">
+                        Öne çıkan özellikler: <b>3D Sokak İnşa</b>, <b>Detaylı Avatar Stüdyosu</b>, <b>Esnaf &amp; Müşteri Kartları</b>, <b>Radyo/Ambiyans</b> ve <b>%10 Pati Fonu</b>.
+                    </p>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-black text-cyan-300">📞 Bize Ulaş • İletişim &amp; Yardım</div>
+                    <div class="text-white/80">E-posta: <a href="mailto:adzemr7@gmail.com" class="text-amber-300 underline">adzemr7@gmail.com</a></div>
+                    <div class="flex flex-wrap gap-2 pt-1 font-bold">
+                        <button type="button" onclick="copyInviteLink()" class="px-2.5 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white cursor-pointer">💬 WhatsApp İrtibat</button>
+                        <a href="https://t.me/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-600/80 hover:bg-sky-500 text-white">✈️ Telegram Hattı</a>
+                        <button type="button" onclick="openUpdatesModal()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 cursor-pointer">❓ Yardım</button>
+                    </div>
+                </div>
+                <div class="space-y-1 md:text-right">
+                    <div class="font-black text-emerald-300">🧭 Hızlı Yönlendirme</div>
+                    <div class="flex md:justify-end flex-wrap gap-2 text-[11px] font-bold">
+                        <button type="button" onclick="enterWorld('ads')" class="underline text-amber-300 cursor-pointer">Reklam &amp; Kartlar</button>
+                        <button type="button" onclick="enterWorld('feed')" class="underline text-orange-300 cursor-pointer">Akış</button>
+                        <button type="button" onclick="enterWorld('garage')" class="underline text-cyan-300 cursor-pointer">Garaj</button>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <footer class="bg-[#0B0908] text-white border-t border-white/10 px-4 sm:px-8 py-4 text-xs flex flex-wrap items-center justify-between gap-2">
-            <span class="font-black text-amber-400">ADZ: TERRA</span>
-            <span class="text-white/70">İletişim: <a href="mailto:adzemr7@gmail.com" class="text-amber-300 underline">adzemr7@gmail.com</a></span>
         </footer>
     </div>
 
@@ -195,6 +195,7 @@
                 <button id="tab-games" type="button" onclick="switchTab('games')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">🎮 Oyunlar</button>
                 <button id="tab-jukebox" type="button" onclick="switchTab('jukebox')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">🎵 Müzik</button>
                 <button id="tab-feed" type="button" onclick="switchTab('feed')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">🔥 Akış</button>
+                <button id="tab-chat" type="button" onclick="switchTab('chat')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">💬 Chat</button>
                 <button id="tab-garage" type="button" onclick="switchTab('garage')" class="tab-btn px-3 py-1.5 rounded-full hover:bg-white/10 cursor-pointer">🏎️ Garaj</button>
                 <div class="px-3 py-1.5 rounded-full bg-amber-400 text-[#1C1917] font-black ml-1">
                     🪙 <span id="adz-points">450</span> ADZ
@@ -432,6 +433,22 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Müşteri Kartı & Esnaf Kartı -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-4 rounded-2xl bg-[#0B1120] border border-cyan-400/40 space-y-2">
+                        <div class="text-[10px] font-black text-cyan-300 uppercase">🪪 Müşteri Kartı</div>
+                        <div class="font-black text-sm">Mahalle Dostu Kart</div>
+                        <p class="text-white/70 leading-relaxed">Görevlerle ADZ topla, esnaf kampanyalarını takip et, %10 Pati Fonu'na destek ol.</p>
+                        <button type="button" onclick="switchTab('garage')" class="w-full py-1.5 rounded-lg bg-cyan-400 text-[#052E16] font-black cursor-pointer">Garaja Git →</button>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-[#0B1120] border border-amber-400/40 space-y-2">
+                        <div class="text-[10px] font-black text-amber-300 uppercase">🏪 Esnaf Kartı</div>
+                        <div class="font-black text-sm">Vitrin &amp; Tabela Kartı</div>
+                        <p class="text-white/70 leading-relaxed">Dükkanını ücretsiz ekle, 3D Sokak'ta öne çık ve Akış'ta yeni müşterilere ulaş.</p>
+                        <button type="button" onclick="switchTab('street')" class="w-full py-1.5 rounded-lg bg-amber-400 text-[#1C1917] font-black cursor-pointer">3D Sokak'a Git →</button>
+                    </div>
+                </div>
+
                 <form onsubmit="addLocalShop(event)" class="p-4 rounded-2xl bg-[#0B1120] border border-white/15 space-y-3 text-xs">
                     <div class="font-black text-sm text-amber-300">🏪 Dükkanını Ücretsiz Ekle (+40 ADZ)</div>
                     <input id="shop-form-name" type="text" required placeholder="Dükkan Adı (ör. Çınar Kafe)" class="w-full px-3 py-2 rounded-xl border border-white/15 bg-[#141923] text-white font-semibold" />
@@ -446,14 +463,6 @@
                     </div>
                     <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#1C1917] font-black cursor-pointer hover:bg-amber-300">🚀 Vitrinde &amp; Akışta Yayınla</button>
                 </form>
-                <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-400/30 space-y-2 text-xs">
-                    <div class="font-black text-sm text-amber-300">💼 Sponsorluk &amp; Yatırımcı Özeti</div>
-                    <p class="text-white/80 leading-relaxed">Eklediğin her işletme anında <b>Emek &amp; Tanıtım Akışı</b> sekmesinde kart olarak görünür ve tarayıcında kalıcı olarak saklanır.</p>
-                    <div class="pt-2 flex flex-wrap gap-2">
-                        <button type="button" onclick="switchTab('feed')" class="px-3 py-1.5 rounded-lg bg-amber-400 text-[#1C1917] font-black cursor-pointer">🔥 Akışı Gör</button>
-                        <a href="mailto:adzemr7@gmail.com" class="px-3 py-1.5 rounded-lg bg-[#0B1120] border border-amber-400/40 text-amber-200 font-bold">✉️ İletişim</a>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -503,9 +512,15 @@
         </section>
 
         <section id="view-jukebox" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-5 shadow-xl">
-            <div class="border-b border-white/10 pb-3">
-                <h2 class="text-lg font-black text-pink-300">🎵 Müzik Kutusu, Radyolar &amp; Şarkılar</h2>
-                <p class="text-xs text-white/70">Canlı radyo kanalları, şarkı listesi ve 3D Sokak ambiyansları.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <div class="flex items-center gap-3">
+                    <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Müzik Kutusu Kapağı" class="w-12 h-12 rounded-xl object-cover border border-pink-400/40 shrink-0" />
+                    <div>
+                        <h2 class="text-lg font-black text-pink-300">🎵 Müzik Kutusu, Radyolar &amp; Şarkılar</h2>
+                        <p class="text-xs text-white/70">Canlı radyo kanalları, şarkı listesi ve 3D Sokak ambiyansları.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="switchTab('street')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">🏗️ Sokakta Dinle</button>
             </div>
 
             <!-- Canlı Radyolar -->
@@ -576,7 +591,10 @@
                     <h2 class="text-lg font-black text-orange-300">🔥 Emek &amp; Tanıtım Akışı</h2>
                     <p class="text-xs text-white/70">Günün Kahramanı, mahalle görselleri ve topluluk tarafından eklenen esnaf vitrini.</p>
                 </div>
-                <button type="button" onclick="switchTab('ads')" class="px-3 py-1.5 rounded-full bg-amber-400 text-[#1C1917] text-xs font-black cursor-pointer">+ Dükkan Ekle</button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="switchTab('avatar')" class="px-3 py-1.5 rounded-full bg-cyan-400 text-[#052E16] text-xs font-black cursor-pointer">🧬 Avatarım</button>
+                    <button type="button" onclick="switchTab('ads')" class="px-3 py-1.5 rounded-full bg-amber-400 text-[#1C1917] text-xs font-black cursor-pointer">+ Dükkan Ekle</button>
+                </div>
             </div>
             <div id="feed-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-4 rounded-2xl bg-[#0B1120] border border-amber-400/40 flex items-center gap-3">
@@ -600,10 +618,67 @@
             </div>
         </section>
 
+        <section id="view-chat" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-5 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <div>
+                    <h2 class="text-lg font-black text-cyan-300">💬 Dünya Sohbet &amp; Tanışma Meydanı</h2>
+                    <p class="text-xs text-white/70">İstediğin şehre geç, insanlarla baloncuk mesajlarla tanış ve +10 ADZ kazan.</p>
+                </div>
+                <select id="tab-chat-city" onchange="syncChatCity(this.value)" class="px-3 py-2 rounded-xl bg-[#0B1120] border border-cyan-400/40 text-xs font-black text-cyan-200">
+                    <option value="Tekirdağ, TR">🇹🇷 Tekirdağ</option>
+                    <option value="İstanbul, TR">🇹🇷 İstanbul</option>
+                    <option value="Tokyo, JP">🇯🇵 Tokyo</option>
+                    <option value="Paris, FR">🇫🇷 Paris</option>
+                    <option value="New York, US">🇺🇸 New York</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-cyan-400/35">
+                        <img src="Gemini_Generated_Image.jpeg" onerror="this.onerror=null; this.src='1.jpeg';" alt="Sohbet Meydanı" class="w-full h-32 object-cover" />
+                        <div class="p-3 space-y-1">
+                            <div class="text-[10px] font-black text-cyan-300 uppercase">🌍 Canlı Buluşma</div>
+                            <div class="font-black text-sm">Mahalle &amp; Global Odalar</div>
+                            <div class="text-white/65">Avatarınla tanış, etkinlik ve pati desteği paylaş.</div>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden bg-[#0B1120] border border-amber-400/35">
+                        <img src="watermarked_img_10327617768728277019.webp" onerror="this.onerror=null; this.src='1.jpeg';" alt="Pati Dostları Sohbeti" class="w-full h-28 object-cover object-top" />
+                        <div class="p-3 space-y-1">
+                            <div class="text-[10px] font-black text-amber-300 uppercase">🐾 Pati Fonu Odası</div>
+                            <div class="font-black text-sm">Sokak Dostları Koordinasyonu</div>
+                            <button type="button" onclick="quickChatBubble('🐾 Sokak dostları için mama noktası paylaşalım!')" class="mt-1 px-3 py-1.5 rounded-lg bg-amber-400 text-[#1C1917] font-black cursor-pointer">Hızlı Mesaj At</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 rounded-2xl bg-[#0B1018] border border-white/10 flex flex-col overflow-hidden">
+                    <div id="tab-chat-bubbles" class="p-4 h-72 overflow-y-auto space-y-2.5">
+                        <div class="flex flex-col items-start">
+                            <span class="text-[10px] text-cyan-300 font-bold mb-0.5">Elif • Tekirdağ, TR</span>
+                            <div class="px-3.5 py-2 rounded-2xl rounded-tl-sm bg-white/10 text-white/95 max-w-[80%]">Hoş geldin! Bugün hangi şehirde kahve içiyoruz? ☕</div>
+                        </div>
+                        <div class="flex flex-col items-start">
+                            <span class="text-[10px] text-amber-300 font-bold mb-0.5">Kenji • Tokyo, JP</span>
+                            <div class="px-3.5 py-2 rounded-2xl rounded-tl-sm bg-white/10 text-white/95 max-w-[80%]">Tokyo odasından selam! 3D Sokak vitrinin çok iyi.</div>
+                        </div>
+                    </div>
+                    <form onsubmit="sendTabWorldChat(event)" class="p-3 bg-[#0B1120] border-t border-white/10 flex items-center gap-2">
+                        <input id="tab-chat-input" type="text" required placeholder="Şehirde baloncuk mesaj yaz..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#141923] border border-white/15 text-xs text-white" />
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-400 text-[#052E16] font-black cursor-pointer">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <section id="view-garage" class="tab-view hidden bg-[#141923] text-white rounded-3xl p-6 border border-white/10 space-y-4 shadow-xl">
-            <div class="border-b border-white/10 pb-3">
-                <h2 class="text-lg font-black text-amber-300">🏎️ Garaj &amp; Görevler</h2>
-                <p class="text-xs text-white/70">ADZ Puanın arttıkça araç kilitlerin otomatik olarak açılır!</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div>
+                    <h2 class="text-lg font-black text-amber-300">🏎️ Garaj &amp; Görevler</h2>
+                    <p class="text-xs text-white/70">ADZ Puanın arttıkça araç kilitlerin otomatik olarak açılır! Puan kazanmak için Oyunlar veya Akış'a geç.</p>
+                </div>
+                <button type="button" onclick="switchTab('games')" class="px-3 py-1.5 rounded-full bg-emerald-400 text-[#052E16] text-xs font-black cursor-pointer">🎮 Puan Kazan</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div id="garage-scooter" class="p-4 rounded-2xl border-2 border-white/15 bg-[#0B1120] space-y-2">
@@ -627,6 +702,73 @@
             </div>
         </section>
     </main>
+
+    <!-- SİTE GENELİ ALT BİLGİ (KLASİK FOOTER) -->
+    <footer class="bg-[#0B0908] text-white border-t border-white/10 px-4 py-6 text-xs">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="space-y-1.5">
+                <div class="font-black text-amber-400 text-sm">ADZ: TERRA</div>
+                <p class="text-white/70 leading-relaxed">
+                    Yerel esnaf, 3D mahalle inşası, karakter stüdyosu ve %10 Pati Fonu destekli topluluk platformu.
+                </p>
+                <div class="text-white/80 font-semibold">✉️ <a href="mailto:adzemr7@gmail.com" class="text-amber-300 underline">adzemr7@gmail.com</a></div>
+            </div>
+            <div class="space-y-1">
+                <div class="font-black text-cyan-300">Dünya &amp; Karakter</div>
+                <div class="text-white/70"><b>3D Sokak:</b> Tabela, renk ve ışıkla mahalle kur.</div>
+                <div class="text-white/70"><b>Avatar:</b> Boy, kilo ve yüz detaylarıyla karakter oluştur.</div>
+            </div>
+            <div class="space-y-1">
+                <div class="font-black text-emerald-300">Ekonomi &amp; Topluluk</div>
+                <div class="text-white/70"><b>Reklam:</b> Müşteri ve Esnaf Kartı ile vitrine çık.</div>
+                <div class="text-white/70"><b>Akış:</b> Günün Kahramanı ve yerel dükkanlar.</div>
+            </div>
+            <div class="space-y-1">
+                <div class="font-black text-pink-300">Eğlence &amp; Garaj</div>
+                <div class="text-white/70"><b>Oyunlar &amp; Müzik:</b> Mini oyun, radyo ve ambiyans.</div>
+                <div class="text-white/70"><b>Garaj:</b> ADZ puanıyla araç kilitlerini aç.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DÜNYA SOHBET BALONCUK BUTONU & PENCERESİ -->
+    <button type="button" onclick="toggleWorldChat()" class="fixed bottom-4 right-4 z-[90] px-4 py-3 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-[#052E16] font-black text-xs shadow-2xl border-2 border-white/30 cursor-pointer hover:scale-105 transition">
+        💬 Dünya Sohbet
+    </button>
+
+    <div id="world-chat-panel" class="hidden fixed bottom-20 right-4 z-[95] w-[330px] max-w-[calc(100vw-2rem)] bg-[#141923] text-white rounded-3xl border border-cyan-400/45 shadow-2xl overflow-hidden text-xs">
+        <div class="px-4 py-3 bg-[#0B1120] border-b border-white/10 flex items-center justify-between gap-2">
+            <div>
+                <div class="font-black text-cyan-300">🌍 Dünya Sohbet Baloncuğu</div>
+                <div class="text-[10px] text-white/65">İstediğin şehre ışınlan, tanış &amp; yazış</div>
+            </div>
+            <button type="button" onclick="toggleWorldChat()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-rose-600 font-black cursor-pointer">✕</button>
+        </div>
+        <div class="px-3 py-2 bg-[#0E1420] border-b border-white/10 flex items-center gap-2">
+            <span class="text-[10px] font-bold text-amber-300 shrink-0">📍 Konum:</span>
+            <select id="chat-city-select" onchange="changeChatCity()" class="w-full px-2 py-1 rounded-lg bg-[#141923] border border-white/15 text-[11px] font-bold text-white">
+                <option value="Tekirdağ, TR">🇹🇷 Tekirdağ</option>
+                <option value="İstanbul, TR">🇹🇷 İstanbul</option>
+                <option value="Tokyo, JP">🇯🇵 Tokyo</option>
+                <option value="Paris, FR">🇫🇷 Paris</option>
+                <option value="New York, US">🇺🇸 New York</option>
+            </select>
+        </div>
+        <div id="chat-bubbles" class="p-3 h-56 overflow-y-auto space-y-2.5 bg-[#0B1018]">
+            <div class="flex flex-col items-start">
+                <span class="text-[10px] text-cyan-300 font-bold mb-0.5">Elif • Tekirdağ</span>
+                <div class="px-3 py-2 rounded-2xl rounded-tl-sm bg-white/10 text-white/95 max-w-[85%]">Selam! Bugün sahil tarafında sokak dostlarına mama bıraktık 🐾</div>
+            </div>
+            <div class="flex flex-col items-start">
+                <span class="text-[10px] text-amber-300 font-bold mb-0.5">Kenji • Tokyo</span>
+                <div class="px-3 py-2 rounded-2xl rounded-tl-sm bg-white/10 text-white/95 max-w-[85%]">Konichiwa! 3D Sokak'taki gece ışıkları harika görünüyor.</div>
+            </div>
+        </div>
+        <form onsubmit="sendWorldChat(event)" class="p-2.5 bg-[#0B1120] border-t border-white/10 flex items-center gap-2">
+            <input id="chat-message-input" type="text" required placeholder="Baloncuk mesajı yaz..." class="flex-1 px-3 py-2 rounded-xl bg-[#141923] border border-white/15 text-xs text-white" />
+            <button type="submit" class="px-3 py-2 rounded-xl bg-amber-400 text-[#1C1917] font-black cursor-pointer">Gönder</button>
+        </form>
+    </div>
 
     <script>
         let points = Number(localStorage.getItem('adz_points')) || 450;
@@ -964,6 +1106,80 @@
             el.classList.remove('hidden');
             clearTimeout(window._sToast);
             window._sToast = setTimeout(() => el.classList.add('hidden'), 2200);
+        }
+
+        function toggleWorldChat() {
+            document.getElementById('world-chat-panel')?.classList.toggle('hidden');
+        }
+
+        function changeChatCity() {
+            const city = document.getElementById('chat-city-select')?.value || 'Tekirdağ, TR';
+            const box = document.getElementById('chat-bubbles');
+            if (!box) return;
+            const info = document.createElement('div');
+            info.className = 'text-center text-[10px] text-amber-300/90 font-bold py-1';
+            info.textContent = `✈️ ${city} konumuna ışınlandın`;
+            box.appendChild(info);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendWorldChat(e) {
+            e.preventDefault();
+            const inp = document.getElementById('chat-message-input');
+            const box = document.getElementById('chat-bubbles');
+            const city = document.getElementById('chat-city-select')?.value || 'Tekirdağ, TR';
+            const sender = localStorage.getItem('adz_avatar_name') || 'SEN';
+            const text = inp?.value.trim();
+            if (!text || !box) return;
+
+            const row = document.createElement('div');
+            row.className = 'flex flex-col items-end';
+            row.innerHTML = `
+                <span class="text-[10px] text-emerald-300 font-bold mb-0.5">${sender} • ${city}</span>
+                <div class="px-3 py-2 rounded-2xl rounded-tr-sm bg-cyan-500 text-[#052E16] font-semibold max-w-[85%]">${text}</div>
+            `;
+            box.appendChild(row);
+            box.scrollTop = box.scrollHeight;
+            inp.value = '';
+            addPoints(10, '💬 Sohbet balonu');
+        }
+
+        function syncChatCity(city) {
+            const sel = document.getElementById('chat-city-select');
+            if (sel) sel.value = city;
+            const tabBox = document.getElementById('tab-chat-bubbles');
+            if (tabBox) {
+                const info = document.createElement('div');
+                info.className = 'text-center text-[10px] text-amber-300/90 font-bold py-1';
+                info.textContent = `✈️ ${city} odasına geçtin`;
+                tabBox.appendChild(info);
+                tabBox.scrollTop = tabBox.scrollHeight;
+            }
+        }
+
+        function quickChatBubble(text) {
+            const city = document.getElementById('tab-chat-city')?.value || 'Tekirdağ, TR';
+            const sender = localStorage.getItem('adz_avatar_name') || 'SEN';
+            const tabBox = document.getElementById('tab-chat-bubbles');
+            if (!tabBox) return;
+            const row = document.createElement('div');
+            row.className = 'flex flex-col items-end';
+            row.innerHTML = `
+                <span class="text-[10px] text-emerald-300 font-bold mb-0.5">${sender} • ${city}</span>
+                <div class="px-3.5 py-2 rounded-2xl rounded-tr-sm bg-cyan-500 text-[#052E16] font-semibold max-w-[80%]">${text}</div>
+            `;
+            tabBox.appendChild(row);
+            tabBox.scrollTop = tabBox.scrollHeight;
+            addPoints(10, '💬 Hızlı baloncuk');
+        }
+
+        function sendTabWorldChat(e) {
+            e.preventDefault();
+            const inp = document.getElementById('tab-chat-input');
+            const text = inp?.value.trim();
+            if (!text) return;
+            quickChatBubble(text);
+            inp.value = '';
         }
     </script>
 </body>
