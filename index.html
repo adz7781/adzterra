@@ -688,6 +688,27 @@
                 </div>
             </div>
 
+            <!-- ADZMUSIC YouTube Çalma Listesi -->
+            <div class="p-4 rounded-2xl bg-[#0B1120] border border-pink-400/40 space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] font-black text-pink-300 uppercase">🎧 ÖZEL ÇALMA LİSTESİ</div>
+                        <div class="font-black text-sm text-white">ADZMUSIC YouTube Listesi</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openAdzMusicPlaylist()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-amber-400 text-[#1C1917] font-black cursor-pointer shadow hover:opacity-95 transition">
+                            🎵 ADZMUSIC
+                        </button>
+                        <a href="https://www.youtube.com/watch?v=4RvftORaOmg&list=PLR7ZEDeyaxAc" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold">
+                            YouTube'da Aç ↗
+                        </a>
+                    </div>
+                </div>
+                <div id="adzmusic-player-wrap" class="hidden rounded-xl overflow-hidden border border-white/15 bg-black">
+                    <iframe id="adzmusic-iframe" class="w-full h-56 sm:h-64" src="" title="ADZMUSIC YouTube Çalma Listesi" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
             <!-- Şarkı Listesi & Ambiyans -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
                 <div class="p-4 rounded-2xl bg-[#0B1120] border border-white/10 space-y-2">
@@ -1407,8 +1428,27 @@
                 audio.removeAttribute('src');
                 audio.load();
             }
+            const adzWrap = document.getElementById('adzmusic-player-wrap');
+            const adzFrame = document.getElementById('adzmusic-iframe');
+            if (adzFrame) adzFrame.src = '';
+            if (adzWrap) adzWrap.classList.add('hidden');
             if (el) el.textContent = 'Şu an çalan: Yok (Bir radyo veya şarkı seç)';
             showStreetToast('⏹ Yayın durduruldu');
+        }
+
+        function openAdzMusicPlaylist() {
+            stopSynthAudio();
+            const audio = document.getElementById('adz-radio-audio');
+            if (audio) audio.pause();
+            const wrap = document.getElementById('adzmusic-player-wrap');
+            const frame = document.getElementById('adzmusic-iframe');
+            const status = document.getElementById('jukebox-status');
+            if (wrap && frame) {
+                wrap.classList.remove('hidden');
+                frame.src = 'https://www.youtube.com/embed/4RvftORaOmg?list=PLR7ZEDeyaxAc&autoplay=1';
+            }
+            if (status) status.textContent = 'Şu an çalan: 🎵 ADZMUSIC YouTube Çalma Listesi';
+            addPoints(15, '🎵 ADZMUSIC açıldı');
         }
 
         function showLandingPage() {
