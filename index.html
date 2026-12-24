@@ -99,9 +99,9 @@
                         <span class="text-emerald-400 font-bold">Paylaş &amp; +75 ADZ Kazan</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs font-extrabold">
-                        <button type="button" onclick="copyInviteLink()" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">💬 WhatsApp</button>
+                        <a href="https://wa.me/905352137214?text=Merhaba%20ADZ%20TERRA!" target="_blank" rel="noopener" onclick="addPoints(25, '💬 ADZ TERRA WhatsApp')" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-center">💬 WhatsApp</a>
                         <a href="https://www.linkedin.com/in/emrah-aydeniz-12a5ab299/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-center">💼 LinkedIn</a>
-                        <a href="https://t.me/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-center">✈️ Telegram</a>
+                        <a href="https://t.me/+905352137214" target="_blank" rel="noopener" onclick="addPoints(25, '✈️ ADZ TERRA Resmi Topluluk')" title="ADZ TERRA Resmi Topluluk" class="py-2 px-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-center">✈️ Telegram</a>
                         <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-[#0B0908] hover:bg-stone-800 text-white text-center border border-white/15">🎵 TikTok</a>
                         <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="py-2 px-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white text-center">📸 Instagram</a>
                         <button type="button" onclick="copyInviteLink()" class="py-2 px-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 cursor-pointer border border-amber-400/30">🔗 Linki Kopyala</button>
@@ -1742,6 +1742,25 @@
                         : 'garage-badge inline-block px-2 py-0.5 rounded-full bg-white/10 text-white/70 font-black text-[10px]';
                 }
             });
+        }
+
+        let _toastTimer = null;
+        function showStreetToast(msg) {
+            let toast = document.getElementById('street-ref-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'global-adz-toast';
+                toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-[200] px-4 py-2 rounded-xl bg-slate-950/95 border border-amber-400/60 text-amber-200 text-xs font-black shadow-2xl pointer-events-none transition-opacity duration-200';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.style.opacity = '1';
+            clearTimeout(_toastTimer);
+            _toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.classList.add('hidden'), 200);
+            }, 2200);
         }
 
         function addPoints(amount, reason = 'ADZ ödülü') {
