@@ -1836,42 +1836,7 @@
             if (!text) return;
             quickChatBubble(text);
             inp.value = '';
-            <script>
-(function(){
-  const META = {
-    'Tekirdağ, TR': { online:42, badge:'📍 Tekirdağ, TR • Sahil & Çarşı', title:'Tekirdağ Meydan Odası', desc:'Yerel esnafla tanış, sahil yürüyüşü planla ve baloncuk sohbete katıl.', img:'1.jpeg', greet:'Tekirdağ sahilden selam! ☕', sender:'Elif' },
-    'İstanbul, TR': { online:128, badge:'📍 İstanbul, TR • Boğaz & Kadıköy', title:'İstanbul Boğaz Odası', desc:'Vapur hattında sohbet, esnaf vitrini ve akşam buluşmaları.', img:'Gemini_Generated_Image (1).jpeg', greet:'Boğaz’dan hoş geldin! 🌉', sender:'Mert' },
-    'İzmir, TR': { online:86, badge:'📍 İzmir, TR • Kordon & Alsancak', title:'İzmir Kordon Odası', desc:'Boyoz & kahve eşliğinde samimi mahalle sohbeti.', img:'1.jpeg', greet:'Kordon’dan günaydın! 🌊', sender:'Deniz' },
-    'Ankara, TR': { online:64, badge:'📍 Ankara, TR • Kızılay & Tunalı', title:'Ankara Başkent Odası', desc:'Kafe kültürü ve yerel üretici buluşmaları.', img:'Gemini_Generated_Image.jpeg', greet:'Tunalı’dan selamlar! 🍵', sender:'Can' },
-    'Antalya, TR': { online:59, badge:'📍 Antalya, TR • Kaleiçi & Konyaaltı', title:'Antalya Sahil Odası', desc:'Akdeniz esintisi ve gün batımı sohbetleri.', img:'1.jpeg', greet:'Kaleiçi’nden merhaba! 🌴', sender:'Selin' },
-    'Tokyo, JP': { online:93, badge:'📍 Tokyo, JP • Shibuya', title:'Tokyo Neon Odası', desc:'Teknoloji ve gece sokak kültürü.', img:'Gemini_Generated_Image.jpeg', greet:'Konnichiwa! 🗼', sender:'Kenji' },
-    'Paris, FR': { online:74, badge:'📍 Paris, FR • Eyfel & Montmartre', title:'Paris Sanat Odası', desc:'Kahve, kruvasan ve sanat sohbetleri.', img:'Gemini_Generated_Image (1).jpeg', greet:'Bonjour! 🥐', sender:'Claire' },
-    'New York, US': { online:112, badge:'📍 New York, US • Manhattan', title:'New York Metro Odası', desc:'Global girişimciler ve canlı enerji.', img:'Gemini_Generated_Image.jpeg', greet:'Welcome to NYC! 🗽', sender:'Alex' },
-    'Londra, GB': { online:67, badge:'📍 Londra, GB • Soho', title:'Londra Thames Odası', desc:'Plak dükkanları ve sıcak sohbet.', img:'1.jpeg', greet:'Cheers! ☕', sender:'Oliver' }
-  };
-  let prev = 'Tekirdağ, TR';
-  window.syncChatCity = function(city){
-    const m = META[city] || META['Tekirdağ, TR'];
-    const r = document.getElementById('chat-route-label'); if(r) r.textContent = prev + ' → ' + city;
-    const o = document.getElementById('chat-online-badge'); if(o) o.textContent = '🟢 ' + m.online + ' Kişi Çevrimiçi';
-    const img = document.getElementById('chat-zone-img'); if(img) img.src = m.img;
-    const b = document.getElementById('chat-zone-badge'); if(b) b.textContent = m.badge;
-    const t = document.getElementById('chat-zone-title'); if(t) t.textContent = m.title;
-    const d = document.getElementById('chat-zone-desc'); if(d) d.textContent = m.desc;
-    document.querySelectorAll('.chat-city-btn').forEach(btn => btn.classList.toggle('ring-2', btn.dataset.cityBtn === city));
-    const box = document.getElementById('tab-chat-bubbles');
-    if(box && prev !== city){
-      const el = document.createElement('div');
-      el.className = 'text-[11px] px-3 py-2 rounded-xl bg-white/10 text-amber-200';
-      el.textContent = m.sender + ' (' + city + '): ' + m.greet;
-      box.appendChild(el); box.scrollTop = box.scrollHeight;
-    }
-    prev = city;
-  };
-})();
-
-
-        
+        }
     </script>
 </body>
 </html>
