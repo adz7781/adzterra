@@ -1868,6 +1868,46 @@
             quickChatBubble(text);
             inp.value = '';
         }
+        window.ADZ_WEBHOOK_URL = ""; // İsteğe bağlı: Make.com Webhook URL'ini buraya yaz
+
+window.submitQuickMerchantForm = async function(e) {
+    e.preventDefault();
+    const name = (document.getElementById('qm-name')?.value || '').trim();
+    const city = (document.getElementById('qm-city')?.value || '').trim();
+    const type = (document.getElementById('qm-type')?.value || 'Esnaf / Dükkan');
+    if (!name || !city) return;
+
+    const record = { name, city, type, date: new Date().toLocaleString('tr-TR') };
+
+    try {
+        const list = JSON.parse(localStorage.getItem('adz_merchants') || '[]');
+        list.unshift(record);
+        localStorage.setItem('adz_merchants', JSON.stringify(list));
+    } catch (err) {}
+
+    if (window.ADZ_WEBHOOK_URL) {
+        try {
+            await fetch(window.ADZ_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(record)
+            });
+        } catch (err) {}
+    }
+
+    if (typeof window.addPoints === 'function') window.addPoints(50, '🏪 Kayıt: ' + name);
+
+    const status = document.getElementById('qm-status');
+    if (status) {
+        status.textContent = '✅ Kaydın alındı! WhatsApp onay ekranı açılıyor...';
+        status.classList.remove('hidden');
+    }
+
+    const msg = `Merhaba ADZ TERRA! Yeni kayıt talebi:\n• Ad / Dükkan: ${name}\n• Şehir: ${city}\n• Kategori: ${type}`;
+    window.open(`https://wa.me/905352137214?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    e.target.reset();
+};
+
     </script>
 </body>
 </html>
