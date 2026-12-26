@@ -160,6 +160,30 @@
                         <span class="font-black text-cyan-300">🗞️ Son Dakika Paylaşımları</span>
                         <span class="text-emerald-400 font-bold">Canlı</span>
                     </div>
+                    <!-- Hızlı Esnaf / Ziyaretçi Kayıt & Otomasyon Formu -->
+<form onsubmit="submitQuickMerchantForm(event)" class="p-3.5 rounded-2xl bg-[#120F0D] border border-emerald-400/40 space-y-2 text-[11px]">
+    <div class="flex items-center justify-between">
+        <span class="font-black text-emerald-300">🏪 Dükkanını Ücretsiz Ekle</span>
+        <span class="text-amber-300 font-bold">Anında WhatsApp'a Düşer</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="qm-name" type="text" required placeholder="Dükkan / Ad Soyad" class="w-full px-2.5 py-2 rounded-xl bg-[#1E1916] border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-emerald-400" />
+        <input id="qm-city" type="text" required placeholder="Şehir / Mahalle (ör. Tekirdağ)" class="w-full px-2.5 py-2 rounded-xl bg-[#1E1916] border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-emerald-400" />
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <select id="qm-type" class="w-full px-2.5 py-2 rounded-xl bg-[#1E1916] border border-white/15 text-white focus:outline-none focus:border-emerald-400">
+            <option value="Esnaf / Dükkan">🏪 Esnaf / Dükkan</option>
+            <option value="Kafe / Restoran">☕ Kafe / Restoran</option>
+            <option value="Pati Dostu Gönüllüsü">🐾 Pati Dostu Gönüllüsü</option>
+            <option value="Yatırımcı / Sponsor">💼 Yatırımcı / Sponsor</option>
+        </select>
+        <button type="submit" class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#052E16] font-black cursor-pointer transition">
+            🚀 Kaydet &amp; Gönder (+50 ADZ)
+        </button>
+    </div>
+    <div id="qm-status" class="hidden text-[10px] text-emerald-300 font-bold pt-0.5"></div>
+</form>
+
                     <div class="text-white/80">• <b>Esnaf Bülteni:</b> 3D Sokak'ta 12 yeni vitrin yayına girdi.</div>
                     <div class="text-white/80">• <b>Dünya Odası:</b> Tokyo &amp; İstanbul baloncuk sohbeti aktif.</div>
                 </div>
