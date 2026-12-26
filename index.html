@@ -1,24 +1,22 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zz74buf6z9");
-</script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ADZ: TERRA — 3D Dünya, Yerel Esnaf &amp; Oyun Platformu</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .tab-active { background: #1C1917; color: #FDE047; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+        .landing-stage {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-block: 1rem;
+        }
+        @media (min-width: 768px) {
+            .landing-stage {
+                transform: scale(1.08);
+                transform-origin: center center;
+            }
+        }
     </style>
+
 </head>
 <body class="bg-[#120F0D] text-[#1C1917] min-h-screen flex flex-col">
 
